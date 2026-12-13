@@ -19,7 +19,7 @@ countdown. The simulation runs at 120 Hz. The software path uploads a
 size using the same 640 × 480 logical coordinates. Both target 60 FPS.
 The numbers measure application presentation intervals through
 `SDL_RenderPresent`, including pacing. Reproduce with the
-[build and demo commands](../../README.md).
+[build and demo commands](README.md#try-the-experiment).
 
 | Target | Rasterizer | Intervals | Seconds | FPS | Median ms | p95 ms | Worst ms | Over 33.33 ms | PCM samples queued |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -35,7 +35,7 @@ Preserve existing entry points and give the new game a distinct output path.
 
 ## Bring up the Linux target
 
-Follow the [cross-build instructions](../../../README.md). Keep the
+Follow the [cross-build instructions](../../../games/apex-coast/README.md#cross-build-on-the-mac-for-arduino-uno-q). Keep the
 target link library and toolchains outside tracked files. Inspect the
 Mojo object's unresolved symbols when adding standard library features.
 Some code paths require compiler runtime symbols that a bare Zig link

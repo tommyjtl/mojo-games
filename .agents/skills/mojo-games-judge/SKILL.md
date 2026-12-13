@@ -8,7 +8,7 @@ description: Evaluate a native Mojo game for gameplay, implementation ownership,
 Read the brief and the target game's sources. Use raw replay results, captures
 and timing logs before reading the author's evaluation. Exercise the game
 within the user's execution scope. Keep review independent of implementation.
-For Apex Coast, the [run commands](../../../README.md) include a display-free
+For Apex Coast, the [run commands](../../../games/apex-coast/README.md#try-the-experiment) include a display-free
 check, snapshots and a finite live demo.
 
 Report each gate as pass, fail, or unverified. Cite each observation and
