@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor Light · Review results and inference costs</title>
+<style>
+  :root { --ink:#171d33; --muted:#545b6e; --rule:#cfced1; --accent:#006966; --paper:#f8f7f3 }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+  main { max-width:1540px; margin:auto; padding:32px clamp(18px,4vw,70px) 58px }
+  header, .toolbar, .line, .name { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px }
+  header { padding-bottom:20px; border-bottom:2px solid var(--ink); align-items:end }
+  h1,h2,h3,p,dl,dd { margin:0 }
+  h1 { font-size:clamp(40px,5.2vw,78px); line-height:1.04; letter-spacing:-.06em }
+  h2 { font-size:25px; letter-spacing:-.04em }
+  h3 { font-size:18px; letter-spacing:-.025em }
+  a { color:var(--accent); text-underline-offset:3px }
+  .label, .rank, .stamp { font:600 12px/1.45 ui-monospace,monospace; letter-spacing:.055em; text-transform:uppercase }
+  .label, .stamp { color:var(--muted) }
+  .label { margin-bottom:6px }
+  .total { text-align:right }
+  .total a { display:block; color:var(--ink); font-size:36px; font-weight:700; line-height:1.15; text-decoration:none; letter-spacing:-.045em }
+  .total a:hover { text-decoration:underline }
+  .lead { margin:20px 0 24px; max-width:85ch; font-size:18px }
+  button { font:inherit; color:inherit; cursor:pointer; border:none; background:transparent; padding:0 }
+  button:focus-visible, a:focus-visible { outline:3px solid #dd6233; outline-offset:3px }
+  nav { display:flex; gap:4px; flex-wrap:wrap }
+  nav button, .close { padding:7px 13px; font-size:14px; font-weight:600; border-radius:5px }
+  nav button:hover, .close:hover { background:#e6e5e3 }
+  nav button[aria-pressed="true"] { background:var(--ink); color:white }
+  .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.65vw,28px); margin-top:17px }
+  article { border-top:4px solid var(--tone); display:grid; grid-template-rows:auto auto 1fr auto }
+  .name { padding:12px 0 10px; gap:6px }
+  .rank { color:var(--muted); letter-spacing:0 }
+  .winner { color:var(--accent) }
+  .zoom { display:block; cursor:zoom-in; background:var(--ink) }
+  img { display:block; width:100%; height:auto; aspect-ratio:4/3; image-rendering:pixelated }
+  article p { font-size:15px; margin:12px 0 20px }
+  dl div { display:flex; align-items:baseline; justify-content:space-between; padding:7px 0; border-top:1px solid var(--rule); gap:5px; font-size:14px }
+  dt { color:var(--muted) }
+  dd { font-weight:650 }
+  .cost dd { font-size:20px; color:var(--ink) }
+  .note, footer { color:var(--muted); font-size:14px; margin-top:12px; max-width:100ch }
+  #spend { margin-top:30px; padding-top:20px; border-top:2px solid var(--ink) }
+  .bar { display:flex; margin:16px 0 10px; height:12px; gap:2px }
+  .bar span { background:var(--tone); flex:var(--amount) }
+  .scroll { overflow-x:auto }
+  table { width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap }
+  th,td { text-align:right; padding:10px 0 10px 18px; border-bottom:1px solid var(--rule) }
+  th:first-child { padding-left:0; text-align:left }
+  thead { color:var(--muted) }
+  tbody th::before { display:inline-block; content:""; width:10px; height:10px; background:var(--tone); margin-right:10px }
+  tfoot { font-weight:700 }
+  dialog { background:var(--paper); color:var(--ink); border:0; width:min(94vw,1000px,108vh); padding:14px }
+  dialog .line { padding-bottom:10px }
+  dialog::backdrop { background:rgb(11 15 32 / .85) }
+  @media(max-width:1150px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:28px } }
+  @media(max-width:610px) {
+    main { padding-top:18px }
+    header { align-items:start; flex-direction:column }
+    .total { display:flex; align-items:baseline; gap:8px; flex-direction:row-reverse }
+    .total a { font-size:25px }
+    .grid { grid-template-columns:1fr }
+    nav button { padding:7px 9px }
+    .lead { font-size:16px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="label">Mojo Games · Experiment 005 · Mac</div>
+      <h1>Harbor Light</h1>
+    </div>
+    <div class="total">
+      <div class="label">Estimated GLM spend</div>
+      <a href="#spend">$0.8484 ↓</a>
+    </div>
+  </header>
+  <p class="lead">One blind reviewer preferred the <strong>Astra-guided revision</strong>. Its separate speed and position indicators made the rescue easier to read. All three builds lost the original cause of a reset after the craft drifted off the pad.</p>
+  <section aria-label="Compare the same gameplay moment">
+    <div class="toolbar">
+      <nav aria-label="Replay moment"></nav>
+      <span class="stamp" aria-live="polite" id="moment"></span>
+    </div>
+    <div class="grid"></div>
+    <p class="note">FPS and p95 frame times show clean / interrupted runs, in that order. Each Mac demo ran once at 640 × 480 with Metal presentation. All builds completed the pickups at ticks 255 and 413. Physical UNO Q results are pending.</p>
+  </section>
+  <section id="spend">
+    <div class="line">
+      <h2>Where the estimate comes from</h2>
+      <a href="evidence/usage.csv" download="harbor-light-usage.csv">Download all 9 runs (CSV)</a>
+    </div>
+    <div class="bar" aria-hidden="true"></div>
+    <div class="scroll" role="region" tabindex="0" aria-label="Estimated costs and token usage by stage">
+      <table>
+        <thead><tr><th scope="col">Stage</th><th scope="col">OMP time (s)</th><th scope="col">Input</th><th scope="col">Cache reads</th><th scope="col">Output</th><th scope="col">GLM estimate</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><th scope="row">Total</th><td>973.34</td><td>109,277</td><td>1,177,088</td><td>88,501</td><td>$0.8484</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="note">The comparison cost $0.5904 in estimated GLM usage. The shared build includes $0.0392 for a discarded attempt. Each review branch adds its own cost to the same starting build. The playable follow-up added $0.2580 after ranking, including further edits by GLM. Astra also integrated fixes and refined the artwork.</p>
+    <p class="note">OMP counted 103 responses from Modular’s GLM-5.3. Per million tokens the configured rates were $1.40 for uncached input, $0.26 for cache reads and $4.40 for output. Times sum OMP invocations, some of which overlapped. Actual charges, credits used and Astra spend are unknown.</p>
+    <footer><a href="evidence/comparison.log">Comparison logs</a> · <a href="evidence/mac.log">Playable build logs</a> · <a href="RESULTS.md">Model history</a></footer>
+  </section>
+</main>
+<dialog aria-labelledby="zoom-title">
+  <div class="line"><strong id="zoom-title"></strong><button class="close">Close ×</button></div>
+  <img alt="">
+</dialog>
+<script>
+  const builds = [
+    { name: 'First playable', rank: '3rd', path: 'baseline/', color: '#69748d',
+      stage: 'Shared build and repairs', seconds: 518.97, input: 36679, cached: 234368, output: 48412,
+      fps: '60.62 / 60.33', p95: '19.94 / 19.90' },
+    { name: 'GLM self-review', rank: '2nd', path: 'self-review/', color: '#a65aa0',
+      stage: 'GLM critique and revision', seconds: 79.05, input: 17767, cached: 127872, output: 5736,
+      fps: '60.53 / 60.42', p95: '19.87 / 19.28' },
+    { name: 'Astra feedback', rank: '1st', path: 'guided/', color: '#008780',
+      stage: 'GLM revision after Astra review', seconds: 162.71, input: 25122, cached: 301184, output: 15514,
+      fps: '60.54 / 60.43', p95: '19.47 / 20.56' },
+    { name: 'Playable today', rank: 'Unranked', path: '', color: '#e87939',
+      stage: 'Post-review GLM work', seconds: 212.61, input: 29709, cached: 513664, output: 18839,
+      fps: '60.43 / 60.35', p95: '19.91 / 19.35' }
+  ]
+  const moments = [
+    ['Title', 'title', 'Before launch', 'The sun obscures part of the braking instruction.', 'The controls clear the sun and the title clears the pad.', 'The pilot and tower are visible. Reflections still cross the text.', 'A dark panel separates the controls from the sunset.'],
+    ['Approach', 'approach', 'Clean · Tick 66', 'The platform appears suspended in the sky.', 'The colored stripes separate the pad from the cream craft.', 'The tower anchors the pad. A pilot waits on the left ledge.', 'The red hull and longer rotor stand out over the harbor.'],
+    ['Hover', 'hover', 'Clean · Tick 210', 'At 45 of 90 ticks the craft blends into the target.', 'The brighter pad helps reveal the helicopter.', 'A center mark and boundary ring help with alignment.', 'The winch meter is halfway full. Both conditions are satisfied.'],
+    ['Reset', 'break', 'Interrupted · Tick 225', 'The speed warning appears one tick after losing 58 ticks of hover.', 'The speed warning appears while still over the pad.', 'Position stays valid while the speed indicator turns red.', 'The bottom message records the cause of the interruption.'],
+    ['Drift', 'outside', 'Interrupted · Tick 255', 'OFF PAD hides the speed fault that caused the reset.', 'A combined warning shows both faults but loses their order.', 'Two separate indicators show both faults. Neither identifies which occurred first.', 'The reminder preserves TOO FAST even after the craft also leaves the pad.'],
+    ['Finish', 'finish', 'Clean · Tick 255', 'The rescue message appears twice.', 'HOLDING remains visible after the pilot is aboard.', 'One success message remains, partly over the tower.', 'The completion and retry prompts have solid backings.']
+  ]
+  const dialog = document.querySelector('dialog')
+  const navigation = document.querySelector('nav')
+  const panels = builds.map(build => {
+    const cost = (build.input * 1.40 + build.cached * 0.26 + build.output * 4.40) / 1000000
+    const price = '$' + cost.toFixed(4)
+    const panel = document.createElement('article')
+    panel.style.setProperty('--tone', build.color)
+    panel.innerHTML = `
+      <div class="name"><h3>${build.name}</h3><span class="rank ${build.rank === '1st' ? 'winner' : ''}">${build.rank}</span></div>
+      <button class="zoom" aria-haspopup="dialog"><img alt=""></button><p></p>
+      <dl>
+        <div class="cost"><dt>Stage estimate</dt><dd>${price}</dd></div>
+        <div><dt>Mac FPS</dt><dd>${build.fps}</dd></div>
+        <div><dt>p95 (ms)</dt><dd>${build.p95}</dd></div>
+      </dl>`
+    const image = panel.querySelector('img')
+    panel.querySelector('.zoom').onclick = () => {
+      document.querySelector('#zoom-title').textContent = image.alt
+      dialog.querySelector('img').src = image.src
+      dialog.querySelector('img').alt = image.alt
+      dialog.showModal()
+    }
+    document.querySelector('.grid').append(panel)
+    const bar = document.createElement('span')
+    bar.style.setProperty('--tone', build.color)
+    bar.style.setProperty('--amount', cost)
+    document.querySelector('.bar').append(bar)
+    const row = document.querySelector('tbody').insertRow()
+    row.style.setProperty('--tone', build.color)
+    row.innerHTML = '<th scope="row">' + build.stage + '</th>'
+    for (const value of [build.seconds.toFixed(2), build.input, build.cached, build.output, price]) {
+      row.insertCell().textContent = value.toLocaleString('en-US')
+    }
+    return panel
+  })
+  function selectMoment(moment) {
+    const [label, file, stamp, ...notes] = moment
+    document.querySelector('#moment').textContent = stamp
+    for (const button of navigation.children) button.setAttribute('aria-pressed', button.textContent === label)
+    panels.forEach((panel, index) => {
+      const image = panel.querySelector('img')
+      const build = builds[index]
+      image.src = 'evidence/' + build.path + file + '.png'
+      image.alt = build.name + ' · ' + label + ' · ' + stamp
+      panel.querySelector('p').textContent = notes[index]
+    })
+  }
+  for (const moment of moments) {
+    const button = document.createElement('button')
+    button.textContent = moment[0]
+    button.onclick = () => selectMoment(moment)
+    navigation.append(button)
+  }
+  document.querySelector('.close').onclick = () => dialog.close()
+  selectMoment(moments[4])
+</script>
+</body>
+</html>
