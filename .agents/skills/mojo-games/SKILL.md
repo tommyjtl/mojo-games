@@ -1,0 +1,54 @@
+---
+name: mojo-games
+description: Build and test playable native games in Mojo for Apple silicon and Arduino UNO Q Linux. Use for original games, game loops, renderers, controls, or cross-platform game ports.
+---
+
+# Build a native Mojo game
+
+Read [mojo-syntax](../mojo-syntax/SKILL.md) first. Check the installed
+compiler version. This checkout's [build](../../../build.sh) uses Mojo
+1.2.0 with an SDL2 boundary. Start a new game under `games/<name>/`.
+Preserve existing entry points and give the new game a distinct output path.
+
+## Start on the Mac
+
+1. Make the core action, goal, failure or finish, and restart playable on
+   the host. Use a fixed simulation step and a display-independent state.
+   Handle pressed actions separately from held movement. Support focus
+   loss, pause and a reliable exit.
+2. Keep gameplay, timing, input interpretation, drawing decisions and
+   synthesis in Mojo. For a small SDL2 project, adapt
+   [the loop](../../../games/apex-coast/src/game.mojo) and
+   [native adapter](../../../games/apex-coast/src/sdl.c). Keep their
+   function signatures, channel counts, buffer limits and action bits in
+   sync. The C main calls an exported Mojo function. SDL handles OS events,
+   device and window lifetime, presentation and queued PCM.
+3. For flat graphics, [Canvas](../../../games/apex-coast/src/canvas.mojo)
+   draws half-open spans on the CPU or appends interleaved position and
+   color for a batched SDL geometry call. GPU presentation of a completed
+   pixel buffer alone is still software rasterization. Select a renderer
+   according to the game's needs.
+4. Exercise the normal controls with a bounded deterministic input trace.
+   Record inputs, replay them into a fresh state, check outcomes and
+   inspect frames. Measure a live run separately. Include sound and the
+   most expensive scenes.
+
+## Bring up the Linux target
+
+Follow the [cross-build instructions](../../../README.md). Keep the
+target link library and toolchains outside tracked files. Inspect the
+Mojo object's unresolved symbols when adding standard library features.
+Some code paths require compiler runtime symbols that a bare Zig link
+cannot supply. Prefer a supported runtime or a bounded implementation
+with checked capacities. Record any compromise.
+
+For authorized live tests, verify the board, current app, desktop and
+available input. Stage the ARM64 executable in a user-owned directory.
+Verify its checksum and run the display-free check, then a finite run
+on the active desktop. Use fullscreen desktop fitting and support keypad
+0 for exit. A standalone Linux game needs no Arduino app activation or
+MCU changes.
+
+Document which parts run in Mojo, external dependencies and the reason
+for each exception. Report evidence for each hardware and renderer claim.
+Use [mojo-games-judge](../mojo-games-judge/SKILL.md) for acceptance review.
