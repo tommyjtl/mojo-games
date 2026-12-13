@@ -1,0 +1,5 @@
+driver=x11 output=640x480 fullscreen=1 present=opengl raster=Mojo-CPU-640x480 pad=0 joycons=1+1
+rescued=1 pickup_tick=1095 finish_tick=1996 finish_time=16.633333
+mission intervals=977 seconds=16.631 fps=58.75 median_ms=16.81 p95_ms=19.99 worst_ms=24.93 over_33ms=0
+basin intervals=403 seconds=6.969 fps=57.83 median_ms=16.96 p95_ms=20.78 worst_ms=21.86 over_33ms=0
+audio_samples=798560 status=0

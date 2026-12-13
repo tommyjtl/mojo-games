@@ -21,6 +21,12 @@ Try these prompts in Codex.
 Each project in [games/](games/) has its own README with build instructions,
 controls and test results.
 
+## Games
+
+- [Harbor Light](games/harbor-light/) — Steady a helicopter over a rescue pad at sunset. [GLM and Astra review experiment](journals/005-harbor-light.md)
+- [Floodline](games/floodline/) — Fly a rescue craft into a flooded quarry, hover to winch up the crew and race out over the ridge. [Mac and UNO Q results](games/floodline/RESULTS.md)
+- [Apex Coast](games/apex-coast/) — Race the Kestrel around Cobalt Bay in a one-lap time trial. [Mac and UNO Q results](games/apex-coast/RESULTS.md)
+
 The repository includes [Modular's Mojo syntax skill](.agents/skills/mojo-syntax/SKILL.md)
 from [modular/skills at 1136fefd](https://github.com/modular/skills/tree/1136fefd87a91280023e50e281ec2601c772ade6/mojo-syntax)
 under its [upstream license](.agents/skills/LICENSE.modular).

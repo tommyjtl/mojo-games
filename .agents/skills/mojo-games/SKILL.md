@@ -10,6 +10,11 @@ compiler version. This checkout's [build](../../../build.sh) uses Mojo
 1.2.0 with an SDL2 boundary. Start a new game under `games/<name>/`.
 Preserve existing entry points and give the new game a distinct output path.
 
+Start a [model history](../../../journals/003-model-provenance.md) in the
+game's `RESULTS.md`. Record the model, effort and source for each role and
+handoff. If the runtime omits the model, ask the user once and mark any
+missing details unknown. Keep the history out of blind review inputs.
+
 ## Start on the Mac
 
 1. Make the core action, goal, failure or finish, and restart playable on

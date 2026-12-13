@@ -1,0 +1,5 @@
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+rescued=1 pickup_tick=1095 finish_tick=1996 finish_time=16.633333
+mission intervals=997 seconds=16.591 fps=60.09 median_ms=16.62 p95_ms=20.01 worst_ms=42.73 over_33ms=2
+basin intervals=418 seconds=6.966 fps=60.00 median_ms=16.70 p95_ms=20.16 worst_ms=42.73 over_33ms=2
+audio_samples=798560 status=0

@@ -1,0 +1,33 @@
+PASS position reset at 188, speed reset at 224, exit at 238
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.863 fps=60.43 median_ms=16.64 p95_ms=19.91 worst_ms=29.74 over_33ms=0
+hover intervals=91 seconds=1.518 fps=59.93 median_ms=16.60 p95_ms=20.16 worst_ms=29.74 over_33ms=0
+audio_samples=139104 status=0
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.192 fps=60.35 median_ms=16.53 p95_ms=19.35 worst_ms=21.55 over_33ms=0
+hover intervals=121 seconds=2.017 fps=59.99 median_ms=16.50 p95_ms=19.11 worst_ms=21.55 over_33ms=0
+audio_samples=203616 status=0
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.628 fps=60.37 median_ms=16.66 p95_ms=20.14 worst_ms=25.73 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit

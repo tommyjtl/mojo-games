@@ -4,8 +4,18 @@ cd "$(dirname "$0")"
 
 target=${1:-host}
 out="build/$target"
-source_dir=games/apex-coast/src
+game=${2:-apex-coast}
+case "$game" in
+    apex-coast) ;;
+    floodline) out="$out/floodline-obj" ;;
+    harbor-light) out="$out/harbor-light-obj" ;;
+    *) echo "Unknown game: $game" >&2; exit 64 ;;
+esac
+source_dir="games/$game/src"
 compiler=("${MOJO:-mojo}" build --emit object --fp-mode contract=off)
+if [[ "$game" == harbor-light ]]; then
+    compiler+=(-I games/apex-coast/src)
+fi
 cc=("${CC:-cc}")
 sdl_dir=${SDL2_INCLUDE:-"$(sdl2-config --prefix)/include/SDL2"}
 libs=()
@@ -25,11 +35,11 @@ case "$target" in
         libs+=("-L$sdk" -lSDL2)
         ;;
     *)
-        echo "Usage: bash build.sh [host|unoq]" >&2
+        echo "Usage: bash build.sh [host|unoq] [apex-coast|floodline|harbor-light]" >&2
         exit 64
         ;;
 esac
 mkdir -p "$out"
 "${compiler[@]}" "$source_dir/game.mojo" -o "$out/game.o"
 "${cc[@]}" -O2 -std=c11 -Wall -Wextra -Werror -I"$sdl_dir" "$source_dir/sdl.c" \
-    "$out/game.o" "${libs[@]}" -lm -o "$out/apex-coast"
+    "$out/game.o" "${libs[@]}" -lm -o "build/$target/$game"

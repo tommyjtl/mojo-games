@@ -1,0 +1,125 @@
+[baseline]
+flight.mojo sha256=e19c83e52bb57a02683c179efedb13ef9403cb25aff892da5657f5efbd07c357
+scene.mojo sha256=a605cf38a2bf32eda4414dd101afe09e396b881dae5dc4bb718345f0018c1e28
+harbor-light sha256=6272a71cc149762544b0b80f82dacf19cb85252ce6871dda3a19968b56c241ea
+uno-harbor-light sha256=5ef95ca63710cfa4b5a974c447b1160ce8d938b6c1915337c78551163862d2fd
+check
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+demo
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.854 fps=60.62 median_ms=16.56 p95_ms=19.94 worst_ms=29.49 over_33ms=0
+hover intervals=91 seconds=1.515 fps=60.06 median_ms=16.54 p95_ms=20.13 worst_ms=29.49 over_33ms=0
+audio_samples=135008 status=0
+interrupted
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.177 fps=60.33 median_ms=16.52 p95_ms=19.90 worst_ms=22.68 over_33ms=0
+hover intervals=120 seconds=1.999 fps=60.03 median_ms=16.46 p95_ms=19.95 worst_ms=21.35 over_33ms=0
+audio_samples=202080 status=0
+controls
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.620 fps=60.49 median_ms=16.71 p95_ms=20.61 worst_ms=25.22 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+
+[self-review]
+flight.mojo sha256=e19c83e52bb57a02683c179efedb13ef9403cb25aff892da5657f5efbd07c357
+scene.mojo sha256=f11ae515cf4cb916c31ed4d5810eb07e0fa4ad6092c78dc95f8109550f32c2ff
+harbor-light sha256=cfb7f0480a0fb56c88dc585d18f7da63748b331cdac2728c30213a66206233d0
+uno-harbor-light sha256=be6cfbed41cec2db093a540248b6c0624c311a8456cb39d0130ef1480c01126e
+check
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+demo
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.858 fps=60.53 median_ms=16.60 p95_ms=19.87 worst_ms=21.92 over_33ms=0
+hover intervals=91 seconds=1.517 fps=59.99 median_ms=16.58 p95_ms=19.82 worst_ms=21.92 over_33ms=0
+audio_samples=139104 status=0
+interrupted
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.171 fps=60.42 median_ms=16.73 p95_ms=19.28 worst_ms=26.77 over_33ms=0
+hover intervals=121 seconds=2.015 fps=60.05 median_ms=16.74 p95_ms=19.28 worst_ms=20.29 over_33ms=0
+audio_samples=202592 status=0
+controls
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.621 fps=60.48 median_ms=16.72 p95_ms=19.43 worst_ms=24.81 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+
+[guided]
+flight.mojo sha256=e19c83e52bb57a02683c179efedb13ef9403cb25aff892da5657f5efbd07c357
+scene.mojo sha256=f3b2cc2c8a1522afabc4496cb7c9306bfa4f36c96c71a4a49112c2f8ce53a7eb
+harbor-light sha256=2972a2cfe142ff3a7ba822064873b0da133b611a252f9bdcf341511c2c172fe0
+uno-harbor-light sha256=251b5f67bc59ab5001035756f1116c36d137d22b1a4c2e61022819f6309d5913
+check
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+demo
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.858 fps=60.54 median_ms=16.80 p95_ms=19.47 worst_ms=33.36 over_33ms=1
+hover intervals=91 seconds=1.517 fps=59.97 median_ms=16.80 p95_ms=19.18 worst_ms=33.36 over_33ms=1
+audio_samples=139104 status=0
+interrupted
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.186 fps=60.43 median_ms=16.53 p95_ms=20.56 worst_ms=23.08 over_33ms=0
+hover intervals=120 seconds=2.000 fps=60.01 median_ms=16.44 p95_ms=20.56 worst_ms=23.08 over_33ms=0
+audio_samples=203616 status=0
+controls
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.620 fps=60.50 median_ms=16.78 p95_ms=19.60 worst_ms=24.65 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit

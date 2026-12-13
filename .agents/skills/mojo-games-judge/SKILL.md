@@ -43,3 +43,8 @@ scores open and withhold the combined rating until evidence exists.
 The proposed threshold is 85/100 with all required game gates passing.
 Report reproducible defects in priority order with the smallest retest
 that would resolve each one.
+
+After scoring, include the reviewer's model, effort and source in the
+[model history](../../../journals/003-model-provenance.md) in your report.
+If model identity is unavailable, ask the user once and mark any missing
+details unknown.

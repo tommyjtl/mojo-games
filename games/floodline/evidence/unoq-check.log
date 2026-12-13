@@ -1,0 +1,3 @@
+trace_ticks=1996 input_fnv1a=fd3acd20
+rescued=1 pickup_tick=1095 finish_tick=1996 finish_time=16.633333
+PASS controls pause retry impacts timeout hoist missed-exit PCM record/replay
