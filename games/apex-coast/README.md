@@ -1,5 +1,7 @@
 # Apex Coast
 
+[Development notebook](PROCESS.md) · [Test results](RESULTS.md)
+
 ![Kestrel approaching the bridge at Cobalt Bay](coast.png)
 
 Take the Kestrel around Cobalt Bay in a one-lap time trial. The 2.4 km

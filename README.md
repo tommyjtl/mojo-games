@@ -1,7 +1,7 @@
 # Mojo Games
 
-Two agent skills for building and reviewing native games in Mojo on Apple
-silicon Macs and the Arduino UNO Q Linux desktop.
+Agent skills for building, reviewing and documenting native Mojo games on
+Apple silicon Macs and the Arduino UNO Q Linux desktop.
 
 ## Use the skills
 
@@ -17,13 +17,15 @@ Try these prompts in Codex.
 
 - **[mojo-games](.agents/skills/mojo-games/SKILL.md)** — `$mojo-games Build a playable prototype from my game brief. Include a restart and a deterministic replay. Test on the Mac first.`
 - **[mojo-games-judge](.agents/skills/mojo-games-judge/SKILL.md)** — `$mojo-games-judge Review the current game. Run the headless checks, inspect gameplay snapshots and report which gates still need a player or a board.`
+- **[mojo-games-document](.agents/skills/mojo-games-document/SKILL.md)** — `$mojo-games-document Reconstruct this game's development from the available conversation, Git history and run evidence. Record what we learned and how to retest it.`
 
-Each project in [games/](games/) has its own README with build instructions,
-controls and test results.
+Each game has a README for setup and controls, a `PROCESS.md` lab notebook
+for development history and a `RESULTS.md` for measurements. Browse
+[engineering lessons](journals/index.md#engineering-lessons) by topic.
 
 ## Games
 
-- [Harbor Light](games/harbor-light/) — Steady a helicopter over a rescue pad at sunset. [GLM and Astra review experiment](journals/005-harbor-light.md)
+- [Harbor Light](games/harbor-light/) — Steady a helicopter over a rescue pad at sunset. [Compare the builds and costs](games/harbor-light/RESULTS.md) · [Experiment journal](journals/index.md)
 - [Floodline](games/floodline/) — Fly a rescue craft into a flooded quarry, hover to winch up the crew and race out over the ridge. [Mac and UNO Q results](games/floodline/RESULTS.md)
 - [Apex Coast](games/apex-coast/) — Race the Kestrel around Cobalt Bay in a one-lap time trial. [Mac and UNO Q results](games/apex-coast/RESULTS.md)
 

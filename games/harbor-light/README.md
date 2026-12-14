@@ -1,5 +1,7 @@
 # Harbor Light
 
+[Development notebook](PROCESS.md) · [Compare gameplay, frame times and costs](comparison.html) · [Build results](RESULTS.md)
+
 ![Helicopter approaching the rescue pad at dusk](evidence/approach.png)
 
 Fly up and right to reach the rescue pad. Release the controls early to

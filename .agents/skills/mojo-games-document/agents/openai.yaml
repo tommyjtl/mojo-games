@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mojo Games Notebook"
+  short_description: "Document game development and collect lessons"
+  default_prompt: "Use $mojo-games-document to reconstruct this game’s development from available history and evidence, then index the lessons."

@@ -10,6 +10,10 @@ compiler version. This checkout's [build](../../../build.sh) uses Mojo
 1.2.0 with an SDL2 boundary. Start a new game under `games/<name>/`.
 Preserve existing entry points and give the new game a distinct output path.
 
+Use [mojo-games-document](../mojo-games-document/SKILL.md) throughout the
+build. Consult earlier lessons, start or resume the game's `PROCESS.md`
+and checkpoint significant attempts, feedback and handoffs as they happen.
+
 Start a [model history](../../../journals/003-model-provenance.md) in the
 game's `RESULTS.md`. Record the model, effort and source for each role and
 handoff. If the runtime omits the model, ask the user once and mark any
@@ -57,3 +61,6 @@ MCU changes.
 Document which parts run in Mojo, external dependencies and the reason
 for each exception. Report evidence for each hardware and renderer claim.
 Use [mojo-games-judge](../mojo-games-judge/SKILL.md) for acceptance review.
+Before delivery, finish the notebook retrospective using the available
+conversation and artifacts. Include the disclosed review, index reusable
+lessons and link the record in the final reply.

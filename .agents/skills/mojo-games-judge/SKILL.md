@@ -8,6 +8,8 @@ description: Evaluate a native Mojo game for gameplay, implementation ownership,
 Read the brief and the target game's sources. Use raw replay results, captures
 and timing logs before reading the author's evaluation. Exercise the game
 within the user's execution scope. Keep review independent of implementation.
+Record the verdict and evidence gaps before consulting `PROCESS.md`, the
+author's conclusions or the lessons index. Respect blind review boundaries.
 For Apex Coast, the [run commands](../../../games/apex-coast/README.md#try-the-experiment) include a display-free
 check, snapshots and a finite live demo.
 
@@ -48,3 +50,10 @@ After scoring, include the reviewer's model, effort and source in the
 [model history](../../../journals/003-model-provenance.md) in your report.
 If model identity is unavailable, ask the user once and mark any missing
 details unknown.
+
+After the verdict and any required unblinding, use
+[mojo-games-document](../mojo-games-document/SKILL.md) to check the
+development record against the evidence. Document the review, discrepancies,
+lessons and retests, then link the record for the user. In a restricted
+review, leave integration to the coordinator and follow the requested
+response format.
