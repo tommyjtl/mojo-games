@@ -66,6 +66,10 @@ all 40 reference frames. The user then paused the experiments.
 
 ## Asset creation
 
+The [visual references](REFERENCES.md) compare the playable scene with
+its earlier versions. The [asset credits](CREDITS.md) trace code authorship
+and the modules shared with Apex Coast.
+
 The game reuses Apex Coast's polygon canvas and seven-row typeface. Mojo
 draws the helicopter, tower, pilot, winch, skyline and animated water
 from coordinates, colors and simulation state. A synthesizer generates

@@ -31,10 +31,12 @@ the associated gate unverified.
   Coast target 60 FPS and require at least 30 average FPS with p95 frame
   intervals at most 33.33 ms over a full lap. Report worst stalls, audio
   queue activity and any interruption independently.
-- Review title, action, edge cases and ending at native size. Check whether
-  cue timing, steering recovery, camera, palette and type make the action
-  legible. Ask a player about enjoyment, physical controls and audible cues
-  before closing the hands-on gate.
+- Apply [mojo-games-art's visual review](../mojo-games-art/SKILL.md#visual-review)
+  to the permitted targets and native-size title, action, edge and ending
+  captures. Compare framing, motion, scene detail, silhouettes, palette,
+  type and recovery cues. Cite the frame or sequence behind each finding.
+  Use only the supplied evidence in a blind task. Ask a player about
+  enjoyment, physical controls and audible cues before closing the hands-on gate.
 - Check documented setup against a clean build. Evaluate skill transfer
   separately when a different game has been built using the skill.
 
@@ -51,7 +53,9 @@ After scoring, include the reviewer's model, effort and source in the
 If model identity is unavailable, ask the user once and mark any missing
 details unknown.
 
-After the verdict and any required unblinding, use
+After the verdict and any required unblinding, check the source links in
+`REFERENCES.md` and audit `CREDITS.md` against assets and packaged notices.
+Report missing evidence separately from the 20-point visual score. Use
 [mojo-games-document](../mojo-games-document/SKILL.md) to check the
 development record against the evidence. Document the review, discrepancies,
 lessons and retests, then link the record for the user. In a restricted

@@ -43,6 +43,10 @@ two Mac intervals over 33.33 ms. [Mac replay](evidence/mac-check.log) ·
 
 ## Asset creation
 
+The [visual references](REFERENCES.md) connect the flight brief to
+the saved camera views. The [asset credits](CREDITS.md) identify the
+procedural scene, adapted typeface and desktop icon.
+
 Mojo describes the aircraft in local 3D coordinates. A loop mirrors the
 wings and fins. Each lift fan uses 16 segments, with color and geometry
 responding to time and speed. The quarry routine builds terraced cliffs,

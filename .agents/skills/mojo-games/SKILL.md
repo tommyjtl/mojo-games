@@ -14,6 +14,12 @@ Use [mojo-games-document](../mojo-games-document/SKILL.md) throughout the
 build. Consult earlier lessons, start or resume the game's `PROCESS.md`
 and checkpoint significant attempts, feedback and handoffs as they happen.
 
+For a new game, named reference or asset change, use
+[mojo-games-art](../mojo-games-art/SKILL.md) before drawing or importing.
+Research the intended release, set observable visual targets in
+`REFERENCES.md`, and track asset origins and reuse terms in `CREDITS.md`.
+When the brief is original, use its visual goals as the starting reference.
+
 Start a [model history](../../../journals/003-model-provenance.md) in the
 game's `RESULTS.md`. Record the model, effort and source for each role and
 handoff. If the runtime omits the model, ask the user once and mark any
@@ -39,8 +45,9 @@ missing details unknown. Keep the history out of blind review inputs.
    according to the game's needs.
 4. Exercise the normal controls with a bounded deterministic input trace.
    Record inputs, replay them into a fresh state, check outcomes and
-   inspect frames. Measure a live run separately. Include sound and the
-   most expensive scenes.
+   inspect frames against the visual targets. Capture normal play, the
+   hardest view and a transition. Measure a live run separately. Include
+   sound and the most expensive scenes.
 
 ## Bring up the Linux target
 
@@ -60,6 +67,8 @@ MCU changes.
 
 Document which parts run in Mojo, external dependencies and the reason
 for each exception. Report evidence for each hardware and renderer claim.
+Check the distributed assets and notices against the credits. Supply
+anonymized visual targets and matched captures for blind evaluation.
 Use [mojo-games-judge](../mojo-games-judge/SKILL.md) for acceptance review.
 Before delivery, finish the notebook retrospective using the available
 conversation and artifacts. Include the disclosed review, index reusable

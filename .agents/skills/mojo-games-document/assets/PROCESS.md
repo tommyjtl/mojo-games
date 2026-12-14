@@ -18,9 +18,10 @@ and comparable frames. Repeat for meaningful milestones.}}
 
 ## Asset creation
 
-{{Trace visuals, lettering and sound to their sources. Explain the generation
-or import method, tools, runtime dependencies and how the result was checked.
-Credit supplied, external and reused material where applicable.}}
+{{Link the visual targets in REFERENCES.md and the asset inventory in
+CREDITS.md. Explain how research and tests affected the decisions to
+generate, import, adapt or replace visuals, lettering and sound. Record
+tools, runtime impact, unresolved evidence and changes across builds.}}
 
 ## Review and evidence
 

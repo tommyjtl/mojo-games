@@ -1,6 +1,7 @@
 # Apex Coast
 
 [Development notebook](PROCESS.md) · [Test results](RESULTS.md)
+· [Visual references](REFERENCES.md) · [Asset credits](CREDITS.md)
 
 ![Kestrel approaching the bridge at Cobalt Bay](coast.png)
 

@@ -11,6 +11,12 @@ entry and link it from the affected game's notebook. Keep play instructions
 in the game README and measurements and model history in `RESULTS.md`.
 Link to those records from the notebook.
 
+For asset work and retrospective audits, follow
+[mojo-games-art](../mojo-games-art/SKILL.md) within the allowed scope.
+Link `REFERENCES.md` and `CREDITS.md` from the asset section. Record when
+an influence or asset changed and which evidence drove that change.
+For a blind review, defer these steps until after unblinding.
+
 ## Capture the work
 
 - **Building.** Look up relevant [engineering lessons](../../../journals/index.md#engineering-lessons)
@@ -51,8 +57,8 @@ Link to those records from the notebook.
    and a way to retest. Add or update a short topic link in the journal's
    engineering lessons table. Link corroborating or contrary results to the
    same topic. Keep hypotheses explicit until another trial tests them.
-4. Link the notebook from the game's README. Check the links, reported
-   values and outstanding questions against the source material. In the
+4. Link the notebook, references and credits from the game's README.
+   Check links, reported values and open questions against the evidence. In the
    final reply, link the notebook or journal and summarize the main change,
    transferable lesson and remaining uncertainty. For a read-only task,
    present the record in the reply within the requested format.

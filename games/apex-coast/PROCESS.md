@@ -39,6 +39,10 @@ both machines. [Checks](RESULTS.md#checks-and-open-questions)
 
 ## Asset creation
 
+The [reference comparison](REFERENCES.md) and [asset credits](CREDITS.md)
+were added on December 13. A fresh Mac CPU capture at tick 2,770 matched
+the saved bridge BMP checksum. [Recorded hashes](RESULTS.md#sha-256-receipts)
+
 The chase camera sees the Kestrel from behind. The drawing routine builds
 its body, tires and wing from colored polygons around the rear axle.
 Steering skews the model and distance moves the tire highlights. The road

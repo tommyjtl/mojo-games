@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mojo Games Art"
+  short_description: "Research game visuals, source assets and check credits"
+  default_prompt: "Use $mojo-games-art to research visual references, plan original assets, verify reuse terms and document credits for this game."

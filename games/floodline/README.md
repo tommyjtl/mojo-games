@@ -1,6 +1,7 @@
 # Floodline
 
 [Development notebook](PROCESS.md) · [Test results](RESULTS.md)
+· [Visual references](REFERENCES.md) · [Asset credits](CREDITS.md)
 
 ![The rescue craft banking under the crossing with the pickup ahead](evidence/bank.png)
 
