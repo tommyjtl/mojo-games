@@ -2,6 +2,50 @@
 
 December 12, 2026 · [Playable scene](README.md) · [Blind comparison](../../journals/005-harbor-light.md)
 
+The [December 13 repeat experiment](../../journals/006-review-cost-and-quality.md)
+tested three pairs of reviews against the same starting build.
+[Inspect the six attempts, costs and blind answers](evidence/006/index.html)
+
+In [experiment 007](../../journals/007-compiler-feedback.md), GLM repaired
+four of five failures on each path. Compiler feedback reduced estimated
+repair spend from $0.4057 to $0.0934. [Compare repair paths](evidence/007/index.html)
+
+## What changed for the player
+
+The blind reviewer preferred **C**. Its separate indicators showed that
+the craft was still on the pad when speed interrupted the rescue. By tick
+255, the craft was also off the pad. Only the later playable build kept
+the original cause visible. [Compare six moments across all four builds](comparison.html)
+
+| A · First playable | B · GLM self-review | C · Astra feedback | After judging |
+| --- | --- | --- | --- |
+| ![Off pad](evidence/baseline/outside.png) | ![Combined warning](evidence/self-review/outside.png) | ![Separate indicators](evidence/guided/outside.png) | ![Original cause preserved](evidence/outside.png) |
+
+| Stage | Rank | Clean / interrupted FPS | Clean / interrupted p95 (ms) | OMP seconds | GLM estimate added |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A · Shared build and repairs | 3 | 60.62 / 60.33 | 19.94 / 19.90 | 518.97 | $0.3253 |
+| B · GLM critique and revision | 2 | 60.53 / 60.42 | 19.87 / 19.28 | 79.05 | $0.0834 |
+| C · GLM revision with Astra feedback | 1 | 60.54 / 60.43 | 19.47 / 20.56 | 162.71 | $0.1817 |
+| Playable follow-up | Unranked | 60.43 / 60.35 | 19.91 / 19.35 | 212.61 | $0.2580 |
+
+B and C each started from A. C used **$0.0984 more GLM inference** than B
+before the cost of the Astra review. Counting A once gives **$0.5904** for
+the comparison and **$0.8484** including the follow-up. The shared work
+includes $0.0392 for a discarded attempt. Times sum overlapping invocations.
+Each performance measurement covers one demo.
+
+The [nine-run ledger](evidence/usage.csv) covers 103 GLM responses. The
+estimate uses 109,277 uncached input, 1,177,088 cached input and 88,501
+output tokens at $1.40, $0.26 and $4.40 per million respectively. Costs
+are rounded after summing. Actual charges, credits consumed and Astra costs
+are unknown. [Configured rates](../../journals/004-omp-hover-pilot.md) ·
+[Modular pricing](https://www.modular.com/pricing)
+
+The player's December 13 terminal capture showed **60.26 FPS** over
+395 intervals in 6.555 seconds, p95 19.99 ms, worst 24.15 ms and zero
+intervals over 33.33 ms. The session exited with status 0. The capture
+shows no pickup tick, so it is separate from the timed demo results.
+
 ## Model history
 
 | Role | Model and harness | Effort and source | Work |

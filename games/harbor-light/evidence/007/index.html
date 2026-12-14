@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Light · Compiler feedback</title>
+    <style>
+      :root {
+        --ink: #191f37;
+        --muted: #545e70;
+        --rule: #cbd0d6;
+        --teal: #00695f;
+        --purple: #894b7b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f8f7f3;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        margin: auto;
+        max-width: 1120px;
+        padding: 32px clamp(18px, 4vw, 56px) 52px;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      header,
+      footer {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 12px;
+      }
+      header {
+        text-transform: uppercase;
+        font:
+          600 13px ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      footer {
+        padding-top: 16px;
+        border-top: 2px solid var(--ink);
+        border-bottom: none;
+        gap: 18px;
+        justify-content: start;
+        font-size: 14px;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4.6vw, 57px);
+        line-height: 1.05;
+        letter-spacing: -0.05em;
+        margin: 24px 0 13px;
+      }
+      h2 {
+        font-size: 24px;
+        letter-spacing: -0.035em;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      .lead {
+        font-size: 18px;
+        max-width: 82ch;
+        margin-bottom: 24px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+        margin: 16px 0;
+      }
+      .D,
+      .ok {
+        --tone: var(--teal);
+      }
+      .S {
+        --tone: var(--purple);
+      }
+      .D h3,
+      .S h3,
+      .ok {
+        color: var(--tone);
+      }
+      .failed {
+        color: #a0362c;
+      }
+      .bar {
+        background: #e5e5e3;
+        height: 12px;
+        margin: 9px 0 11px;
+      }
+      .bar div {
+        height: 100%;
+        background: var(--tone);
+      }
+      .metric {
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .meta,
+      .note,
+      .prices,
+      .step span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .note {
+        margin: 12px 0 24px;
+      }
+      .section {
+        margin-top: 36px;
+        padding-bottom: 8px;
+      }
+      details {
+        border-top: 1px solid var(--rule);
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        font-weight: 650;
+        padding: 14px 0;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::before {
+        content: "+";
+        width: 18px;
+        font-size: 20px;
+      }
+      details[open] summary::before {
+        content: "−";
+      }
+      .prices {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .path {
+        border-top: 3px solid var(--tone);
+        padding-top: 10px;
+      }
+      .path .meta {
+        margin: 4px 0 12px;
+      }
+      .step {
+        padding-block: 8px;
+        border-top: 1px solid var(--rule);
+        font-size: 14px;
+      }
+      .step p {
+        overflow-wrap: anywhere;
+      }
+      .section + p {
+        margin-bottom: 10px;
+      }
+      @media (max-width: 660px) {
+        main {
+          padding-top: 18px;
+        }
+        .columns {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        header {
+          font-size: 11px;
+        }
+        summary {
+          flex-wrap: wrap;
+          gap: 3px;
+        }
+        .prices {
+          width: 100%;
+          padding-left: 22px;
+        }
+        .lead {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../006/index.html">← Previous trial · 006</a
+        ><span>Harbor Light · 007 · 13 Dec 2026</span>
+      </header>
+      <h1>Did compiler feedback help?</h1>
+      <p class="lead">
+        GLM-5.3 repaired <strong>four of five builds</strong> in both conditions. Giving it the compiler
+        output cut estimated inference spend by <strong>77%</strong>. Each method fixed one case the other
+        missed.
+      </p>
+      <h2>Estimated GLM cost per repair</h2>
+      <div class="columns">
+        <section class="D">
+          <div class="row">
+            <h3>Diagnostics</h3>
+            <span class="metric">$0.0233</span>
+          </div>
+          <div class="bar"><div style="width: 23.02%"></div></div>
+          <p>3/5 passed on the first round · 4/5 by round three</p>
+          <p class="meta">8 rounds · 67.84 s in OMP · $0.0934 estimated</p>
+        </section>
+        <section class="S">
+          <div class="row">
+            <h3>Status only</h3>
+            <span class="metric">$0.1014</span>
+          </div>
+          <div class="bar"><div style="width: 100%"></div></div>
+          <p>2/5 passed on the first round · 4/5 by round three</p>
+          <p class="meta">9 rounds · 344.04 s in OMP · $0.4057 estimated</p>
+        </section>
+      </div>
+      <p class="note">
+        Each cost includes failed rounds, divided by four working repairs. The untouched control already
+        compiled. The two paths together used an estimated $0.4991 in GLM inference. Actual billing,
+        credits and coordination costs are unknown.
+      </p>
+      <div class="row section">
+        <h2>Five paired repairs</h2>
+        <span class="meta">Diagnostics / status only</span>
+      </div>
+      <details open>
+        <summary>
+          <span>2A &nbsp; Wrong text type</span><span class="prices">$0.0242 / $0.1466</span>
+        </summary>
+        <p>
+          Diagnostics pointed to a label. GLM passed literal text to the font routine. With status alone,
+          GLM introduced obsolete syntax.
+        </p>
+        <div class="columns">
+          <section class="path D">
+            <div class="row">
+              <h3>Diagnostics</h3>
+              <b>$0.0242</b>
+            </div>
+            <div class="meta">Pass · 1 round · 16.281 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 1</b><span>$0.0242</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.37 / 60.31<br />p95 frame time &nbsp; 19.71 / 20.12 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+          <section class="path S">
+            <div class="row">
+              <h3>Status only</h3>
+              <b>$0.1466</b>
+            </div>
+            <div class="meta">Fail · 3 rounds · 132.903 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 1</b><span>$0.0548 · cost stop</span></div>
+              <p>
+                invalid call to &#x27;text&#x27;: value passed to &#x27;words&#x27; cannot be converted
+                from &#x27;String&#x27; to &#x27;StringSpan[ImmStaticOrigin]&#x27;
+              </p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 2</b><span>$0.0400</span></div>
+              <p>expressions must not appear at file scope; move this into a function body</p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 3</b><span>$0.0518 · cost stop</span></div>
+              <p>expressions must not appear at file scope; move this into a function body</p>
+            </div>
+          </section>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span>3G &nbsp; Missing fields and an initializer</span
+          ><span class="prices">$0.0317 / $0.0679</span>
+        </summary>
+        <p>
+          The diagnostic path fixed one initializer by replacing another, then reversed the edit. The
+          status-only path kept both.
+        </p>
+        <div class="columns">
+          <section class="path D">
+            <div class="row">
+              <h3>Diagnostics</h3>
+              <b>$0.0317</b>
+            </div>
+            <div class="meta">Fail · 3 rounds · 23.820 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 1</b><span>$0.0133</span></div>
+              <p>&#x27;self.vy&#x27; is uninitialized at the implicit return from this function</p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 2</b><span>$0.0060</span></div>
+              <p>
+                &#x27;self.lost_timer&#x27; is uninitialized at the implicit return from this function
+              </p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 3</b><span>$0.0124</span></div>
+              <p>&#x27;self.vy&#x27; is uninitialized at the implicit return from this function</p>
+            </div>
+          </section>
+          <section class="path S">
+            <div class="row">
+              <h3>Status only</h3>
+              <b>$0.0679</b>
+            </div>
+            <div class="meta">Pass · 2 rounds · 54.218 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 1</b><span>$0.0304</span></div>
+              <p>&#x27;self.vy&#x27; is uninitialized at the implicit return from this function</p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 2</b><span>$0.0375</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.42 / 60.28<br />p95 frame time &nbsp; 19.68 / 19.95 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span>1A &nbsp; Missing vertical position</span><span class="prices">$0.0147 / $0.0644</span>
+        </summary>
+        <p>Both paths lost another field while restoring y. Each recovered in round two.</p>
+        <div class="columns">
+          <section class="path D">
+            <div class="row">
+              <h3>Diagnostics</h3>
+              <b>$0.0147</b>
+            </div>
+            <div class="meta">Pass · 2 rounds · 14.513 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 1</b><span>$0.0074</span></div>
+              <p>&#x27;Flight&#x27; value has no attribute &#x27;vx&#x27;</p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 2</b><span>$0.0073</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.49 / 60.30<br />p95 frame time &nbsp; 19.85 / 19.45 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+          <section class="path S">
+            <div class="row">
+              <h3>Status only</h3>
+              <b>$0.0644</b>
+            </div>
+            <div class="meta">Pass · 2 rounds · 36.656 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="failed">Round 1</b><span>$0.0501 · cost stop</span></div>
+              <p>invalid redefinition of &#x27;x&#x27;</p>
+            </div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 2</b><span>$0.0142</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.46 / 59.41<br />p95 frame time &nbsp; 20.26 / 19.66 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span>1G &nbsp; Missing vertical velocity</span><span class="prices">$0.0155 / $0.0587</span>
+        </summary>
+        <p>The same one-line fix produced identical Mac binaries.</p>
+        <div class="columns">
+          <section class="path D">
+            <div class="row">
+              <h3>Diagnostics</h3>
+              <b>$0.0155</b>
+            </div>
+            <div class="meta">Pass · 1 round · 7.206 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 1</b><span>$0.0155</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.46 / 60.34<br />p95 frame time &nbsp; 19.93 / 19.65 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+          <section class="path S">
+            <div class="row">
+              <h3>Status only</h3>
+              <b>$0.0587</b>
+            </div>
+            <div class="meta">Pass · 1 round · 56.373 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 1</b><span>$0.0587 · cost stop</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.59 / 60.32<br />p95 frame time &nbsp; 20.46 / 19.53 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span>2G &nbsp; Missing vertical position</span><span class="prices">$0.0072 / $0.0682</span>
+        </summary>
+        <p>
+          Both paths restored y on the first attempt. The status-only run cost over nine times as much.
+        </p>
+        <div class="columns">
+          <section class="path D">
+            <div class="row">
+              <h3>Diagnostics</h3>
+              <b>$0.0072</b>
+            </div>
+            <div class="meta">Pass · 1 round · 6.021 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 1</b><span>$0.0072</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.36 / 60.39<br />p95 frame time &nbsp; 20.09 / 20.33 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+          <section class="path S">
+            <div class="row">
+              <h3>Status only</h3>
+              <b>$0.0682</b>
+            </div>
+            <div class="meta">Pass · 1 round · 63.887 s in OMP</div>
+            <div class="step">
+              <div class="row"><b class="ok">Round 1</b><span>$0.0682 · cost stop</span></div>
+              <p>Mac build passed.</p>
+            </div>
+            <p class="meta">
+              Clean / interrupted FPS &nbsp; 60.41 / 60.34<br />p95 frame time &nbsp; 20.55 / 20.29 ms ·
+              5/5 matching PNGs
+            </p>
+          </section>
+        </div>
+      </details>
+      <h2 class="section">Did the repairs change the game?</h2>
+      <p>
+        All 40 matched frames from the eight repairs were identical to the earlier runnable references.
+        The controls and replays passed. All eight completed the two rescues at ticks 255 and 413.
+      </p>
+      <p class="note">
+        Across 16 repair demos the median was 60.37 FPS. The slowest frame took 111.75 ms in the 1A
+        status-only run. All demos met the p95 target. ARM64 builds passed, with physical UNO Q results
+        still open. Five status-only calls crossed the $0.05 stop threshold while requests were in flight.
+      </p>
+      <footer>
+        <a href="rounds.csv">17 repair rounds</a><a href="paths.csv">Build hashes</a
+        ><a href="edits.txt">Code changes</a> <a href="compiler.log">Compiler output</a
+        ><a href="demos.csv">Demo data</a><a href="mac.log">Mac logs</a>
+        <a href="../../../../journals/007-compiler-feedback.md">Experiment journal</a>
+      </footer>
+    </main>
+  </body>
+</html>

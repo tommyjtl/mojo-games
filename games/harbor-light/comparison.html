@@ -12,7 +12,7 @@
   header, .toolbar, .line, .name { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px }
   header { padding-bottom:20px; border-bottom:2px solid var(--ink); align-items:end }
   h1,h2,h3,p,dl,dd { margin:0 }
-  h1 { font-size:clamp(40px,5.2vw,78px); line-height:1.04; letter-spacing:-.06em }
+  h1 { font-size:clamp(40px,5.2vw,78px); line-height:1.04; letter-spacing:-.04em }
   h2 { font-size:25px; letter-spacing:-.04em }
   h3 { font-size:18px; letter-spacing:-.025em }
   a { color:var(--accent); text-underline-offset:3px }
@@ -62,6 +62,7 @@
     .total { display:flex; align-items:baseline; gap:8px; flex-direction:row-reverse }
     .total a { font-size:25px }
     .grid { grid-template-columns:1fr }
+    nav { display:grid; grid-template-columns:repeat(3,1fr); width:100% }
     nav button { padding:7px 9px }
     .lead { font-size:16px }
   }
@@ -79,7 +80,7 @@
       <a href="#spend">$0.8484 ↓</a>
     </div>
   </header>
-  <p class="lead">One blind reviewer preferred the <strong>Astra-guided revision</strong>. Its separate speed and position indicators made the rescue easier to read. All three builds lost the original cause of a reset after the craft drifted off the pad.</p>
+  <p class="lead">One blind reviewer preferred the <strong>Astra-guided revision</strong> for its separate speed and position indicators. That branch used $0.0984 more in GLM inference than self-review. The fourth build fixes a problem all three shared.</p>
   <section aria-label="Compare the same gameplay moment">
     <div class="toolbar">
       <nav aria-label="Replay moment"></nav>
@@ -87,6 +88,7 @@
     </div>
     <div class="grid"></div>
     <p class="note">FPS and p95 frame times show clean / interrupted runs, in that order. Each Mac demo ran once at 640 × 480 with Metal presentation. All builds completed the pickups at ticks 255 and 413. Physical UNO Q results are pending.</p>
+    <p class="note"><strong>Manual Mac session</strong> · 60.26 FPS · 19.99 ms p95 · 24.15 ms worst · 0 intervals over 33.33 ms. The player’s 6.555-second session is separate from the demos.</p>
   </section>
   <section id="spend">
     <div class="line">
@@ -103,7 +105,7 @@
     </div>
     <p class="note">The comparison cost $0.5904 in estimated GLM usage. The shared build includes $0.0392 for a discarded attempt. Each review branch adds its own cost to the same starting build. The playable follow-up added $0.2580 after ranking, including further edits by GLM. Astra also integrated fixes and refined the artwork.</p>
     <p class="note">OMP counted 103 responses from Modular’s GLM-5.3. Per million tokens the configured rates were $1.40 for uncached input, $0.26 for cache reads and $4.40 for output. Times sum OMP invocations, some of which overlapped. Actual charges, credits used and Astra spend are unknown.</p>
-    <footer><a href="evidence/comparison.log">Comparison logs</a> · <a href="evidence/mac.log">Playable build logs</a> · <a href="RESULTS.md">Model history</a></footer>
+    <footer><a href="evidence/006/index.html">Next experiment · Six review attempts</a> · <a href="evidence/comparison.log">Comparison logs</a> · <a href="evidence/mac.log">Playable build logs</a> · <a href="RESULTS.md">Model history</a></footer>
   </section>
 </main>
 <dialog aria-labelledby="zoom-title">
@@ -121,7 +123,7 @@
     { name: 'Astra feedback', rank: '1st', path: 'guided/', color: '#008780',
       stage: 'GLM revision after Astra review', seconds: 162.71, input: 25122, cached: 301184, output: 15514,
       fps: '60.54 / 60.43', p95: '19.47 / 20.56' },
-    { name: 'Playable today', rank: 'Unranked', path: '', color: '#e87939',
+    { name: 'Playable follow-up', rank: 'Unranked', path: '', color: '#e87939',
       stage: 'Post-review GLM work', seconds: 212.61, input: 29709, cached: 513664, output: 18839,
       fps: '60.43 / 60.35', p95: '19.91 / 19.35' }
   ]
@@ -158,7 +160,7 @@
     document.querySelector('.grid').append(panel)
     const bar = document.createElement('span')
     bar.style.setProperty('--tone', build.color)
-    bar.style.setProperty('--amount', cost)
+    bar.style.setProperty('--amount', cost * 100)
     document.querySelector('.bar').append(bar)
     const row = document.querySelector('tbody').insertRow()
     row.style.setProperty('--tone', build.color)

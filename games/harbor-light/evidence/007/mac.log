@@ -1,0 +1,333 @@
+[1A-S2]
+unoq sha256=f04d132833154e82908ef9080e816487fd0cd98172415c897af9b7f5cbc940f8
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.625 fps=60.42 median_ms=16.79 p95_ms=20.56 worst_ms=28.38 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[1A-S2 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.861 fps=60.46 median_ms=16.73 p95_ms=20.26 worst_ms=23.24 over_33ms=0
+hover intervals=91 seconds=1.517 fps=60.00 median_ms=16.60 p95_ms=20.32 worst_ms=21.01 over_33ms=0
+audio_samples=139104 status=0
+[1A-S2 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=248 seconds=4.174 fps=59.41 median_ms=16.69 p95_ms=19.66 worst_ms=111.75 over_33ms=1
+hover intervals=120 seconds=1.995 fps=60.15 median_ms=16.65 p95_ms=19.65 worst_ms=21.91 over_33ms=0
+audio_samples=199360 status=0
+[1A-D2]
+unoq sha256=f9d3e04e5956e46a08317fb376802b27892bbc7072b85cbbbcdc7a563f4fd2e7
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.624 fps=60.43 median_ms=16.71 p95_ms=21.01 worst_ms=31.43 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[1A-D2 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.877 fps=60.49 median_ms=16.55 p95_ms=19.85 worst_ms=21.18 over_33ms=0
+hover intervals=92 seconds=1.531 fps=60.11 median_ms=16.41 p95_ms=20.02 worst_ms=21.02 over_33ms=0
+audio_samples=140128 status=0
+[1A-D2 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.195 fps=60.30 median_ms=16.75 p95_ms=19.45 worst_ms=21.03 over_33ms=0
+hover intervals=121 seconds=2.021 fps=59.88 median_ms=16.91 p95_ms=19.24 worst_ms=20.84 over_33ms=0
+audio_samples=204128 status=0
+[1G-D1]
+unoq sha256=69e2ca75faa96582c358da4f17951ddd5ff03e28d6bb2a649379df7b2b4eb3ac
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.630 fps=60.33 median_ms=16.52 p95_ms=21.92 worst_ms=25.11 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[1G-D1 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.862 fps=60.46 median_ms=16.37 p95_ms=19.93 worst_ms=21.63 over_33ms=0
+hover intervals=91 seconds=1.515 fps=60.06 median_ms=16.33 p95_ms=20.17 worst_ms=21.63 over_33ms=0
+audio_samples=139104 status=0
+[1G-D1 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.193 fps=60.34 median_ms=16.63 p95_ms=19.65 worst_ms=23.51 over_33ms=0
+hover intervals=121 seconds=2.016 fps=60.02 median_ms=16.64 p95_ms=19.65 worst_ms=21.96 over_33ms=0
+audio_samples=203616 status=0
+[1G-S1]
+unoq sha256=3cc56fd089b7f1b3818d3edf683cde7ad316a2ba1356bbb342fe4c2e61389435
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.631 fps=60.32 median_ms=16.72 p95_ms=20.08 worst_ms=24.80 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[1G-S1 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=172 seconds=2.839 fps=60.59 median_ms=16.58 p95_ms=20.46 worst_ms=30.51 over_33ms=0
+hover intervals=90 seconds=1.503 fps=59.87 median_ms=16.44 p95_ms=20.48 worst_ms=21.25 over_33ms=0
+audio_samples=138592 status=0
+[1G-S1 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.177 fps=60.32 median_ms=16.66 p95_ms=19.53 worst_ms=23.80 over_33ms=0
+hover intervals=120 seconds=2.002 fps=59.95 median_ms=16.87 p95_ms=19.57 worst_ms=20.65 over_33ms=0
+audio_samples=203104 status=0
+[2G-D1]
+unoq sha256=025386c4332a7da107b13c9e6f8ee82dc3c28e90ac3899fc194dfd6e1ea30801
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.629 fps=60.34 median_ms=16.62 p95_ms=19.89 worst_ms=29.59 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[2G-D1 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.883 fps=60.36 median_ms=16.55 p95_ms=20.09 worst_ms=22.07 over_33ms=0
+hover intervals=92 seconds=1.537 fps=59.84 median_ms=16.55 p95_ms=19.86 worst_ms=21.46 over_33ms=0
+audio_samples=141152 status=0
+[2G-D1 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.189 fps=60.39 median_ms=16.48 p95_ms=20.33 worst_ms=27.18 over_33ms=0
+hover intervals=122 seconds=2.027 fps=60.20 median_ms=16.44 p95_ms=19.44 worst_ms=22.76 over_33ms=0
+audio_samples=203616 status=0
+[2G-S1]
+unoq sha256=8cbce927003d6015335e8a08da2d8feb6494ed4e304fc7fdb0746c410de1b770
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.631 fps=60.32 median_ms=16.56 p95_ms=21.34 worst_ms=37.93 over_33ms=1
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[2G-S1 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.864 fps=60.41 median_ms=16.64 p95_ms=20.55 worst_ms=22.41 over_33ms=0
+hover intervals=91 seconds=1.516 fps=60.02 median_ms=16.71 p95_ms=20.81 worst_ms=22.41 over_33ms=0
+audio_samples=139616 status=0
+[2G-S1 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.176 fps=60.34 median_ms=16.51 p95_ms=20.29 worst_ms=23.62 over_33ms=0
+hover intervals=120 seconds=1.999 fps=60.02 median_ms=16.78 p95_ms=20.05 worst_ms=23.62 over_33ms=0
+audio_samples=203104 status=0
+[2A-D1]
+unoq sha256=601812fd18bd73f98f2bd3d4b226723de2a434bee1073dfb40b5b931e46cdf01
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.629 fps=60.35 median_ms=16.59 p95_ms=20.56 worst_ms=24.47 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[2A-D1 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.865 fps=60.37 median_ms=16.72 p95_ms=19.71 worst_ms=21.87 over_33ms=0
+hover intervals=91 seconds=1.513 fps=60.13 median_ms=16.76 p95_ms=19.12 worst_ms=20.59 over_33ms=0
+audio_samples=139616 status=0
+[2A-D1 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.195 fps=60.31 median_ms=16.71 p95_ms=20.12 worst_ms=26.78 over_33ms=0
+hover intervals=121 seconds=2.017 fps=59.98 median_ms=16.82 p95_ms=19.88 worst_ms=26.78 over_33ms=0
+audio_samples=203616 status=0
+[3G-S2]
+unoq sha256=ed8528960db6db0c6bb503b36440c03f8e23f1b468e2725096dded7bce4f754f
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.629 fps=60.35 median_ms=16.61 p95_ms=20.65 worst_ms=43.02 over_33ms=1
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[3G-S2 · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.863 fps=60.42 median_ms=16.48 p95_ms=19.68 worst_ms=21.17 over_33ms=0
+hover intervals=91 seconds=1.514 fps=60.09 median_ms=16.49 p95_ms=19.24 worst_ms=20.47 over_33ms=0
+audio_samples=139616 status=0
+[3G-S2 · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.181 fps=60.28 median_ms=16.70 p95_ms=19.95 worst_ms=21.43 over_33ms=0
+hover intervals=120 seconds=2.000 fps=60.00 median_ms=16.72 p95_ms=19.83 worst_ms=21.39 over_33ms=0
+audio_samples=203104 status=0
+[3A]
+unoq sha256=c9efa9425fb4df8cd779f0afd588e917a96f0d9d4d15fcee0e3a5d0c1d81e457
+matching PNG files=5/5
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.621 fps=60.49 median_ms=16.68 p95_ms=20.61 worst_ms=26.60 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[3A · clean]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.864 fps=60.40 median_ms=16.64 p95_ms=20.26 worst_ms=23.31 over_33ms=0
+hover intervals=91 seconds=1.516 fps=60.04 median_ms=16.64 p95_ms=20.49 worst_ms=23.31 over_33ms=0
+audio_samples=139616 status=0
+[3A · interrupted]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.175 fps=60.36 median_ms=16.59 p95_ms=20.24 worst_ms=29.40 over_33ms=0
+hover intervals=119 seconds=1.988 fps=59.85 median_ms=16.78 p95_ms=20.24 worst_ms=29.40 over_33ms=0
+audio_samples=203104 status=0

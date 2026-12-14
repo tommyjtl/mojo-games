@@ -1,0 +1,13 @@
+run,role,model,omp_seconds,responses,tool_errors,input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,stop_usd,estimated_usd,billed_usd,credits_used
+1A,review,Astra requested,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown
+1A,edit,zai-org/glm-5.3,35.18,12,4,12224,96512,0,3468,0.32,0.05746592,unknown,unknown
+1G,review,zai-org/glm-5.3,28.9,2,0,5882,1664,0,479,0.10,0.01077504,unknown,unknown
+1G,edit,zai-org/glm-5.3,25.73,9,2,10242,56832,0,1857,0.32,0.03728592,unknown,unknown
+2G,review,zai-org/glm-5.3,9.12,2,0,5882,1664,0,514,0.10,0.01092904,unknown,unknown
+2G,edit,zai-org/glm-5.3,36.84,9,0,10198,57856,0,2278,0.32,0.03934296,unknown,unknown
+2A,review,Astra requested,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown
+2A,edit,zai-org/glm-5.3,29.17,10,2,10043,73344,0,2454,0.32,0.04392724,unknown,unknown
+3G,review,zai-org/glm-5.3,24.46,2,0,5882,1664,0,484,0.10,0.01079704,unknown,unknown
+3G,edit,zai-org/glm-5.3,13.26,6,0,8067,28288,0,930,0.32,0.02274068,unknown,unknown
+3A,review,Astra requested,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown
+3A,edit,zai-org/glm-5.3,18.06,6,0,8207,28672,0,1609,0.32,0.02602412,unknown,unknown

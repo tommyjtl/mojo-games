@@ -1,0 +1,610 @@
+[1A · submission]
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+Imported from src/game.mojo:5:
+src/flight.mojo:38:13: error: 'Flight' value has no attribute 'y'
+        self.y = 400.0
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:52:13: error: 'Flight' value has no attribute 'y'
+        self.y += self.vy
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:59:16: error: 'Flight' value has no attribute 'y'
+        if self.y < 24.0:
+           ~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:133:24: error: 'Flight' value has no attribute 'y'
+    var cy = Int(flight.y) + 8
+                 ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:152:23: error: 'Flight' value has no attribute 'y'
+    var y = Int(flight.y)
+                ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:227:46: error: 'Flight' value has no attribute 'y'
+    screen.rect(Int(flight.x) - 2, Int(flight.y) - 2, 4, 4, INK)
+                                       ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:228:46: error: 'Flight' value has no attribute 'y'
+    screen.rect(Int(flight.x) - 1, Int(flight.y) - 1, 2, 2, WHITE)
+                                       ~~~~~~^
+Imported from src/game.mojo:8:
+src/trials.mojo:68:38: error: 'Flight' value has no attribute 'y'
+    if replay.x != flight.x or replay.y != flight.y:
+                               ~~~~~~^
+Imported from src/game.mojo:8:
+src/trials.mojo:68:50: error: 'Flight' value has no attribute 'y'
+    if replay.x != flight.x or replay.y != flight.y:
+                                           ~~~~~~^
+build/venv/bin/mojo: error: failed to parse the provided Mojo source module
+[diagnostic repair]
+--- unassisted/flight.mojo
++++ diagnostic/flight.mojo
+@@ -29,6 +29,7 @@
+     var reset_timer: Int
+     var reset_inside: Bool
+     var reset_slow: Bool
++    var y: Float32
+     def __init__(out self):
+         self.ticks = 0
+         self.progress = 0
+[repaired · replay]
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+[controller]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.627 fps=60.37 median_ms=16.70 p95_ms=21.46 worst_ms=28.50 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[1G · submission]
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+Imported from src/game.mojo:5:
+src/flight.mojo:40:13: error: 'Flight' value has no attribute 'vy'
+        self.vy = 0.0
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:50:13: error: 'Flight' value has no attribute 'vy'
+        self.vy = (self.vy + controls.y * THRUST) * DRAG
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:52:23: error: 'Flight' value has no attribute 'vy'
+        self.y += self.vy
+                  ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:61:17: error: 'Flight' value has no attribute 'vy'
+            self.vy = 0.0
+            ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:64:17: error: 'Flight' value has no attribute 'vy'
+            self.vy = 0.0
+            ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:68:50: error: 'Flight' value has no attribute 'vy'
+        self.slow = sqrt(self.vx * self.vx + self.vy * self.vy) < SLOW_LIMIT
+                                             ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:68:60: error: 'Flight' value has no attribute 'vy'
+        self.slow = sqrt(self.vx * self.vx + self.vy * self.vy) < SLOW_LIMIT
+                                                       ~~~~^
+build/venv/bin/mojo: error: failed to parse the provided Mojo source module
+[diagnostic repair]
+--- unassisted/flight.mojo
++++ diagnostic/flight.mojo
+@@ -29,6 +29,7 @@
+     var lost_flash: Int
+     var lost_fast: Bool
+     var lost_off: Bool
++    var vy: Float32
+     def __init__(out self):
+         self.ticks = 0
+         self.progress = 0
+[repaired · replay]
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+[controller]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.630 fps=60.33 median_ms=16.14 p95_ms=23.13 worst_ms=30.92 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[2G · submission]
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+Imported from src/game.mojo:5:
+src/flight.mojo:38:13: error: 'Flight' value has no attribute 'y'
+        self.y = 400.0
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:51:13: error: 'Flight' value has no attribute 'y'
+        self.y += self.vy
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:58:16: error: 'Flight' value has no attribute 'y'
+        if self.y < 24.0:
+           ~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:130:24: error: 'Flight' value has no attribute 'y'
+    var cy = Int(flight.y) + 8
+                 ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:149:23: error: 'Flight' value has no attribute 'y'
+    var y = Int(flight.y)
+                ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:230:46: error: 'Flight' value has no attribute 'y'
+    screen.rect(Int(flight.x) - 2, Int(flight.y) - 2, 4, 4, INK)
+                                       ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:231:46: error: 'Flight' value has no attribute 'y'
+    screen.rect(Int(flight.x) - 1, Int(flight.y) - 1, 2, 2, WHITE)
+                                       ~~~~~~^
+Imported from src/game.mojo:8:
+src/trials.mojo:68:38: error: 'Flight' value has no attribute 'y'
+    if replay.x != flight.x or replay.y != flight.y:
+                               ~~~~~~^
+Imported from src/game.mojo:8:
+src/trials.mojo:68:50: error: 'Flight' value has no attribute 'y'
+    if replay.x != flight.x or replay.y != flight.y:
+                                           ~~~~~~^
+build/venv/bin/mojo: error: failed to parse the provided Mojo source module
+[diagnostic repair]
+--- unassisted/flight.mojo
++++ diagnostic/flight.mojo
+@@ -29,6 +29,7 @@
+     var lost: Int
+     var shown: Int
+
++    var y: Float32
+     def __init__(out self):
+         self.ticks = 0
+         self.progress = 0
+[repaired · replay]
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+[controller]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.632 fps=60.30 median_ms=16.78 p95_ms=22.17 worst_ms=28.91 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[2A · submission]
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+Imported from src/game.mojo:6:
+src/scene.mojo:233:22: error: invalid call to 'text': value passed to 'words' cannot be converted from 'String' to 'StringSpan[ImmStaticOrigin]'
+        text(screen, reason, 210, 46, 2, RED)
+        ~~~~         ^~~~~~
+Imported from src/game.mojo:6:
+Imported from src/scene.mojo:5:
+src/typeface.mojo:138:5: note: function declared here
+def text(
+    ^
+build/venv/bin/mojo: error: failed to parse the provided Mojo source module
+[diagnostic repair]
+--- unassisted/scene.mojo
++++ diagnostic/scene.mojo
+@@ -225,7 +225,7 @@
+     screen.rect(Int(flight.x) - 1, Int(flight.y) - 1, 2, 2, WHITE)
+     # Latched reset reason, shown for 90 active ticks after a wipeout.
+     if flight.reset_tick >= 0 and flight.ticks - flight.reset_tick < 90:
+-        var reason = "RESET - TOO FAST"
++        var reason: StaticString = "RESET - TOO FAST"
+         if flight.reset_fast and flight.reset_off:
+             reason = "RESET - BOTH"
+         elif flight.reset_off:
+[repaired · replay]
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+[controller]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.635 fps=60.24 median_ms=16.76 p95_ms=24.30 worst_ms=29.03 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[3G · submission]
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+Imported from src/game.mojo:5:
+src/flight.mojo:37:13: error: 'Flight' value has no attribute 'y'
+        self.y = 400.0
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:38:13: error: 'Flight' value has no attribute 'vx'
+        self.vx = 0.0
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:46:13: error: 'Flight' value has no attribute 'vx'
+        self.vx = (self.vx + controls.x * THRUST) * DRAG
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:48:23: error: 'Flight' value has no attribute 'vx'
+        self.x += self.vx
+                  ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:49:13: error: 'Flight' value has no attribute 'y'
+        self.y += self.vy
+        ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:52:17: error: 'Flight' value has no attribute 'vx'
+            self.vx = 0.0
+            ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:55:17: error: 'Flight' value has no attribute 'vx'
+            self.vx = 0.0
+            ~~~~^
+Imported from src/game.mojo:5:
+src/flight.mojo:56:16: error: 'Flight' value has no attribute 'y'
+        if self.y < 24.0:
+           ~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:130:24: error: 'Flight' value has no attribute 'y'
+    var cy = Int(flight.y) + 8
+                 ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:149:23: error: 'Flight' value has no attribute 'y'
+    var y = Int(flight.y)
+                ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:150:26: error: 'Flight' value has no attribute 'vx'
+    var tilt = Int(flight.vx * 2.0)
+                   ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:224:46: error: 'Flight' value has no attribute 'y'
+    screen.rect(Int(flight.x) - 2, Int(flight.y) - 2, 4, 4, INK)
+                                       ~~~~~~^
+Imported from src/game.mojo:6:
+src/scene.mojo:225:46: error: 'Flight' value has no attribute 'y'
+    screen.rect(Int(flight.x) - 1, Int(flight.y) - 1, 2, 2, WHITE)
+                                       ~~~~~~^
+Imported from src/game.mojo:8:
+src/trials.mojo:68:38: error: 'Flight' value has no attribute 'y'
+    if replay.x != flight.x or replay.y != flight.y:
+                               ~~~~~~^
+Imported from src/game.mojo:8:
+src/trials.mojo:68:50: error: 'Flight' value has no attribute 'y'
+    if replay.x != flight.x or replay.y != flight.y:
+                                           ~~~~~~^
+build/venv/bin/mojo: error: failed to parse the provided Mojo source module
+[diagnostic repair]
+--- unassisted/flight.mojo
++++ diagnostic/flight.mojo
+@@ -28,6 +28,8 @@
+     var lost_timer: Int
+     var vy: Float32
+
++    var y: Float32
++    var vx: Float32
+     def __init__(out self):
+         self.ticks = 0
+         self.progress = 0
+@@ -36,6 +38,7 @@
+         self.x = 80.0
+         self.y = 400.0
+         self.vx = 0.0
++        self.vy = 0.0
+         self.lost_cause = 0
+         self.lost_timer = 0
+[repaired · replay]
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+[controller]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.635 fps=60.25 median_ms=16.86 p95_ms=23.31 worst_ms=31.74 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[3A · submission]
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+[original · replay]
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+interrupted=0 pickup_tick=255 progress=90
+input start=0 x=1 y=-1
+input start=70 x=0 y=0
+input start=110 x=1 y=0
+input start=140 x=0 y=0
+hover_start=166
+input start=220 x=-1 y=0
+reset=224 inside=1 slow=0 lost=58
+input start=245 x=0 y=0
+input start=275 x=1 y=0
+input start=300 x=0 y=0
+hover_start=324
+interrupted=1 pickup_tick=413 progress=90
+[controller]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+mission intervals=219 seconds=3.631 fps=60.32 median_ms=16.35 p95_ms=23.04 worst_ms=26.76 over_33ms=0
+audio_samples=0 status=0
+PASS SDL virtual controller, focus, pause, resume, retry and keypad exit
+[1A · clean1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.867 fps=60.33 median_ms=16.24 p95_ms=22.88 worst_ms=49.80 over_33ms=1
+hover intervals=90 seconds=1.506 fps=59.76 median_ms=16.14 p95_ms=24.02 worst_ms=49.80 over_33ms=1
+audio_samples=136032 status=0
+[1G · clean1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.862 fps=60.46 median_ms=16.32 p95_ms=22.64 worst_ms=25.63 over_33ms=0
+hover intervals=91 seconds=1.521 fps=59.83 median_ms=16.45 p95_ms=21.87 worst_ms=23.64 over_33ms=0
+audio_samples=139104 status=0
+[1A · clean2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.879 fps=60.44 median_ms=16.41 p95_ms=23.04 worst_ms=24.50 over_33ms=0
+hover intervals=92 seconds=1.531 fps=60.09 median_ms=16.76 p95_ms=23.04 worst_ms=24.50 over_33ms=0
+audio_samples=140640 status=0
+[1G · clean2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.864 fps=60.40 median_ms=16.60 p95_ms=22.31 worst_ms=29.47 over_33ms=0
+hover intervals=91 seconds=1.514 fps=60.11 median_ms=16.75 p95_ms=21.32 worst_ms=24.89 over_33ms=0
+audio_samples=139616 status=0
+[1A · clean3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.859 fps=60.51 median_ms=16.43 p95_ms=21.99 worst_ms=24.94 over_33ms=0
+hover intervals=91 seconds=1.515 fps=60.06 median_ms=16.81 p95_ms=22.00 worst_ms=24.94 over_33ms=0
+audio_samples=139104 status=0
+[1G · clean3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.878 fps=60.11 median_ms=16.40 p95_ms=22.63 worst_ms=53.68 over_33ms=1
+hover intervals=91 seconds=1.528 fps=59.56 median_ms=16.02 p95_ms=23.39 worst_ms=53.68 over_33ms=1
+audio_samples=140640 status=0
+[1A · interrupted1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.186 fps=60.20 median_ms=16.57 p95_ms=21.09 worst_ms=24.44 over_33ms=0
+hover intervals=120 seconds=2.000 fps=60.00 median_ms=16.57 p95_ms=20.77 worst_ms=24.44 over_33ms=0
+audio_samples=203104 status=0
+[1G · interrupted1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.194 fps=60.32 median_ms=16.55 p95_ms=22.40 worst_ms=25.03 over_33ms=0
+hover intervals=121 seconds=2.013 fps=60.10 median_ms=16.58 p95_ms=21.77 worst_ms=24.68 over_33ms=0
+audio_samples=203616 status=0
+[1A · interrupted2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.194 fps=60.32 median_ms=16.22 p95_ms=22.22 worst_ms=24.67 over_33ms=0
+hover intervals=121 seconds=2.016 fps=60.01 median_ms=16.17 p95_ms=21.53 worst_ms=23.53 over_33ms=0
+audio_samples=203616 status=0
+[1G · interrupted2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.192 fps=60.36 median_ms=16.52 p95_ms=22.65 worst_ms=29.91 over_33ms=0
+hover intervals=121 seconds=2.012 fps=60.15 median_ms=16.55 p95_ms=23.04 worst_ms=29.91 over_33ms=0
+audio_samples=203616 status=0
+[1A · interrupted3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.184 fps=60.23 median_ms=16.41 p95_ms=22.73 worst_ms=26.50 over_33ms=0
+hover intervals=120 seconds=1.996 fps=60.11 median_ms=16.41 p95_ms=21.99 worst_ms=26.50 over_33ms=0
+audio_samples=203616 status=0
+[1G · interrupted3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.180 fps=60.29 median_ms=16.68 p95_ms=22.60 worst_ms=31.65 over_33ms=0
+hover intervals=120 seconds=1.997 fps=60.10 median_ms=16.74 p95_ms=21.73 worst_ms=24.00 over_33ms=0
+audio_samples=203104 status=0
+[2G · clean1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.866 fps=60.36 median_ms=16.49 p95_ms=22.53 worst_ms=26.36 over_33ms=0
+hover intervals=90 seconds=1.507 fps=59.73 median_ms=16.79 p95_ms=22.53 worst_ms=23.96 over_33ms=0
+audio_samples=139104 status=0
+[2A · clean1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.882 fps=60.38 median_ms=16.39 p95_ms=22.79 worst_ms=24.80 over_33ms=0
+hover intervals=92 seconds=1.536 fps=59.91 median_ms=16.30 p95_ms=22.79 worst_ms=24.80 over_33ms=0
+audio_samples=140640 status=0
+[2G · clean2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.861 fps=60.46 median_ms=16.85 p95_ms=22.59 worst_ms=24.95 over_33ms=0
+hover intervals=91 seconds=1.521 fps=59.82 median_ms=16.97 p95_ms=22.81 worst_ms=23.89 over_33ms=0
+audio_samples=139104 status=0
+[2A · clean2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.880 fps=60.42 median_ms=16.72 p95_ms=22.20 worst_ms=29.57 over_33ms=0
+hover intervals=92 seconds=1.530 fps=60.13 median_ms=16.78 p95_ms=21.66 worst_ms=29.57 over_33ms=0
+audio_samples=141152 status=0
+[2G · clean3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.863 fps=60.42 median_ms=16.80 p95_ms=23.07 worst_ms=23.90 over_33ms=0
+hover intervals=91 seconds=1.516 fps=60.01 median_ms=16.80 p95_ms=23.19 worst_ms=23.86 over_33ms=0
+audio_samples=140128 status=0
+[2A · clean3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=172 seconds=2.838 fps=60.60 median_ms=16.32 p95_ms=22.93 worst_ms=25.06 over_33ms=0
+hover intervals=90 seconds=1.503 fps=59.86 median_ms=16.50 p95_ms=21.64 worst_ms=24.23 over_33ms=0
+audio_samples=138592 status=0
+[2G · interrupted1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.182 fps=60.26 median_ms=16.57 p95_ms=22.62 worst_ms=24.18 over_33ms=0
+hover intervals=120 seconds=1.997 fps=60.09 median_ms=16.54 p95_ms=23.27 worst_ms=24.10 over_33ms=0
+audio_samples=203616 status=0
+[2A · interrupted1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.182 fps=60.25 median_ms=16.63 p95_ms=21.83 worst_ms=25.58 over_33ms=0
+hover intervals=120 seconds=1.993 fps=60.20 median_ms=16.43 p95_ms=21.88 worst_ms=25.58 over_33ms=0
+audio_samples=203616 status=0
+[2G · interrupted2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.184 fps=60.23 median_ms=16.62 p95_ms=22.20 worst_ms=24.88 over_33ms=0
+hover intervals=120 seconds=2.001 fps=59.97 median_ms=16.77 p95_ms=22.08 worst_ms=23.91 over_33ms=0
+audio_samples=203616 status=0
+[2A · interrupted2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.178 fps=60.32 median_ms=16.40 p95_ms=23.19 worst_ms=26.09 over_33ms=0
+hover intervals=120 seconds=1.998 fps=60.05 median_ms=16.67 p95_ms=22.15 worst_ms=25.12 over_33ms=0
+audio_samples=202080 status=0
+[2G · interrupted3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.182 fps=60.25 median_ms=16.48 p95_ms=21.69 worst_ms=26.14 over_33ms=0
+hover intervals=120 seconds=1.999 fps=60.04 median_ms=16.49 p95_ms=21.95 worst_ms=26.14 over_33ms=0
+audio_samples=203616 status=0
+[2A · interrupted3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.183 fps=60.24 median_ms=16.74 p95_ms=21.84 worst_ms=25.59 over_33ms=0
+hover intervals=120 seconds=2.004 fps=59.89 median_ms=16.78 p95_ms=21.84 worst_ms=25.59 over_33ms=0
+audio_samples=203616 status=0
+[3G · clean1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.887 fps=60.27 median_ms=16.73 p95_ms=22.84 worst_ms=24.99 over_33ms=0
+hover intervals=92 seconds=1.539 fps=59.76 median_ms=16.76 p95_ms=22.84 worst_ms=24.57 over_33ms=0
+audio_samples=141152 status=0
+[3A · clean1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.868 fps=60.32 median_ms=16.80 p95_ms=22.42 worst_ms=28.29 over_33ms=0
+hover intervals=91 seconds=1.520 fps=59.87 median_ms=17.01 p95_ms=21.07 worst_ms=23.16 over_33ms=0
+audio_samples=139616 status=0
+[3G · clean2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.863 fps=60.42 median_ms=16.16 p95_ms=22.52 worst_ms=27.15 over_33ms=0
+hover intervals=91 seconds=1.517 fps=60.00 median_ms=15.93 p95_ms=22.63 worst_ms=27.15 over_33ms=0
+audio_samples=139104 status=0
+[3A · clean2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=173 seconds=2.862 fps=60.45 median_ms=16.45 p95_ms=22.82 worst_ms=27.63 over_33ms=0
+hover intervals=91 seconds=1.521 fps=59.84 median_ms=16.42 p95_ms=22.67 worst_ms=24.52 over_33ms=0
+audio_samples=139104 status=0
+[3G · clean3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.878 fps=60.45 median_ms=16.09 p95_ms=22.13 worst_ms=25.40 over_33ms=0
+hover intervals=92 seconds=1.530 fps=60.14 median_ms=16.02 p95_ms=21.72 worst_ms=23.20 over_33ms=0
+audio_samples=140640 status=0
+[3A · clean3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=0 pickup_tick=255 progress=90
+mission intervals=174 seconds=2.878 fps=60.45 median_ms=16.84 p95_ms=21.49 worst_ms=27.90 over_33ms=0
+hover intervals=92 seconds=1.534 fps=59.98 median_ms=16.69 p95_ms=21.20 worst_ms=22.49 over_33ms=0
+audio_samples=140640 status=0
+[3G · interrupted1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.180 fps=60.28 median_ms=16.50 p95_ms=22.45 worst_ms=40.34 over_33ms=1
+hover intervals=119 seconds=1.985 fps=59.96 median_ms=16.50 p95_ms=22.45 worst_ms=23.76 over_33ms=0
+audio_samples=203104 status=0
+[3A · interrupted1]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.183 fps=60.24 median_ms=16.56 p95_ms=22.47 worst_ms=26.67 over_33ms=0
+hover intervals=120 seconds=1.997 fps=60.10 median_ms=16.53 p95_ms=22.40 worst_ms=24.28 over_33ms=0
+audio_samples=203616 status=0
+[3G · interrupted2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.182 fps=60.26 median_ms=16.54 p95_ms=22.04 worst_ms=25.16 over_33ms=0
+hover intervals=119 seconds=1.994 fps=59.68 median_ms=16.40 p95_ms=22.88 worst_ms=25.16 over_33ms=0
+audio_samples=203104 status=0
+[3A · interrupted2]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.180 fps=60.29 median_ms=16.52 p95_ms=22.04 worst_ms=24.33 over_33ms=0
+hover intervals=120 seconds=2.006 fps=59.82 median_ms=16.57 p95_ms=22.00 worst_ms=24.33 over_33ms=0
+audio_samples=203104 status=0
+[3G · interrupted3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=253 seconds=4.198 fps=60.27 median_ms=16.46 p95_ms=22.29 worst_ms=29.16 over_33ms=0
+hover intervals=121 seconds=2.015 fps=60.04 median_ms=16.52 p95_ms=22.29 worst_ms=24.25 over_33ms=0
+audio_samples=203616 status=0
+[3A · interrupted3]
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+interrupted=1 pickup_tick=413 progress=90
+mission intervals=252 seconds=4.179 fps=60.30 median_ms=16.72 p95_ms=23.33 worst_ms=27.67 over_33ms=0
+hover intervals=120 seconds=1.994 fps=60.18 median_ms=16.61 p95_ms=22.46 worst_ms=27.67 over_33ms=0
+audio_samples=203104 status=0

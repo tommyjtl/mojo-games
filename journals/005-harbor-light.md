@@ -2,6 +2,10 @@
 
 December 12, 2026 · [Plan](002-model-orchestration.md) · [Pilot](004-omp-hover-pilot.md)
 
+[Compare all four builds](../games/harbor-light/comparison.html) ·
+[Run costs](../games/harbor-light/evidence/usage.csv) ·
+[Results from three more review pairs](006-review-cost-and-quality.md)
+
 Can a short review from Astra make the pickup easier to understand than
 GLM's own review? Start with the same working scene and allow GLM one
 revision per review. Keep the player controls, simulation, traces, camera

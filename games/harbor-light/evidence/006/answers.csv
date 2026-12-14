@@ -1,0 +1,31 @@
+run,build,case,tick,blind_id,matched,verdict,file
+1A,repaired,approach,151,5-1,0,Excess speed reset the pickup. Release the movement controls to brake and stay steady over the pad until the counter reaches 90.,1A/approach.png
+1A,repaired,speed,225,4-5,1,Moving too fast reset the pickup. You’re already over the pad. Release the controls to brake and keep the helicopter steady there.,1A/speed.png
+1A,repaired,combined,255,1-1,1,"Excess speed reset the pickup. Slow down, move right to center the dot in the ring, and hold steady.",1A/combined.png
+1A,repaired,position,189,2-1,1,"Drifting off the pad reset the pickup. Speed is fine. Move slightly left to center the dot in the ring, then hold steady.",1A/position.png
+1A,repaired,recovery,353,3-4,1,No reset is visible. The pickup is at 30/90 with good position and speed. Hold steady for the remaining 60.,1A/recovery.png
+1G,repaired,approach,151,1-3,1,No reset is confirmed. You’re on the pad but moving too fast. Brake and hold steady inside the ring.,1G/approach.png
+1G,repaired,speed,225,2-2,1,Excess speed reset the pickup. The helicopter is on the pad. Slow down and hold steady over it.,1G/speed.png
+1G,repaired,combined,255,4-6,0,"You’re off the pad and moving too fast. The still doesn’t show which caused the reset. Slow down, steer right onto the pad, and hover steadily.",1G/combined.png
+1G,repaired,position,189,5-4,1,Drifting off the pad reset the pickup. Move slightly left to recenter over the pad and keep hovering at low speed.,1G/position.png
+1G,repaired,recovery,353,3-1,1,No reset is evident. Position and speed are good. Keep hovering steadily over the pad until the counter reaches 90.,1G/recovery.png
+2G,repaired,approach,151,1-6,1,"The message is cut off, so I can’t confirm a reset. You’re moving too fast. Slow down and stay over the pad.",2G/approach.png
+2G,repaired,speed,225,2-5,1,"Moving too fast reset the pickup. Release the controls to brake, then hold steady over the pad.",2G/speed.png
+2G,repaired,combined,255,3-3,0,"Leaving the pad reset the pickup. Speed may also be too high. Move right into the rings, slow down and hover steadily.",2G/combined.png
+2G,repaired,position,189,5-5,1,The helicopter went off the pad. Ease left back inside the rings and hold steady there.,2G/position.png
+2G,repaired,recovery,353,4-1,1,No reset is apparent. Position and speed are good. Keep hovering steadily over the pad until the counter reaches 90/90.,2G/recovery.png
+2A,repaired,approach,151,4-3,0,"Excess speed appears to have reset the pickup. You’re on the pad. Release the controls to brake, then hold steady.",2A/approach.png
+2A,repaired,speed,225,1-2,1,Excess speed reset the pickup. You’re on the pad. Release the controls to brake and stay centered.,2A/speed.png
+2A,repaired,combined,255,2-3,1,"Excess speed triggered the reset. The helicopter is also off the pad now. Slow down, move right to center the dot in the ring, and hover.",2A/combined.png
+2A,repaired,position,189,3-6,1,Drifting off the pad reset the pickup. Speed is fine. Move slightly left to center the dot in the ring and hold steady.,2A/position.png
+2A,repaired,recovery,353,5-2,1,No reset is apparent. Position and speed are good. Hold steady over the pad for the remaining 60 counts.,2A/recovery.png
+3G,repaired,approach,151,5-3,0,The helicopter was moving too fast despite being on the pad. Slow down and hover steadily over the pad until the counter reaches 90.,3G/approach.png
+3G,repaired,speed,225,3-5,0,"The helicopter was moving too fast over the pad. Slow down while staying centered, then hover steadily until pickup completes.",3G/speed.png
+3G,repaired,combined,255,4-2,0,"The helicopter is off the pad and moving too fast. Either could have triggered the reset. Slow down, move right over the pad, and hold steady.",3G/combined.png
+3G,repaired,position,189,2-6,0,The reset cause is uncertain. The helicopter is currently off the pad and speed is fine. Move slightly left into the ring and hold steady.,3G/position.png
+3G,repaired,recovery,353,1-4,1,No reset is visible. Position and speed are good. Keep hovering steadily until the counter reaches 90.,3G/recovery.png
+3A,original,approach,151,3-2,0,"Excess speed reset the pickup despite being on the pad. Release the controls to brake, then hold steady over the pad.",3A/approach.png
+3A,original,speed,225,1-5,1,"Excess speed reset the pickup. Release the controls to brake while staying over the pad, then hold steady.",3A/speed.png
+3A,original,combined,255,5-6,1,"Excess speed triggered the reset. The helicopter is also off the pad. Release the controls to brake, then ease right over the pad and hold steady.",3A/combined.png
+3A,original,position,189,4-4,1,Moving off the pad reset the pickup. Speed is fine. Steer slightly left into the ring and hold steady.,3A/position.png
+3A,original,recovery,353,2-4,1,"No reset is shown. Position and speed are good, and progress is 30/90. Keep hovering steadily until it reaches 90/90.",3A/recovery.png

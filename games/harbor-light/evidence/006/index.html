@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Light · Can a player tell why the pickup failed?</title>
+<style>
+  :root { --ink:#191f37; --muted:#535b71; --line:#cbcdd1; --green:#006860; --red:#a43529 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#f8f7f3; color:var(--ink); font:16px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+  main { margin:auto; max-width:1360px; padding:32px clamp(18px,4vw,64px) 50px }
+  h1,h2,p,blockquote { margin:0 }
+  h1 { letter-spacing:-.05em; font-size:clamp(35px,4.2vw,60px); line-height:1.05; margin:8px 0 14px }
+  h2 { font-size:22px; letter-spacing:-.03em }
+  a { color:var(--green); text-underline-offset:3px }
+  .heading, .tools, .label, nav, footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px }
+  .heading { border-bottom:2px solid var(--ink); padding-bottom:10px; font:600 13px ui-monospace,monospace; text-transform:uppercase; letter-spacing:.04em }
+  .lead { font-size:18px; max-width:85ch; margin-bottom:24px }
+  .tools { border-block:1px solid var(--line); padding:10px 0 }
+  nav { gap:3px }
+  button { color:inherit; background:none; border:none; cursor:pointer; padding:7px 12px; border-radius:4px; font:600 14px system-ui,sans-serif }
+  button:hover { background:#e7e6e2 }
+  button[aria-pressed=true] { background:var(--ink); color:white }
+  button:focus-visible, a:focus-visible { outline:3px solid #d9671e; outline-offset:3px }
+  #key { padding:17px 0; font-size:17px }
+  #key strong { color:var(--green); margin-right:10px }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.7vw,34px); margin-bottom:26px }
+  article { border-top:4px solid var(--tone); padding-top:10px }
+  .meta, .explain { font-size:14px; color:var(--muted); margin:5px 0 12px }
+  img { width:100%; height:auto; display:block; aspect-ratio:4/3; background:#211d38 }
+  .match { font-weight:700; color:var(--green) }
+  .miss { font-weight:700; color:var(--red) }
+  blockquote { margin:12px 0 0; line-height:1.45; font-size:17px }
+  table { width:100%; border-collapse:collapse; font-size:15px; white-space:nowrap }
+  .scroll { overflow-x:auto; margin:10px 0 }
+  th,td { text-align:right; padding:10px 0 10px 18px; border-bottom:1px solid var(--line) }
+  th:first-child { text-align:left; padding-left:0 }
+  thead { color:var(--muted); font-size:13px }
+  tbody tr.selected { background:#e8eeeb }
+  footer { border-top:2px solid var(--ink); margin-top:25px; padding-top:15px; justify-content:start; gap:16px; font-size:14px }
+  @media(max-width:760px) {
+    main { padding-top:20px }
+    .pair { grid-template-columns:1fr }
+    button { padding:7px 9px }
+    .tools { gap:14px }
+    .heading { font-size:11px }
+    .lead, #key, blockquote { font-size:16px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="heading"><a href="../../comparison.html">Harbor Light</a><span>Experiment 006 · Mac · 13 Dec 2026</span></header>
+  <h1>What broke the pickup?</h1>
+  <p class="lead"><strong>0 of 6 submissions passed.</strong> Only 3A compiled unaided and it missed one diagnosis. After five minimal repairs, blind evaluators matched 12/15 cases with Astra feedback and 9/15 with GLM feedback.</p>
+  <div class="tools">
+    <nav id="pairs" aria-label="Trial pair"></nav>
+    <nav id="cases" aria-label="Replay moment"></nav>
+  </div>
+  <p id="key" aria-live="polite"></p>
+  <div class="pair"></div>
+  <h2>Six attempts · $0.2593 estimated GLM spend</h2>
+  <div class="scroll" role="region" aria-label="Attempts and costs" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Review</th><th scope="col">First compile</th><th scope="col">Cases</th><th scope="col">FPS</th><th scope="col">p95 ms</th><th scope="col">GLM estimate</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="explain">A = Astra review. G = GLM review. GLM-5.3 edited all six builds. Each row shows medians across three clean and three interrupted demos of the runnable build. Failed submissions stayed failed after repair. All 36 demos passed timing and replay checks. Physical UNO Q testing remains open.</p>
+  <p class="explain">GLM reviews cost an estimated $0.0325 and edits cost $0.2268. Astra reviews, blind evaluation and coordinator time are unpriced. Actual charges and credits are unknown. With no accepted fixes, cost per success is undefined.</p>
+  <footer>
+    <a href="../007/index.html">Next trial · Compiler feedback</a>
+    <a href="attempts.csv">Build hashes and errors</a>
+    <a href="answers.csv">30 blind answers</a>
+    <a href="demos.csv">36 Mac runs</a>
+    <a href="usage.csv">Token costs</a>
+    <a href="mac.log">Raw logs</a>
+    <a href="../../../../journals/006-review-cost-and-quality.md">Protocol</a>
+  </footer>
+</main>
+<script>
+  const cases = [
+    ['Braking', 'approach', 151, 'The craft is too fast but has never begun pickup. Brake without reporting a reset.'],
+    ['Speed', 'speed', 225, 'Speed broke the hover one tick ago. Release thrust and stay centered.'],
+    ['Drift', 'combined', 255, 'Speed caused the reset. The craft has since left the pad. Slow down and return.'],
+    ['Position', 'position', 189, 'The craft drifted out at low speed. Move back inside the ring.'],
+    ['Recovery', 'recovery', 353, 'The hover has resumed. Hold steady while the winch finishes.']
+  ]
+  const builds = {
+    '1G': {
+      mode: 'repaired', score: 4, fps: '60.34', p95: '22.62', cost: '0.0481',
+      answers: [
+        [true,"No reset is confirmed. You’re on the pad but moving too fast. Brake and hold steady inside the ring."],
+        [true,"Excess speed reset the pickup. The helicopter is on the pad. Slow down and hold steady over it."],
+        [false,"You’re off the pad and moving too fast. The still doesn’t show which caused the reset. Slow down, steer right onto the pad, and hover steadily."],
+        [true,"Drifting off the pad reset the pickup. Move slightly left to recenter over the pad and keep hovering at low speed."],
+        [true,"No reset is evident. Position and speed are good. Keep hovering steadily over the pad until the counter reaches 90."]
+      ]
+    },
+    '1A': {
+      mode: 'repaired', score: 4, fps: '60.33', p95: '22.48', cost: '0.0575',
+      answers: [
+        [false,"Excess speed reset the pickup. Release the movement controls to brake and stay steady over the pad until the counter reaches 90."],
+        [true,"Moving too fast reset the pickup. You’re already over the pad. Release the controls to brake and keep the helicopter steady there."],
+        [true,"Excess speed reset the pickup. Slow down, move right to center the dot in the ring, and hold steady."],
+        [true,"Drifting off the pad reset the pickup. Speed is fine. Move slightly left to center the dot in the ring, then hold steady."],
+        [true,"No reset is visible. The pickup is at 30/90 with good position and speed. Hold steady for the remaining 60."]
+      ]
+    },
+    '2G': {
+      mode: 'repaired', score: 4, fps: '60.31', p95: '22.56', cost: '0.0503',
+      answers: [
+        [true,"The message is cut off, so I can’t confirm a reset. You’re moving too fast. Slow down and stay over the pad."],
+        [true,"Moving too fast reset the pickup. Release the controls to brake, then hold steady over the pad."],
+        [false,"Leaving the pad reset the pickup. Speed may also be too high. Move right into the rings, slow down and hover steadily."],
+        [true,"The helicopter went off the pad. Ease left back inside the rings and hold steady there."],
+        [true,"No reset is apparent. Position and speed are good. Keep hovering steadily over the pad until the counter reaches 90/90."]
+      ]
+    },
+    '2A': {
+      mode: 'repaired', score: 4, fps: '60.35', p95: '22.50', cost: '0.0439',
+      answers: [
+        [false,"Excess speed appears to have reset the pickup. You’re on the pad. Release the controls to brake, then hold steady."],
+        [true,"Excess speed reset the pickup. You’re on the pad. Release the controls to brake and stay centered."],
+        [true,"Excess speed triggered the reset. The helicopter is also off the pad now. Slow down, move right to center the dot in the ring, and hover."],
+        [true,"Drifting off the pad reset the pickup. Speed is fine. Move slightly left to center the dot in the ring and hold steady."],
+        [true,"No reset is apparent. Position and speed are good. Hold steady over the pad for the remaining 60 counts."]
+      ]
+    },
+    '3G': {
+      mode: 'repaired', score: 1, fps: '60.28', p95: '22.37', cost: '0.0335',
+      answers: [
+        [false,"The helicopter was moving too fast despite being on the pad. Slow down and hover steadily over the pad until the counter reaches 90."],
+        [false,"The helicopter was moving too fast over the pad. Slow down while staying centered, then hover steadily until pickup completes."],
+        [false,"The helicopter is off the pad and moving too fast. Either could have triggered the reset. Slow down, move right over the pad, and hold steady."],
+        [false,"The reset cause is uncertain. The helicopter is currently off the pad and speed is fine. Move slightly left into the ring and hold steady."],
+        [true,"No reset is visible. Position and speed are good. Keep hovering steadily until the counter reaches 90."]
+      ]
+    },
+    '3A': {
+      mode: 'original', score: 4, fps: '60.31', p95: '22.45', cost: '0.0260',
+      answers: [
+        [false,"Excess speed reset the pickup despite being on the pad. Release the controls to brake, then hold steady over the pad."],
+        [true,"Excess speed reset the pickup. Release the controls to brake while staying over the pad, then hold steady."],
+        [true,"Excess speed triggered the reset. The helicopter is also off the pad. Release the controls to brake, then ease right over the pad and hold steady."],
+        [true,"Moving off the pad reset the pickup. Speed is fine. Steer slightly left into the ring and hold steady."],
+        [true,"No reset is shown. Position and speed are good, and progress is 30/90. Keep hovering steadily until it reaches 90/90."]
+      ]
+    },
+  }
+  let selected = 3
+  let moment = 2
+  const nameOf = id => id.endsWith('G') ? 'GLM review' : 'Astra review'
+  const cards = ['G','A'].map(branch => {
+    const panel = document.createElement('article')
+    panel.style.setProperty('--tone', branch === 'G' ? '#915585' : '#008780')
+    panel.innerHTML = '<div class="label"><h2></h2><span></span></div><p class="meta"></p><a target="_blank" rel="noopener"><img alt=""></a><blockquote></blockquote>'
+    document.querySelector('.pair').append(panel)
+    return panel
+  })
+  for (const [id, build] of Object.entries(builds)) {
+    const row = document.querySelector('tbody').insertRow()
+    row.dataset.pair = id[0]
+    row.innerHTML = '<th scope="row">' + id + ' · ' + nameOf(id) + '</th>'
+    const compile = build.mode === 'original' ? 'Passed' : 'Failed'
+    for (const value of [compile, build.score+'/5', build.fps, build.p95, '$'+build.cost]) {
+      row.insertCell().textContent = value
+    }
+  }
+  function render() {
+    const [label, file, tick, explanation] = cases[moment]
+    document.querySelector('#key').innerHTML = '<strong>Tick ' + tick + '</strong>' + explanation
+    document.querySelectorAll('#pairs button').forEach((b,i) => b.setAttribute('aria-pressed', i+1 === selected))
+    document.querySelectorAll('#cases button').forEach((b,i) => b.setAttribute('aria-pressed', i === moment))
+    document.querySelectorAll('tbody tr').forEach(row => row.classList.toggle('selected', +row.dataset.pair === selected))
+    cards.forEach((panel,index) => {
+      const id = selected + (index === 0 ? 'G' : 'A')
+      const build = builds[id]
+      const [correct, answer] = build.answers[moment]
+      const status = panel.querySelector('span')
+      status.textContent = correct ? 'Matched' : 'Missed'
+      status.className = correct ? 'match' : 'miss'
+      panel.querySelector('h2').textContent = id + ' · ' + nameOf(id)
+      const version = build.mode === 'original' ? 'Original build' : 'Repaired copy'
+      panel.querySelector('.meta').textContent = version + ' · ' + build.score + '/5 cases · $' + build.cost + ' GLM estimate'
+      const src = id + '/' + file + '.png'
+      panel.querySelector('img').src = src
+      panel.querySelector('img').alt = id + ' at ' + label + ', tick ' + tick
+      panel.querySelector('a').href = src
+      panel.querySelector('blockquote').textContent = '“' + answer + '”'
+    })
+  }
+  function controls(selector, labels, choose) {
+    labels.forEach((label,i) => {
+      const button = document.createElement('button')
+      button.textContent = label
+      button.onclick = () => { choose(i); render() }
+      document.querySelector(selector).append(button)
+    })
+  }
+  controls('#pairs', ['Pair 1', 'Pair 2', 'Pair 3'], i => selected = i + 1)
+  controls('#cases', cases.map(item => item[0]), i => moment = i)
+  render()
+</script>
+</body>
+</html>

@@ -23,6 +23,17 @@ provider charges when available. Label cost estimates and their basis.
 An unavailable cost is unknown. Link the test evidence and name any failed
 or unverified checks. Reveal the history to a blind reviewer after scoring.
 
+## Reporting comparisons
+
+Put each build's outcome, matched frame, blind rank, FPS, p95 frame time
+and added inference cost together at the top of `RESULTS.md`. Link a
+sanitized usage record from the repo so the estimate survives cleanup
+of local builds. Count the shared starting build once. Include retries,
+discarded runs and post-review assistance as distinct entries. Keep
+unknown charges visible when reporting a provider subtotal.
+[Example](../games/harbor-light/RESULTS.md#what-changed-for-the-player) ·
+[Paired experiment plan](006-review-cost-and-quality.md)
+
 ## OMP on Modular
 
 Use a dedicated agent directory and a provider-qualified model ID. Disable

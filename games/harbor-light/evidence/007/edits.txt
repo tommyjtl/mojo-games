@@ -1,0 +1,379 @@
+[1A-S1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,7 +24,8 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
+-    var vx: Float32
++    var x: Float32
++    var y: Float32
+     var vy: Float32
+     var reset_timer: Int
+     var reset_inside: Bool
+[1A-S2]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,7 +24,7 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
+-    var x: Float32
++    var vx: Float32
+     var y: Float32
+     var vy: Float32
+     var reset_timer: Int
+[1A-D1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,7 +24,7 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
+-    var vx: Float32
++    var y: Float32
+     var vy: Float32
+     var reset_timer: Int
+     var reset_inside: Bool
+[1A-D2]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -26,6 +26,7 @@
+     var x: Float32
+     var y: Float32
+     var vy: Float32
++    var vx: Float32
+     var reset_timer: Int
+     var reset_inside: Bool
+     var reset_slow: Bool
+[1G-D1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -26,6 +26,7 @@
+     var x: Float32
+     var y: Float32
+     var vx: Float32
++    var vy: Float32
+     var lost_flash: Int
+     var lost_fast: Bool
+     var lost_off: Bool
+[1G-S1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -26,6 +26,7 @@
+     var x: Float32
+     var y: Float32
+     var vx: Float32
++    var vy: Float32
+     var lost_flash: Int
+     var lost_fast: Bool
+     var lost_off: Bool
+[2G-D1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,6 +24,7 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
++    var y: Float32
+     var vx: Float32
+     var vy: Float32
+     var lost: Int
+[2G-S1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,6 +24,7 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
++    var y: Float32
+     var vx: Float32
+     var vy: Float32
+     var lost: Int
+[2A-D1]
+--- before/scene.mojo
++++ after/scene.mojo
+@@ -225,12 +225,12 @@
+     screen.rect(Int(flight.x) - 1, Int(flight.y) - 1, 2, 2, WHITE)
+     # Latched reset reason, shown for 90 active ticks after a wipeout.
+     if flight.reset_tick >= 0 and flight.ticks - flight.reset_tick < 90:
+-        var reason = "RESET - TOO FAST"
+         if flight.reset_fast and flight.reset_off:
+-            reason = "RESET - BOTH"
++            text(screen, "RESET - BOTH", 210, 46, 2, RED)
+         elif flight.reset_off:
+-            reason = "RESET - OFF PAD"
+-        text(screen, reason, 210, 46, 2, RED)
++            text(screen, "RESET - OFF PAD", 210, 46, 2, RED)
++        else:
++            text(screen, "RESET - TOO FAST", 210, 46, 2, RED)
+     # Current action, drawn beside the pad.
+     var ax = Int(Float32(PAD_X)) - 268
+     var ay = 130 + 34
+[2A-S1]
+--- before/scene.mojo
++++ after/scene.mojo
+@@ -279,6 +279,6 @@
+     if muted:
+         text(screen, "MUTED", 560, 460, 2, HULL_DARK)
+     if paused:
+-        screen.rect(0, 0, 640, 480, 0x100820)
++        screen.rect(0, 0, 640, 480, UInt32(0x100820))
+         overlay(screen, "PAUSED", 200, 4, WHITE)
+         overlay(screen, "P TO RESUME - R TO RETRY", 260, 2, AQUA)
+[2A-S2]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -3,13 +3,13 @@
+ from std.math import sqrt
+
+
+-comptime THRUST = 0.25
+-comptime DRAG = 0.94
+-comptime SLOW_LIMIT = 0.7
+-comptime PAD_X = 469.0
+-comptime PAD_Y = 130.0
+-comptime PAD_R = 26.0
+-comptime GOAL = 90
++alias THRUST = 0.25
++alias DRAG = 0.94
++alias SLOW_LIMIT = 0.7
++alias PAD_X = 469.0
++alias PAD_Y = 130.0
++alias PAD_R = 26.0
++alias GOAL = 90
+
+
+ @fieldwise_init
+@@ -44,7 +44,7 @@
+         self.reset_fast = False
+         self.reset_off = False
+
+-    def step(mut self, controls: Controls):
++    fn step(mut self, controls: Controls):
+         if self.progress >= GOAL:
+             return
+         self.ticks += 1
+--- before/scene.mojo
++++ after/scene.mojo
+@@ -6,23 +6,22 @@
+ from flight import Flight, PAD_X, PAD_Y, PAD_R, GOAL
+
+
+-comptime HORIZON = 300
+-comptime SKY_TOP = UInt32(0x2B1A4A)
+-comptime SKY_MID = UInt32(0xB4476B)
+-comptime SKY_LOW = UInt32(0xF89A4B)
+-comptime SUN = UInt32(0xFFE9A8)
+-comptime SEA_FAR = UInt32(0x3A2B57)
+-comptime SEA_NEAR = UInt32(0x1E1840)
+-comptime GLINT = UInt32(0xF2B366)
+-comptime HULL = UInt32(0xE8E4D8)
+-comptime HULL_DARK = UInt32(0x8A93A8)
+-comptime DECK = UInt32(0xF6B93C)
+-comptime RED_HULL = UInt32(0xD8352A)
+-comptime GLAZE = UInt32(0x9FE8FF)
+-comptime SILHOUETTE = UInt32(0x241A3E)
+-
+-
+-def sky(mut screen: Canvas):
++alias HORIZON = 300
++alias SKY_TOP = UInt32(0x2B1A4A)
++alias SKY_MID = UInt32(0xB4476B)
++alias SKY_LOW = UInt32(0xF89A4B)
++alias SUN = UInt32(0xFFE9A8)
++alias SEA_FAR = UInt32(0x3A2B57)
++alias SEA_NEAR = UInt32(0x1E1840)
++alias GLINT = UInt32(0xF2B366)
++alias HULL = UInt32(0xE8E4D8)
++alias HULL_DARK = UInt32(0x8A93A8)
++alias DECK = UInt32(0xF6B93C)
++alias RED_HULL = UInt32(0xD8352A)
++alias GLAZE = UInt32(0x9FE8FF)
++alias SILHOUETTE = UInt32(0x241A3E)
++
++fn sky(mut screen: Canvas):
+     var bands = 10
+     for i in range(bands):
+         var color = mix(SKY_TOP, SKY_LOW, Float32(i) / Float32(bands - 1))
+@@ -31,7 +30,7 @@
+         screen.rect(0, i * HORIZON // bands, 640, HORIZON // bands + 1, color)
+
+
+-def sun(mut screen: Canvas):
++fn sun(mut screen: Canvas):
+     var cx = 500
+     var cy = 262
+     for row in range(-30, 31, 3):
+@@ -40,7 +39,7 @@
+             screen.rect(cx - half, cy + row, half * 2, 3, SUN)
+
+
+-def cranes(mut screen: Canvas):
++fn cranes(mut screen: Canvas):
+     # Distant harbor silhouettes on the horizon.
+     for c in range(3):
+         var bx = 40 + c * 210
+@@ -52,7 +51,7 @@
+         screen.rect(bx - 20, HORIZON - 4, 44, 4, SILHOUETTE)
+
+
+-def sea(mut screen: Canvas, tick: Int):
++fn sea(mut screen: Canvas, tick: Int):
+     screen.rect(0, HORIZON, 640, 480 - HORIZON, SEA_FAR)
+     for i in range(6):
+         var y = HORIZON + 8 + i * 28
+@@ -72,7 +71,7 @@
+         screen.rect((phase + 300) % 640 - 40, y + 6, 16, 2, SEA_NEAR)
+
+
+-def pad(mut screen: Canvas, flight: Flight):
++fn pad(mut screen: Canvas, flight: Flight):
+     # Offshore rescue platform: tower into the water, deck, target rings,
+     # a fixed boundary ring at the true pickup radius, and a side ledge.
+     var tick = flight.ticks
+@@ -119,7 +118,7 @@
+         screen.rect(px - 1, y - 34, 2, 4, RED)
+
+
+-def pilot(mut screen: Canvas, flight: Flight):
++fn pilot(mut screen: Canvas, flight: Flight):
+     # The stranded pilot waves from the ledge and is winched up
+     # toward the craft as the steady meter fills.
+     var px = Int(Float32(PAD_X))
+@@ -144,7 +143,7 @@
+     screen.rect(wx + 2, wy - 6, 2, 3, INK)
+
+
+-def craft(mut screen: Canvas, flight: Flight):
++fn craft(mut screen: Canvas, flight: Flight):
+     var x = Int(flight.x)
+     var y = Int(flight.y)
+     var tilt = Int(flight.vx * 2.0)
+@@ -204,7 +203,7 @@
+     screen.rect(x - 18 + spin * 2, y - 15, 36 - spin * 4, 2, INK)
+
+
+-def hud(mut screen: Canvas, flight: Flight):
++fn hud(mut screen: Canvas, flight: Flight):
+     # Progress bar toward the 90-tick steady hover.
+     var w = flight.progress * 200 // GOAL
+     screen.rect(210, 12, 200, 10, INK)
+@@ -242,14 +241,14 @@
+         text(screen, "HOLD STEADY", ax, ay, 2, GOLD)
+
+
+-def overlay(mut screen: Canvas, words: StaticString, y: Int, size: Int, color: UInt32):
++fn overlay(mut screen: Canvas, words: StaticString, y: Int, size: Int, color: UInt32):
+     var w = 0
+     for _ in words.as_bytes():
+         w += 6 * size
+     text(screen, words, 320 - w // 2, y, size, color)
+
+
+-def draw(
++fn draw(
+     mut screen: Canvas,
+     flight: Flight,
+     title: Bool,
+[2A-S3]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -3,13 +3,13 @@
+ from std.math import sqrt
+
+
+-alias THRUST = 0.25
+-alias DRAG = 0.94
+-alias SLOW_LIMIT = 0.7
+-alias PAD_X = 469.0
+-alias PAD_Y = 130.0
+-alias PAD_R = 26.0
+-alias GOAL = 90
++comptime THRUST = 0.25
++comptime DRAG = 0.94
++comptime SLOW_LIMIT = 0.7
++comptime PAD_X = 469.0
++comptime PAD_Y = 130.0
++comptime PAD_R = 26.0
++comptime GOAL = 90
+
+
+ @fieldwise_init
+@@ -44,7 +44,7 @@
+         self.reset_fast = False
+         self.reset_off = False
+
+-    fn step(mut self, controls: Controls):
++    def step(mut self, controls: Controls):
+         if self.progress >= GOAL:
+             return
+         self.ticks += 1
+[3G-S1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,6 +24,8 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
++    var y: Float32
++    var vx: Float32
+     var lost_cause: Int
+     var lost_timer: Int
+     var vy: Float32
+--- before/scene.mojo
++++ after/scene.mojo
+@@ -271,6 +271,6 @@
+     if muted:
+         text(screen, "MUTED", 560, 460, 2, HULL_DARK)
+     if paused:
+-        screen.rect(0, 0, 640, 480, 0x100820)
++        screen.rect(0, 0, 640, 480, UInt32(0x100820))
+         overlay(screen, "PAUSED", 200, 4, WHITE)
+         overlay(screen, "P TO RESUME - R TO RETRY", 260, 2, AQUA)
+[3G-S2]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -38,6 +38,7 @@
+         self.x = 80.0
+         self.y = 400.0
+         self.vx = 0.0
++        self.vy = 0.0
+         self.lost_cause = 0
+         self.lost_timer = 0
+[3G-D1]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -24,6 +24,8 @@
+     var inside: Bool
+     var slow: Bool
+     var x: Float32
++    var y: Float32
++    var vx: Float32
+     var lost_cause: Int
+     var lost_timer: Int
+     var vy: Float32
+[3G-D2]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -39,7 +39,7 @@
+         self.y = 400.0
+         self.vx = 0.0
+         self.lost_cause = 0
+-        self.lost_timer = 0
++        self.vy = 0.0
+
+     def step(mut self, controls: Controls):
+         if self.progress >= GOAL:
+[3G-D3]
+--- before/flight.mojo
++++ after/flight.mojo
+@@ -39,7 +39,7 @@
+         self.y = 400.0
+         self.vx = 0.0
+         self.lost_cause = 0
+-        self.vy = 0.0
++        self.lost_timer = 0
+
+     def step(mut self, controls: Controls):
+         if self.progress >= GOAL:
