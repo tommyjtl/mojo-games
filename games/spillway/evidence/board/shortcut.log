@@ -1,0 +1,12 @@
+validated /home/arduino/Desktop/Spillway.desktop and /home/arduino/.local/share/applications/spillway.desktop, trust=c17eec6000268a1f6258deb2d2ece73e7ebf7e6aa9ef1fdfd837d2fb8c8f0b17
+1d0d9b134386457d4363afb249f4241d7a122d8c234a115b519b734b4c82748e spillway
+002a632d80e1b8d9f8b9465f185d7dc45a18d96feef336a2743869285b4b1b8c spillway.png
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27 LICENSE
+12d02121b597de6a28276a71eac5ca9e41fcbb99519a35dfbb7d12a4592cb0bd CREDITS.md
+Garcon Games/spillway.desktop visible
+player fullscreen=640x480, argv=/home/arduino/.local/share/mojo-games/spillway/spillway --fullscreen
+driver=x11 output=640x480 fullscreen=1 present=opengl raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+shader_threads=4
+run intervals=248 seconds=6.615 fps=37.49 median_ms=25.61 p95_ms=34.21 worst_ms=44.22 over_33ms=20
+audio_samples=315072 status=0
+Enter, P, 0 delivered to game window. Normal exit 0.

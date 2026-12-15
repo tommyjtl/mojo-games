@@ -1,0 +1,6 @@
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+shader_threads=4
+line=0 grade=1 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=24.995 split=2539 finish=6144 contacts=0 rail=2 exit_tick=4286
+run intervals=3186 seconds=53.170 fps=59.92 median_ms=16.38 p95_ms=24.55 worst_ms=85.41 over_33ms=13
+jump intervals=400 seconds=6.699 fps=59.71 median_ms=16.52 p95_ms=27.65 worst_ms=85.41 over_33ms=6
+audio_samples=2545184 status=0

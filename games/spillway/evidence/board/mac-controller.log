@@ -1,0 +1,5 @@
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+shader_threads=4
+run intervals=321 seconds=5.325 fps=60.29 median_ms=16.50 p95_ms=19.88 worst_ms=21.11 over_33ms=0
+audio_samples=0 status=0
+PASS virtual Start, countdown focus, steer, A hold/release, pause, B brake, ride focus, resume, X/R retry and keypad exit

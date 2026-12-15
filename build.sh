@@ -7,7 +7,7 @@ out="build/$target"
 game=${2:-apex-coast}
 case "$game" in
     apex-coast) ;;
-    floodline) out="$out/floodline-obj" ;;
+    floodline|spillway) out="$out/$game-obj" ;;
     harbor-light) out="$out/harbor-light-obj" ;;
     *) echo "Unknown game: $game" >&2; exit 64 ;;
 esac
@@ -15,6 +15,8 @@ source_dir="games/$game/src"
 compiler=("${MOJO:-mojo}" build --emit object --fp-mode contract=off)
 if [[ "$game" == harbor-light ]]; then
     compiler+=(-I games/apex-coast/src)
+elif [[ "$game" == spillway ]]; then
+    compiler+=(-I games/floodline/src)
 fi
 cc=("${CC:-cc}")
 sdl_dir=${SDL2_INCLUDE:-"$(sdl2-config --prefix)/include/SDL2"}
@@ -35,7 +37,7 @@ case "$target" in
         libs+=("-L$sdk" -lSDL2)
         ;;
     *)
-        echo "Usage: bash build.sh [host|unoq] [apex-coast|floodline|harbor-light]" >&2
+        echo "Usage: bash build.sh [host|unoq] [apex-coast|floodline|harbor-light|spillway]" >&2
         exit 64
         ;;
 esac

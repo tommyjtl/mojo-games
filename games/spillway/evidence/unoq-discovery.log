@@ -1,0 +1,9 @@
+2026-12-13 21:36:55 PST
+SSH known mDNS name
+exit=255
+ssh: Could not resolve hostname [board]: nodename nor servname provided, or not known
+SSH previously associated address
+exit=255
+ssh: connect to host [board] port 22: Operation timed out
+Arduino adb 32.0.0, attached device count
+0

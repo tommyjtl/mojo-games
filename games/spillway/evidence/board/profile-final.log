@@ -1,0 +1,9 @@
+profile: OK
+step=791
+n=24 mean_ms sky=0.290 hills=0.905 geometry=6.425 weather=6.777 rider_fx=4.021 hud=0.282
+step=2250
+n=24 mean_ms sky=0.293 hills=0.906 geometry=6.921 weather=6.939 rider_fx=4.008 hud=0.464
+step=2585
+n=24 mean_ms sky=0.301 hills=1.714 geometry=7.110 weather=6.400 rider_fx=3.182 hud=0.346
+step=3470
+n=24 mean_ms sky=0.298 hills=0.908 geometry=6.444 weather=7.421 rider_fx=4.033 hud=0.270

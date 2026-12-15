@@ -1,0 +1,12 @@
+trace=bbddca50 steps=6384 line=0 grade=1 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=24.995 split=2539 finish=6144 contacts=0 rail=2 exit_tick=4286
+trace=687a9d8f steps=6577 line=1 grade=2 takeoff=2233 lip_m=10.819 landing=2372 in_mps=19.994 exit_mps=12.396 split=2628 finish=6337 contacts=0 rail=2 exit_tick=4479
+trace=dc09e1da steps=6505 line=2 grade=3 takeoff=0 lip_m=0.000 landing=2382 in_mps=17.888 exit_mps=17.888 split=2590 finish=6265 contacts=0 rail=2 exit_tick=4407
+trace=bc2de277 steps=6598 line=3 grade=4 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=10.997 split=2629 finish=6358 contacts=0 rail=2 exit_tick=4500
+line=4 grade=3 takeoff=0 lip_m=0.000 landing=2382 in_mps=17.888 exit_mps=17.888 split=2590 finish=6303 contacts=0 rail=0 exit_tick=0
+line=5 grade=5 takeoff=2298 lip_m=0.000 landing=2356 in_mps=19.995 exit_mps=7.998 split=2683 finish=6404 contacts=0 rail=2 exit_tick=4546
+line=6 grade=1 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=24.995 split=2539 finish=6249 contacts=0 rail=3 exit_tick=4196
+line=7 grade=6 takeoff=2281 lip_m=2.821 landing=2399 in_mps=19.995 exit_mps=7.998 split=2670 finish=6404 contacts=0 rail=2 exit_tick=4546
+PASS controls, focus, retry, PCM/mute, four replays, bank bypass, missed pop, rail slip and weak pop
+PASS flat ollies holds=1..45 flight_ticks=45..82 max_pose_step=0.039733 contact, pause, recovery, retry, repeat and gap score
+Installed /home/arduino/Desktop/Spillway.desktop and /home/arduino/.local/share/applications/spillway.desktop
+launcher="/home/arduino/.local/share/mojo-games/spillway/spillway" --fullscreen trust=c17eec6000268a1f6258deb2d2ece73e7ebf7e6aa9ef1fdfd837d2fb8c8f0b17

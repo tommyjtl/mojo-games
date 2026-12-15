@@ -1,6 +1,6 @@
 ---
 name: mojo-games
-description: Build and test playable native games in Mojo for Apple silicon and Arduino UNO Q Linux. Use for original games, game loops, renderers, controls, or cross-platform game ports.
+description: Build and test native Mojo games on Apple silicon and Arduino UNO Q Linux. Use for original games, renderers, controls, cross-builds, and UNO Q desktop installs with Joy-Cons.
 ---
 
 # Build a native Mojo game
@@ -49,21 +49,13 @@ missing details unknown. Keep the history out of blind review inputs.
    hardest view and a transition. Measure a live run separately. Include
    sound and the most expensive scenes.
 
-## Bring up the Linux target
+## Deliver on the UNO Q
 
-Follow the [cross-build instructions](../../../games/apex-coast/README.md#cross-build-on-the-mac-for-arduino-uno-q). Keep the
-target link library and toolchains outside tracked files. Inspect the
-Mojo object's unresolved symbols when adding standard library features.
-Some code paths require compiler runtime symbols that a bare Zig link
-cannot supply. Prefer a supported runtime or a bounded implementation
-with checked capacities. Record any compromise.
-
-For authorized live tests, verify the board, current app, desktop and
-available input. Stage the ARM64 executable in a user-owned directory.
-Verify its checksum and run the display-free check, then a finite run
-on the active desktop. Use fullscreen desktop fitting and support keypad
-0 for exit. A standalone Linux game needs no Arduino app activation or
-MCU changes.
+For a request to port, test, or install a game on the UNO Q, follow the
+[UNO Q desktop workflow](references/uno-q-desktop.md). Use the same game
+source for Mac and ARM64 Linux. For a playable desktop install, verify
+the physical board run, map Joy-Con controls to the game, and provide an
+Xfce desktop shortcut that launches fullscreen player mode.
 
 Document which parts run in Mojo, external dependencies and the reason
 for each exception. Report evidence for each hardware and renderer claim.

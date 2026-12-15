@@ -1,0 +1,56 @@
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+Apple M3 Max
+arm64
+Mojo 1.2.0 (2016d0cd)
+2.32.10
+0.17.1
+build/host/spillway: Mach-O 64-bit executable arm64
+build/unoq/spillway: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped
+build/host/spillway:
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+host undefined symbols
+_SDL_Delay
+___sincosf_stret
+_audio_needed
+_bzero
+_memset_pattern16
+_poll_controls
+_present
+_printf
+_puts
+_queue_audio
+_seconds
+_sinf
+unoq undefined symbols
+                 U SDL_Delay
+                 U audio_needed
+                 U memset
+                 U poll_controls
+                 U present
+                 U printf
+                 U puts
+                 U queue_audio
+                 U seconds
+                 U sincosf
+                 U sinf
+0426c8da76e6f329f83dbe7e2eea5f29de7d71f439373c3856bd63612855859a  build/host/spillway
+2a03b2fffd6c6b2e14bfb61aa7bf473e15dc5211bd6db1991a2945e1f7e39e4b  build/unoq/spillway
+6e4be9d6b75dc75e7ed44b61d681649e4fc0389182f50350f980ee8105bf62fa  build/sdk/libSDL2.so
+ef4ace54e088c0af577261d6d654b2a2443280cd754e15bf8223b59809c8d1cc  build.sh
+21a31decd49cb4ab41b89464553d56b4a2393624fff76a4c5b1c423976c6727c  games/spillway/src/finish.mojo
+779837dc414272cababdfffc88eff171fd1bb06abceb8a2e469e8d35c3547c88  games/spillway/src/game.mojo
+48f0dea3883a1a8488b04ae19bd5e25d73126e6615916a36a51152d6719dee5d  games/spillway/src/instruments.mojo
+d2bccae66573b82444d34c08226b6e7b0a07f3c837cba4e3c1bb7a0dd4137f28  games/spillway/src/lacquer.mojo
+ec4ff83256a2d1febd97f0d50443ad3cf74169b93f02add96d3469674519cb85  games/spillway/src/lettering.mojo
+1f52dc92eb88c5f4107393b4bf23253047b3bd4b97493d81e2599171e495af41  games/spillway/src/rider.mojo
+719e85ad51a20d934ae30d909335573dc5325615003bd7666403a4b9fb7e5bc0  games/spillway/src/run.mojo
+5e88da5b42cf6e6827b2c77264087c8d31b94a791be17a51e896ed49f8614ecd  games/spillway/src/sdl.c
+802b4f5fc8dfeba901b0f07ce1cd859db91f983ba653aa7be099d59a50886d1a  games/spillway/src/spray.mojo
+f98837b1c108aaa1ec53ad121fb54e5710d085d3c64843d4956d20a03876a678  games/spillway/src/trials.mojo
+0ec58adb7d208b0c6ae23bec41ee838245d8ff52ec2399de0514253e8522c23e  games/spillway/src/wash.mojo
+bb01a8770ea8800212e135f000024383f5c09f9bcf63295f1194ca5f469d4ecb  games/spillway/src/wheels.mojo
+58cbef2190048129fe3e6cbb18c786b51f25bfee7332ac6d20c77a98550ff7c2  games/floodline/src/canvas.mojo
+d4f3b5474158f84f5ce77b8ee34dff6f52db3ccca974cf61f009d5a15ee42c9e  games/floodline/src/joycon_state.h

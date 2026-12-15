@@ -1,0 +1,5 @@
+trace=d3d58ab4 steps=6422 line=0 grade=1 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=24.995 split=2539 finish=6182 contacts=0
+trace=c4db5231 steps=6615 line=1 grade=2 takeoff=2233 lip_m=10.819 landing=2372 in_mps=19.994 exit_mps=12.396 split=2628 finish=6375 contacts=0
+trace=3647317a steps=6543 line=2 grade=3 takeoff=0 lip_m=0.000 landing=2382 in_mps=17.888 exit_mps=17.888 split=2590 finish=6303 contacts=0
+trace=1a4ec58a steps=6636 line=3 grade=4 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=10.997 split=2629 finish=6396 contacts=0
+PASS inputs, focus, retry and four timed replays

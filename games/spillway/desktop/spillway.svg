@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Spillway</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#561248"/>
+      <stop offset=".42" stop-color="#fb394f"/>
+      <stop offset=".78" stop-color="#ffb738"/>
+    </linearGradient>
+    <clipPath id="rim"><rect x="13" y="13" width="230" height="230" rx="51"/></clipPath>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="58" fill="#130e28"/>
+  <g clip-path="url(#rim)">
+    <rect width="256" height="256" fill="url(#sky)"/>
+    <circle cx="152" cy="98" r="58" fill="#ffeb6a"/>
+    <path fill="#f66534" d="M91 98h123v5H91zM92 111h122v9H92z"/>
+    <path fill="#261432" d="M0 41l90 101 37 10 56-32 73-94v230H0z"/>
+    <path fill="#7e3861" d="M0 56l105 112L0 100zm256 16-93 84 93-130z"/>
+    <path fill="#56efc8" d="M0 78l89 84L0 108zm256-15-68 66 68-96z"/>
+    <path fill="#38234a" d="M0 230l115-70 141 8v88H0z"/>
+    <path fill="#ff3130" d="M0 243l108-72 19-5-92 90zm167-79 89 21v51z"/>
+    <g transform="rotate(-18 128 159)" stroke="#150d23" stroke-width="10" stroke-linejoin="round">
+      <circle cx="68" cy="193" r="19" fill="#fff6da"/>
+      <circle cx="187" cy="193" r="19" fill="#fff6da"/>
+      <path fill="#ff5123" d="M19 131l37 16h144l37-16-7 25-27 24H53l-27-24z"/>
+      <path fill="#f9ffe5" d="M17 136l37 18h147l37-18-16 21-24 8H52l-25-13z" stroke-width="5"/>
+      <path fill="#150d23" d="M59 190h17v7H59zm120 0h17v7h-17z" stroke="none"/>
+    </g>
+    <path d="M120 26h60l-43 60h39l-86 108 21-78H73z" fill="#faff36" stroke="#120c24" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M125 32h42l-10 13h-33l-31 57h-9z" fill="#fffedc"/>
+  </g>
+</svg>

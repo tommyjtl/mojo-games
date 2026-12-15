@@ -1,0 +1,12 @@
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+frame=12 jump_held=1
+frame=16 jump_held=0
+frame=160 jump_held=1
+frame=190 jump_held=0
+frame=269 jump_held=1
+frame=274 jump_held=0
+frame=330 jump_held=1
+frame=346 jump_held=0
+run intervals=419 seconds=6.966 fps=60.15 median_ms=16.73 p95_ms=26.58 worst_ms=43.42 over_33ms=1
+audio_samples=336224 status=0
+PASS Cocoa Space start, Space hold/release, A tap, A hold/release and Escape

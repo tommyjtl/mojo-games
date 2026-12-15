@@ -1,0 +1,3 @@
+48000 Hz mono s16 samples=192000 blocks=240 block_size=800
+comparison to pre-fix build, changed blocks (zero-based) [93, 94, 95, 96, 97, 155, 156, 157, 158, 159, 215, 216, 217, 218, 219]
+peak sample magnitude 11478

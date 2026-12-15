@@ -1,0 +1,6 @@
+driver=x11 output=640x480 fullscreen=1 present=opengl raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+shader_threads=4
+line=0 grade=1 takeoff=2281 lip_m=2.821 landing=2427 in_mps=19.995 exit_mps=24.995 split=2539 finish=6144 contacts=0 rail=2 exit_tick=4286
+run intervals=2011 seconds=53.195 fps=37.80 median_ms=26.11 p95_ms=31.44 worst_ms=40.32 over_33ms=39
+jump intervals=241 seconds=6.699 fps=35.97 median_ms=27.67 p95_ms=31.85 worst_ms=40.32 over_33ms=8
+audio_samples=2530144 status=0

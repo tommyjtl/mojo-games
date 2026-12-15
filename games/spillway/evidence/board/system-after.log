@@ -1,0 +1,33 @@
+Arduino UnoQ
+Linux 7.0.0-g122c2c22d838 aarch64
+Name=arduino
+Display=:0
+Type=x11
+Active=yes
+State=active
+desktop=XFCE directory=/home/arduino/Desktop
+ID                                           STATUS  NAME
+../../var/lib/torque/device/uno-q/controller running UNO Q Base Controller
+Screen 0: minimum 320 x 200, current 640 x 480, maximum 16383 x 16383
+DSI-1 connected 640x480+0+0 left (normal left inverted right x axis y axis) 0mm x 0mm
+   480x640       60.85*+
+direct rendering: Yes
+OpenGL renderer string: FD702
+libsdl2-2.0-0:arm64	2.32.4+dfsg-1
+6e4be9d6b75dc75e7ed44b61d681649e4fc0389182f50350f980ee8105bf62fa  /usr/lib/aarch64-linux-gnu/libSDL2-2.0.so.0
+N: Name="gpio-keys"
+N: Name="pm8941_pwrkey"
+N: Name="Arduino-Imola-HPH-LOUT Headset Jack"
+N: Name="Waveshare UNO Q Touch"
+Joy-Con (L)
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Connected: no
+Joy-Con (R)
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Connected: no
+SDL2 found no original Joy-Con or Switch Pro Controller.
+controller list exit=1
