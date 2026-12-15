@@ -30,13 +30,12 @@ brief and audits credits after blind scoring. Browse
 
 ## Games
 
-| Preview | Game | Goal | More |
-| --- | --- | --- | --- |
-| <a href="games/bellflower-pass/evidence/pullback.png"><img src="games/bellflower-pass/evidence/pullback.png" width="160" alt="Cyclist at the alpine trailhead"></a> | **[Bellflower Pass](games/bellflower-pass/)** | Ride from the meadow to the lake. Take the switchback or cut across the rocks. | [Results](games/bellflower-pass/RESULTS.md) · [Video](games/bellflower-pass/evidence/descent.mp4) |
-| <a href="games/spillway/evidence/burst.png"><img src="games/spillway/evidence/burst.png" width="160" alt="Skater clearing the gap in Cinder Wash"></a> | **[Spillway](games/spillway/)** | Carve down a flood channel, clear the gap and balance on a rail. | [Results](games/spillway/RESULTS.md) · [Video](games/spillway/evidence/clean.mp4) |
-| <a href="games/harbor-light/evidence/approach.png"><img src="games/harbor-light/evidence/approach.png" width="160" alt="Helicopter approaching a rescue pad at sunset"></a> | **[Harbor Light](games/harbor-light/)** | Steady a helicopter over a rescue pad at sunset. | [Builds and costs](games/harbor-light/RESULTS.md) · [Journal](journals/index.md) |
-| <a href="games/floodline/evidence/bank.png"><img src="games/floodline/evidence/bank.png" width="160" alt="Rescue craft banking over the flooded quarry"></a> | **[Floodline](games/floodline/)** | Winch two workers out of a flooded quarry and fly over the ridge before time runs out. | [Results](games/floodline/RESULTS.md) |
-| <a href="games/apex-coast/coast.png"><img src="games/apex-coast/coast.png" width="160" alt="Kestrel approaching the bridge at Cobalt Bay"></a> | **[Apex Coast](games/apex-coast/)** | Race the Kestrel around Cobalt Bay in a one-lap time trial. | [Results](games/apex-coast/RESULTS.md) |
+| Preview | Game | Reference game | Goal | More |
+| --- | --- | --- | --- | --- |
+| <a href="games/bellflower-pass/evidence/pullback.png"><img src="games/bellflower-pass/evidence/pullback.png" width="160" alt="Cyclist at the alpine trailhead"></a> | **[Bellflower Pass](games/bellflower-pass/)** | [Lonely Mountains: Downhill](games/bellflower-pass/REFERENCES.md) | Ride from the meadow to the lake. Take the switchback or cut across the rocks. | [Results](games/bellflower-pass/RESULTS.md) · [Video](games/bellflower-pass/evidence/descent.mp4) |
+| <a href="games/spillway/evidence/burst.png"><img src="games/spillway/evidence/burst.png" width="160" alt="Skater clearing the gap in Cinder Wash"></a> | **[Spillway](games/spillway/)** | [Ollie King](games/spillway/REFERENCES.md) | Carve down a flood channel, clear the gap and balance on a rail. | [Results](games/spillway/RESULTS.md) · [Video](games/spillway/evidence/clean.mp4) |
+| <a href="games/floodline/evidence/bank.png"><img src="games/floodline/evidence/bank.png" width="160" alt="Rescue craft banking over the flooded quarry"></a> | **[Floodline](games/floodline/)** | [Wing War](games/floodline/REFERENCES.md) | Winch two workers out of a flooded quarry and fly over the ridge before time runs out. | [Results](games/floodline/RESULTS.md) |
+| <a href="games/apex-coast/coast.png"><img src="games/apex-coast/coast.png" width="160" alt="Kestrel approaching the bridge at Cobalt Bay"></a> | **[Apex Coast](games/apex-coast/)** | [Virtua Racing](games/apex-coast/REFERENCES.md) (visual benchmark) | Race the Kestrel around Cobalt Bay in a one-lap time trial. | [Results](games/apex-coast/RESULTS.md) |
 
 The repository includes [Modular's Mojo syntax skill](.agents/skills/mojo-syntax/SKILL.md)
 from [modular/skills at 1136fefd](https://github.com/modular/skills/tree/1136fefd87a91280023e50e281ec2601c772ade6/mojo-syntax)
