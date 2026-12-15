@@ -1,0 +1,142 @@
+PASS forward crank and spokes on both traverses, left buttons, Minus, right stick pedal/brake
+pedal=5.562 coast=5.705 brake=3.356 skid=0.274 energy=0.785 recovered=0.880 pcm_peak=1657
+PASS coast/brake, skid, stamina, pause/resume, restart lock, neutral heading, focus, relative steering, exit, PCM and mute
+t=1 mode=1 cp=0 xy=(-144.00,-30.00) h=13.96 speed=0.036 vy=-0.11 air=0 impact=0.00 split=1 bank=0 crashes=0 reason=0
+t=600 mode=1 cp=0 xy=(-117.23,-32.08) h=10.64 speed=6.554 vy=-0.98 air=0 impact=0.00 split=600 bank=0 crashes=0 reason=0
+t=1200 mode=1 cp=0 xy=(-85.43,-28.21) h=7.38 speed=6.534 vy=-1.04 air=0 impact=0.00 split=1200 bank=0 crashes=0 reason=0
+t=1800 mode=1 cp=0 xy=(-61.58,-6.15) h=4.11 speed=6.448 vy=-0.49 air=0 impact=0.00 split=1800 bank=0 crashes=0 reason=0
+t=2400 mode=1 cp=0 xy=(-30.45,0.13) h=1.92 speed=6.456 vy=-0.64 air=0 impact=0.00 split=2400 bank=0 crashes=0 reason=0
+entry_hash=8721bd25 yaw=-0.007978 stamina=1.000
+t=2520 mode=1 cp=1 xy=(-23.99,0.03) h=1.40 speed=6.448 vy=-0.62 air=0 impact=0.00 split=0 bank=2520 crashes=0 reason=0
+t=3000 mode=1 cp=1 xy=(1.81,-0.18) h=-0.06 speed=6.450 vy=-0.31 air=0 impact=0.00 split=480 bank=2520 crashes=0 reason=0
+t=3600 mode=1 cp=1 xy=(22.24,10.51) h=-2.72 speed=5.448 vy=-0.90 air=0 impact=0.00 split=1080 bank=2520 crashes=0 reason=0
+t=4200 mode=1 cp=1 xy=(-6.31,14.99) h=-4.92 speed=6.451 vy=-0.44 air=0 impact=0.00 split=1680 bank=2520 crashes=0 reason=0
+t=4529 mode=1 cp=2 xy=(-24.01,15.01) h=-6.00 speed=6.453 vy=-0.57 air=0 impact=0.00 split=0 bank=4529 crashes=0 reason=0
+t=4800 mode=1 cp=2 xy=(-37.73,17.74) h=-7.40 speed=5.844 vy=-0.86 air=0 impact=0.00 split=271 bank=4529 crashes=0 reason=0
+t=5400 mode=1 cp=2 xy=(-63.43,19.91) h=-10.54 speed=5.830 vy=-0.75 air=0 impact=0.00 split=871 bank=4529 crashes=0 reason=0
+t=6000 mode=1 cp=2 xy=(-98.18,25.20) h=-12.14 speed=7.298 vy=-0.22 air=0 impact=0.00 split=1471 bank=4529 crashes=0 reason=0
+t=6600 mode=1 cp=2 xy=(-124.86,27.39) h=-14.63 speed=5.805 vy=-0.65 air=0 impact=0.00 split=2071 bank=4529 crashes=0 reason=0
+t=7200 mode=1 cp=2 xy=(-146.10,43.88) h=-17.36 speed=5.824 vy=-0.81 air=0 impact=0.00 split=2671 bank=4529 crashes=0 reason=0
+t=7800 mode=1 cp=2 xy=(-122.37,55.18) h=-19.69 speed=5.703 vy=-0.49 air=0 impact=0.00 split=3271 bank=4529 crashes=0 reason=0
+t=7893 mode=1 cp=3 xy=(-117.96,54.96) h=-20.01 speed=5.700 vy=-0.57 air=0 impact=0.00 split=0 bank=7893 crashes=0 reason=0
+t=8400 mode=1 cp=3 xy=(-91.67,58.07) h=-21.91 speed=6.454 vy=-0.37 air=0 impact=0.00 split=507 bank=7893 crashes=0 reason=0
+t=8818 mode=1 cp=3 xy=(-72.97,69.48) h=-23.83 speed=6.450 vy=-0.80 air=1 impact=0.00 split=925 bank=7893 crashes=0 reason=0
+t=8858 mode=1 cp=3 xy=(-70.83,69.68) h=-23.98 speed=6.422 vy=-0.17 air=1 impact=0.00 split=965 bank=7893 crashes=0 reason=0
+t=8867 mode=1 cp=3 xy=(-70.35,69.71) h=-24.03 speed=6.422 vy=-1.16 air=0 impact=1.09 split=974 bank=7893 crashes=0 reason=0
+t=9000 mode=1 cp=3 xy=(-62.27,70.08) h=-24.74 speed=8.056 vy=-0.82 air=0 impact=1.09 split=1107 bank=7893 crashes=0 reason=0
+t=9198 mode=1 cp=3 xy=(-48.06,69.99) h=-25.11 speed=8.084 vy=1.37 air=1 impact=1.09 split=1305 bank=7893 crashes=0 reason=0
+t=9203 mode=1 cp=3 xy=(-47.72,69.98) h=-25.06 speed=8.067 vy=1.15 air=1 impact=1.09 split=1310 bank=7893 crashes=0 reason=0
+t=9272 mode=1 cp=3 xy=(-43.09,69.87) h=-26.51 speed=8.067 vy=-6.44 air=0 impact=5.54 split=1379 bank=7893 crashes=0 reason=0
+t=9600 mode=1 cp=3 xy=(-20.45,74.49) h=-28.86 speed=7.832 vy=-0.81 air=0 impact=5.54 split=1707 bank=7893 crashes=0 reason=0
+t=10142 mode=3 cp=4 xy=(9.00,77.08) h=-30.98 speed=5.604 vy=-0.31 air=0 impact=5.54 split=0 bank=10142 crashes=0 reason=0
+line=0 hash=d7ae26cc samples=10142 split2=2009 replay_bank=10142 replay_crashes=0
+t=1 mode=1 cp=0 xy=(-144.00,-30.00) h=13.96 speed=0.036 vy=-0.11 air=0 impact=0.00 split=1 bank=0 crashes=0 reason=0
+t=600 mode=1 cp=0 xy=(-117.23,-32.08) h=10.64 speed=6.554 vy=-0.98 air=0 impact=0.00 split=600 bank=0 crashes=0 reason=0
+t=1200 mode=1 cp=0 xy=(-85.43,-28.21) h=7.38 speed=6.534 vy=-1.04 air=0 impact=0.00 split=1200 bank=0 crashes=0 reason=0
+t=1800 mode=1 cp=0 xy=(-61.58,-6.15) h=4.11 speed=6.448 vy=-0.49 air=0 impact=0.00 split=1800 bank=0 crashes=0 reason=0
+t=2400 mode=1 cp=0 xy=(-30.45,0.13) h=1.92 speed=6.456 vy=-0.64 air=0 impact=0.00 split=2400 bank=0 crashes=0 reason=0
+entry_hash=8721bd25 yaw=-0.007978 stamina=1.000
+t=2520 mode=1 cp=1 xy=(-23.99,0.03) h=1.40 speed=6.448 vy=-0.62 air=0 impact=0.00 split=0 bank=2520 crashes=0 reason=0
+t=3000 mode=1 cp=1 xy=(2.08,5.36) h=-0.91 speed=8.573 vy=-1.49 air=0 impact=0.00 split=480 bank=2520 crashes=0 reason=0
+t=3014 mode=1 cp=1 xy=(2.79,6.07) h=-1.08 speed=8.595 vy=-1.58 air=1 impact=0.00 split=494 bank=2520 crashes=0 reason=0
+t=3089 mode=1 cp=1 xy=(6.48,9.98) h=-4.54 speed=8.595 vy=-9.83 air=0 impact=9.67 split=569 bank=2520 crashes=0 reason=0
+t=3600 mode=1 cp=1 xy=(-5.25,15.00) h=-4.87 speed=5.112 vy=-0.36 air=0 impact=9.67 split=1080 bank=2520 crashes=0 reason=0
+t=4041 mode=1 cp=2 xy=(-24.02,15.00) h=-6.00 speed=5.117 vy=-0.47 air=0 impact=9.67 split=0 bank=4041 crashes=0 reason=0
+t=4200 mode=1 cp=2 xy=(-32.13,15.34) h=-6.68 speed=6.463 vy=-0.77 air=0 impact=9.67 split=159 bank=4041 crashes=0 reason=0
+t=4800 mode=1 cp=2 xy=(-58.38,22.76) h=-9.71 speed=5.858 vy=-1.02 air=0 impact=9.67 split=759 bank=4041 crashes=0 reason=0
+t=5400 mode=1 cp=2 xy=(-87.76,25.43) h=-12.10 speed=10.962 vy=-0.14 air=0 impact=9.67 split=1359 bank=4041 crashes=0 reason=0
+t=6000 mode=1 cp=2 xy=(-120.57,23.52) h=-14.07 speed=5.741 vy=-0.68 air=0 impact=9.67 split=1959 bank=4041 crashes=0 reason=0
+t=6600 mode=1 cp=2 xy=(-144.58,38.38) h=-16.64 speed=5.856 vy=-0.76 air=0 impact=9.67 split=2559 bank=4041 crashes=0 reason=0
+t=7200 mode=1 cp=2 xy=(-128.09,55.28) h=-19.33 speed=5.701 vy=-0.47 air=0 impact=9.67 split=3159 bank=4041 crashes=0 reason=0
+t=7413 mode=1 cp=3 xy=(-117.97,54.96) h=-20.01 speed=5.717 vy=-0.57 air=0 impact=9.67 split=0 bank=7413 crashes=0 reason=0
+t=7800 mode=1 cp=3 xy=(-97.50,55.30) h=-21.72 speed=6.444 vy=-0.32 air=0 impact=9.67 split=387 bank=7413 crashes=0 reason=0
+t=8338 mode=1 cp=3 xy=(-72.98,69.48) h=-23.82 speed=6.449 vy=-0.81 air=1 impact=9.67 split=925 bank=7413 crashes=0 reason=0
+t=8378 mode=1 cp=3 xy=(-70.84,69.67) h=-23.98 speed=6.423 vy=-0.17 air=1 impact=9.67 split=965 bank=7413 crashes=0 reason=0
+t=8387 mode=1 cp=3 xy=(-70.36,69.71) h=-24.03 speed=6.423 vy=-1.16 air=0 impact=1.10 split=974 bank=7413 crashes=0 reason=0
+t=8400 mode=1 cp=3 xy=(-69.66,69.76) h=-24.05 speed=6.562 vy=-0.71 air=0 impact=1.10 split=987 bank=7413 crashes=0 reason=0
+t=8718 mode=1 cp=3 xy=(-48.07,69.99) h=-25.11 speed=8.088 vy=1.38 air=1 impact=1.10 split=1305 bank=7413 crashes=0 reason=0
+t=8723 mode=1 cp=3 xy=(-47.74,69.98) h=-25.06 speed=8.071 vy=1.15 air=1 impact=1.10 split=1310 bank=7413 crashes=0 reason=0
+t=8792 mode=1 cp=3 xy=(-43.10,69.87) h=-26.51 speed=8.071 vy=-6.44 air=0 impact=5.53 split=1379 bank=7413 crashes=0 reason=0
+t=9000 mode=1 cp=3 xy=(-28.16,71.73) h=-28.10 speed=8.587 vy=-0.94 air=0 impact=5.53 split=1587 bank=7413 crashes=0 reason=0
+t=9600 mode=1 cp=3 xy=(6.06,77.08) h=-30.81 speed=5.786 vy=-0.49 air=0 impact=5.53 split=2187 bank=7413 crashes=0 reason=0
+t=9662 mode=3 cp=4 xy=(9.00,77.08) h=-30.98 speed=5.605 vy=-0.31 air=0 impact=5.53 split=0 bank=9662 crashes=0 reason=0
+peak_near_firs_cut=4 tick=4880
+line=1 hash=a101516a samples=9662 split2=1521 replay_bank=9662 replay_crashes=0
+t=1 mode=1 cp=0 xy=(-144.00,-30.00) h=13.96 speed=0.036 vy=-0.11 air=0 impact=0.00 split=1 bank=0 crashes=0 reason=0
+t=600 mode=1 cp=0 xy=(-117.23,-32.08) h=10.64 speed=6.554 vy=-0.98 air=0 impact=0.00 split=600 bank=0 crashes=0 reason=0
+t=1200 mode=1 cp=0 xy=(-85.43,-28.21) h=7.38 speed=6.534 vy=-1.04 air=0 impact=0.00 split=1200 bank=0 crashes=0 reason=0
+t=1800 mode=1 cp=0 xy=(-61.58,-6.15) h=4.11 speed=6.448 vy=-0.49 air=0 impact=0.00 split=1800 bank=0 crashes=0 reason=0
+t=2400 mode=1 cp=0 xy=(-30.45,0.13) h=1.92 speed=6.456 vy=-0.64 air=0 impact=0.00 split=2400 bank=0 crashes=0 reason=0
+entry_hash=8721bd25 yaw=-0.007978 stamina=1.000
+t=2520 mode=1 cp=1 xy=(-23.99,0.03) h=1.40 speed=6.448 vy=-0.62 air=0 impact=0.00 split=0 bank=2520 crashes=0 reason=0
+t=2914 mode=1 cp=1 xy=(-2.32,1.66) h=0.03 speed=8.231 vy=-0.71 air=1 impact=0.00 split=394 bank=2520 crashes=0 reason=0
+t=2923 mode=1 cp=1 xy=(-1.83,2.04) h=-0.06 speed=8.231 vy=-1.70 air=0 impact=0.73 split=403 bank=2520 crashes=0 reason=0
+t=2997 mode=1 cp=1 xy=(2.93,6.13) h=-1.09 speed=11.935 vy=-2.20 air=1 impact=0.73 split=477 bank=2520 crashes=0 reason=0
+t=3000 mode=1 cp=1 xy=(3.14,6.34) h=-1.15 speed=11.935 vy=-2.53 air=4 impact=0.73 split=480 bank=2520 crashes=0 reason=0
+t=3067 mode=1 cp=1 xy=(7.82,11.08) h=-4.55 speed=11.935 vy=-9.90 air=0 impact=9.69 split=547 bank=2520 crashes=0 reason=0
+t=3089 mode=1 cp=1 xy=(9.23,12.75) h=-4.44 speed=11.838 vy=1.45 air=1 impact=9.69 split=569 bank=2520 crashes=0 reason=0
+t=3092 mode=1 cp=1 xy=(9.40,12.99) h=-4.40 speed=11.821 vy=1.48 air=1 impact=9.69 split=572 bank=2520 crashes=0 reason=0
+t=3175 mode=1 cp=1 xy=(11.48,20.46) h=-3.89 speed=11.014 vy=0.42 air=1 impact=9.69 split=655 bank=2520 crashes=0 reason=0
+t=3222 mode=2 cp=1 xy=(11.17,24.77) h=-4.72 speed=11.014 vy=-4.75 air=48 impact=9.69 split=702 bank=2520 crashes=1 reason=1
+t=3283 mode=0 cp=1 xy=(-24.00,0.00) h=1.40 speed=0.000 vy=0.00 air=0 impact=0.00 split=0 bank=2520 crashes=1 reason=0
+t=3284 mode=1 cp=1 xy=(-24.00,0.00) h=1.40 speed=0.038 vy=-0.11 air=0 impact=0.00 split=1 bank=2520 crashes=1 reason=0
+t=3600 mode=1 cp=1 xy=(-12.98,0.00) h=0.55 speed=6.457 vy=-0.56 air=0 impact=0.00 split=317 bank=2520 crashes=1 reason=0
+t=4200 mode=1 cp=1 xy=(18.18,0.21) h=-1.03 speed=5.447 vy=-0.71 air=0 impact=0.00 split=917 bank=2520 crashes=1 reason=0
+t=4800 mode=1 cp=1 xy=(8.49,15.04) h=-4.37 speed=6.446 vy=-0.48 air=0 impact=0.00 split=1517 bank=2520 crashes=1 reason=0
+t=5400 mode=1 cp=1 xy=(-23.78,15.00) h=-5.99 speed=6.451 vy=-0.57 air=0 impact=0.00 split=2117 bank=2520 crashes=1 reason=0
+t=5405 mode=1 cp=2 xy=(-24.05,15.01) h=-6.00 speed=6.450 vy=-0.57 air=0 impact=0.00 split=0 bank=4642 crashes=1 reason=0
+t=6000 mode=1 cp=2 xy=(-51.39,24.95) h=-8.82 speed=5.707 vy=-0.36 air=0 impact=0.00 split=595 bank=4642 crashes=1 reason=0
+t=6600 mode=1 cp=2 xy=(-77.43,23.81) h=-11.84 speed=5.765 vy=-0.51 air=0 impact=0.00 split=1195 bank=4642 crashes=1 reason=0
+t=7200 mode=1 cp=2 xy=(-113.38,21.89) h=-13.41 speed=5.776 vy=-0.61 air=0 impact=0.00 split=1795 bank=4642 crashes=1 reason=0
+t=7800 mode=1 cp=2 xy=(-138.86,33.62) h=-15.90 speed=5.708 vy=-0.61 air=0 impact=0.00 split=2395 bank=4642 crashes=1 reason=0
+t=8400 mode=1 cp=2 xy=(-135.41,54.07) h=-18.81 speed=5.705 vy=-0.53 air=0 impact=0.00 split=2995 bank=4642 crashes=1 reason=0
+t=8769 mode=1 cp=3 xy=(-118.00,54.96) h=-20.00 speed=5.700 vy=-0.57 air=0 impact=0.00 split=0 bank=8006 crashes=1 reason=0
+t=9000 mode=1 cp=3 xy=(-105.78,53.99) h=-21.18 speed=6.453 vy=-0.71 air=0 impact=0.00 split=231 bank=8006 crashes=1 reason=0
+t=9600 mode=1 cp=3 xy=(-77.97,68.49) h=-23.20 speed=6.450 vy=-0.74 air=0 impact=0.00 split=831 bank=8006 crashes=1 reason=0
+t=9734 mode=1 cp=3 xy=(-70.88,69.67) h=-23.98 speed=6.424 vy=-0.18 air=1 impact=0.00 split=965 bank=8006 crashes=1 reason=0
+t=9743 mode=1 cp=3 xy=(-70.40,69.71) h=-24.02 speed=6.424 vy=-1.17 air=0 impact=1.16 split=974 bank=8006 crashes=1 reason=0
+t=10075 mode=1 cp=3 xy=(-48.06,69.99) h=-25.11 speed=8.083 vy=1.37 air=1 impact=1.16 split=1306 bank=8006 crashes=1 reason=0
+t=10080 mode=1 cp=3 xy=(-47.72,69.98) h=-25.06 speed=8.066 vy=1.15 air=1 impact=1.16 split=1311 bank=8006 crashes=1 reason=0
+t=10082 mode=1 cp=3 xy=(-47.59,69.98) h=-25.04 speed=8.050 vy=1.07 air=1 impact=1.16 split=1313 bank=8006 crashes=1 reason=0
+t=10150 mode=1 cp=3 xy=(-43.03,69.87) h=-26.51 speed=8.050 vy=-6.41 air=0 impact=5.51 split=1381 bank=8006 crashes=1 reason=0
+t=10200 mode=1 cp=3 xy=(-39.56,69.73) h=-26.90 speed=8.570 vy=-1.06 air=0 impact=5.51 split=1431 bank=8006 crashes=1 reason=0
+t=10800 mode=1 cp=3 xy=(-1.89,77.08) h=-30.28 speed=6.293 vy=-0.53 air=0 impact=5.51 split=2031 bank=8006 crashes=1 reason=0
+t=11021 mode=3 cp=4 xy=(9.03,77.08) h=-30.98 speed=5.596 vy=-0.30 air=0 impact=5.51 split=0 bank=10258 crashes=1 reason=0
+line=2 hash=318c9eca samples=11021 split2=2122 replay_bank=10258 replay_crashes=1
+t=1 mode=1 cp=0 xy=(-144.00,-30.00) h=13.96 speed=0.036 vy=-0.11 air=0 impact=0.00 split=1 bank=0 crashes=0 reason=0
+t=600 mode=1 cp=0 xy=(-117.22,-31.43) h=10.66 speed=6.599 vy=-1.00 air=0 impact=0.00 split=600 bank=0 crashes=0 reason=0
+t=1200 mode=1 cp=0 xy=(-85.51,-28.77) h=7.42 speed=6.554 vy=-1.03 air=0 impact=0.00 split=1200 bank=0 crashes=0 reason=0
+t=1800 mode=1 cp=0 xy=(-62.35,-6.46) h=4.16 speed=6.451 vy=-0.46 air=0 impact=0.00 split=1800 bank=0 crashes=0 reason=0
+t=2400 mode=1 cp=0 xy=(-31.20,-0.55) h=1.98 speed=6.456 vy=-0.64 air=0 impact=0.00 split=2400 bank=0 crashes=0 reason=0
+entry_hash=c985f4fd yaw=0.000000 stamina=1.000
+t=2534 mode=1 cp=1 xy=(-23.99,-0.55) h=1.40 speed=6.461 vy=-0.62 air=0 impact=0.00 split=0 bank=2534 crashes=0 reason=0
+t=3000 mode=1 cp=1 xy=(1.06,-0.30) h=-0.03 speed=6.457 vy=-0.32 air=0 impact=0.00 split=466 bank=2534 crashes=0 reason=0
+t=3600 mode=1 cp=1 xy=(22.63,9.68) h=-2.59 speed=5.446 vy=-0.87 air=0 impact=0.00 split=1066 bank=2534 crashes=0 reason=0
+t=4200 mode=1 cp=1 xy=(-5.17,15.14) h=-4.86 speed=6.450 vy=-0.43 air=0 impact=0.00 split=1666 bank=2534 crashes=0 reason=0
+t=4551 mode=1 cp=2 xy=(-24.05,15.14) h=-6.01 speed=6.462 vy=-0.57 air=0 impact=0.00 split=0 bank=4551 crashes=0 reason=0
+t=4800 mode=1 cp=2 xy=(-36.60,16.93) h=-7.23 speed=5.779 vy=-0.80 air=0 impact=0.00 split=249 bank=4551 crashes=0 reason=0
+t=5400 mode=1 cp=2 xy=(-61.69,20.60) h=-10.31 speed=5.814 vy=-0.91 air=0 impact=0.00 split=849 bank=4551 crashes=0 reason=0
+t=6000 mode=1 cp=2 xy=(-94.31,24.66) h=-12.11 speed=11.101 vy=-0.15 air=0 impact=0.00 split=1449 bank=4551 crashes=0 reason=0
+t=6600 mode=1 cp=2 xy=(-122.78,25.64) h=-14.37 speed=5.723 vy=-0.66 air=0 impact=0.00 split=2049 bank=4551 crashes=0 reason=0
+t=7200 mode=1 cp=2 xy=(-145.97,40.58) h=-16.95 speed=5.861 vy=-0.83 air=0 impact=0.00 split=2649 bank=4551 crashes=0 reason=0
+t=7800 mode=1 cp=2 xy=(-125.99,54.94) h=-19.46 speed=5.715 vy=-0.46 air=0 impact=0.00 split=3249 bank=4551 crashes=0 reason=0
+t=7969 mode=1 cp=3 xy=(-117.96,54.94) h=-20.01 speed=5.716 vy=-0.57 air=0 impact=0.00 split=0 bank=7969 crashes=0 reason=0
+t=8400 mode=1 cp=3 xy=(-95.39,55.96) h=-21.79 speed=6.445 vy=-0.26 air=0 impact=0.00 split=431 bank=7969 crashes=0 reason=0
+t=8859 mode=1 cp=3 xy=(-75.29,68.74) h=-23.48 speed=6.451 vy=-0.82 air=1 impact=0.00 split=890 bank=7969 crashes=0 reason=0
+t=8869 mode=1 cp=3 xy=(-74.75,68.78) h=-23.58 speed=6.451 vy=-1.92 air=0 impact=0.68 split=900 bank=7969 crashes=0 reason=0
+t=8890 mode=1 cp=3 xy=(-73.63,68.84) h=-23.74 speed=6.453 vy=-0.96 air=1 impact=0.68 split=921 bank=7969 crashes=0 reason=0
+t=8930 mode=1 cp=3 xy=(-71.48,68.99) h=-23.92 speed=6.432 vy=-0.26 air=1 impact=0.68 split=961 bank=7969 crashes=0 reason=0
+t=8937 mode=1 cp=3 xy=(-71.11,69.01) h=-23.96 speed=6.432 vy=-1.03 air=0 impact=1.17 split=968 bank=7969 crashes=0 reason=0
+t=8938 mode=1 cp=3 xy=(-71.06,69.01) h=-23.96 speed=6.427 vy=-0.17 air=1 impact=1.17 split=969 bank=7969 crashes=0 reason=0
+t=8945 mode=1 cp=3 xy=(-70.68,69.03) h=-23.98 speed=6.427 vy=-0.94 air=0 impact=0.61 split=976 bank=7969 crashes=0 reason=0
+t=9000 mode=1 cp=3 xy=(-67.55,69.13) h=-24.25 speed=7.216 vy=-0.80 air=0 impact=0.61 split=1031 bank=7969 crashes=0 reason=0
+t=9280 mode=1 cp=3 xy=(-48.02,69.35) h=-25.10 speed=8.102 vy=1.35 air=1 impact=0.61 split=1311 bank=7969 crashes=0 reason=0
+t=9285 mode=1 cp=3 xy=(-47.69,69.35) h=-25.05 speed=8.085 vy=1.13 air=1 impact=0.61 split=1316 bank=7969 crashes=0 reason=0
+t=9354 mode=1 cp=3 xy=(-43.04,69.35) h=-26.52 speed=8.085 vy=-6.46 air=0 impact=5.56 split=1385 bank=7969 crashes=0 reason=0
+t=9600 mode=1 cp=3 xy=(-25.79,72.04) h=-28.33 speed=8.221 vy=-0.88 air=0 impact=5.56 split=1631 bank=7969 crashes=0 reason=0
+t=10200 mode=1 cp=3 xy=(7.02,76.40) h=-30.87 speed=5.628 vy=-0.48 air=0 impact=5.56 split=2231 bank=7969 crashes=0 reason=0
+t=10243 mode=3 cp=4 xy=(9.02,76.40) h=-30.98 speed=5.505 vy=-0.30 air=0 impact=5.56 split=0 bank=10243 crashes=0 reason=0
+line=3 hash=4582ebe6 samples=10243 split2=2017 replay_bank=10243 replay_crashes=0
+PASS exact entry control prefix, four finishes, clean bests, two jumps, held sprint, retry, fresh replays
+Installed /home/arduino/Desktop/Bellflower Pass.desktop and /home/arduino/.local/share/applications/bellflower-pass.desktop
+launcher="/home/arduino/.local/share/mojo-games/bellflower-pass/bellflower-pass" --fullscreen trust=1fec6bc60b806fc21bb9c65f323daf23216c63c755273fbaf64f89cdbf83ed07

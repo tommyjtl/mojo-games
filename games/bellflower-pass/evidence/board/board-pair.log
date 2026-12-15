@@ -1,0 +1,12 @@
+PASS synthetic Joy-Con pair, 205 frames, interactive path, no physical input
+ZR pedal, A sprint, left hat steer, ZL brake, Plus pause/resume, X restart
+Focus loss and left disconnect clear both halves and freeze frames. B from pause exits.
+5bd2eda133f3f54eb751ab5db3b702acb5d7ea30148e40a69aa1762e41e89a02  joy-000.bmp
+ad0ca9da1e2da0e37a713dd55f56aed3ddca2c44e9200b24c78e7b48b44ef833  joy-068.bmp
+0eaae0a2aa7b9ec6ec84a5d77b19315404dad31c1f67b43e9e69f3ee40eda816  joy-081.bmp
+92365b1d7e3d8db7b98cd20ec198e3e32b36b207ffa2502aa60e52a1f582e6d5  joy-089.bmp
+b562102e94dc5d936006d0c71e10e2e901a2e9642af8357ef8ad50cbff2351a6  joy-091.bmp
+845ae4e1a25cdad8e3983675b67a085562f916b16f87f5f257d3089115640bec  joy-112.bmp
+5bd2eda133f3f54eb751ab5db3b702acb5d7ea30148e40a69aa1762e41e89a02  joy-116.bmp
+42f92581f3c0b45698f34649e491dbf2291ddd9cd737260852d27016f4e3ac33  joy-194.bmp
+70586dac804bc044d503b9ba062ee079e8ecbad48ccecc0181d70fb2b095ff21  joy-204.bmp

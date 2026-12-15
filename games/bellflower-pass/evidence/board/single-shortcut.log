@@ -1,0 +1,12 @@
+driver=x11 output=640x480 fullscreen=1 present=opengl raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+audio=pulseaudio hz=48000 mono
+run intervals=174 seconds=5.491 fps=31.69 median_ms=25.57 p95_ms=106.16 worst_ms=167.10 over_33ms=13
+audio_samples=263168 status=0 queue_empty=9 focus_or_device_loss=0
+validated /home/arduino/Desktop/Bellflower Pass.desktop and /home/arduino/.local/share/applications/bellflower-pass.desktop, trust=1fec6bc60b806fc21bb9c65f323daf23216c63c755273fbaf64f89cdbf83ed07
+89457f8255ed9f808b3d8323a1313ecae04ea1262093c4ee8323231f8f2ee7fb bellflower-pass
+c9cf0176b2574bc03eeab424804f7e5e5c9bc1295063b188a73952e2d5b07a56 bellflower-pass.png
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27 LICENSE
+bbde5cccecabe7e3724b9204043fa294fbfdcfcfe834e5e43f7bf46067dcf613 CREDITS.md
+Garcon Games/bellflower-pass.desktop visible
+player fullscreen=640x480, argv=/home/arduino/.local/share/mojo-games/bellflower-pass/bellflower-pass --fullscreen
+W held across ready camera, P, 0 delivered to game window. Normal exit 0.

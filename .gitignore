@@ -1,3 +1,6 @@
 /build/
 /.env.local
 .DS_Store
+
+# Keep the full desktop capture local because it includes unrelated apps.
+/games/bellflower-pass/evidence/board/shortcut-on-desktop.png

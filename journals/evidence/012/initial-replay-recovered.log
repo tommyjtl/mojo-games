@@ -1,0 +1,4 @@
+Recovered telemetry only. Codex public tool result 140, 2026-12-14 22:10:31.189 PST, before heading correction.
+t=10142 mode=1 cp=3 xy=(8.94,77.08) h=-30.98 speed=5.608 vy=-0.33 air=0 impact=5.51 split=2249 bank=7893 crashes=0 reason=0
+t=9662 mode=3 cp=4 xy=(9.00,77.08) h=-30.98 speed=5.605 vy=-0.31 air=0 impact=5.53 split=0 bank=9662 crashes=0 reason=0
+t=11021 mode=3 cp=4 xy=(9.03,77.08) h=-30.98 speed=5.596 vy=-0.30 air=0 impact=5.51 split=0 bank=10258 crashes=1 reason=0

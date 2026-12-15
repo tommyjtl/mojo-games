@@ -1,0 +1,38 @@
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  20 (X_GetProperty)
+  Resource id in failed request:  0x2c00002
+  Serial number of failed request:  13
+  Current serial number in output stream:  13
+driver=x11 output=640x480 fullscreen=1 present=opengl raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+audio=pulseaudio hz=48000 mono
+scene_threads=4
+validated /home/arduino/Desktop/Bellflower Pass.desktop and /home/arduino/.local/share/applications/bellflower-pass.desktop, trust=1fec6bc60b806fc21bb9c65f323daf23216c63c755273fbaf64f89cdbf83ed07
+b0cbccaaf33a751a0da782af11d905175a805736a5f84164172476a8c21f2276 bellflower-pass
+c9cf0176b2574bc03eeab424804f7e5e5c9bc1295063b188a73952e2d5b07a56 bellflower-pass.png
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27 LICENSE
+719e4a3562b8c0b7f5fc3ddd267b6c8b09fac74b1b0f30ae147b0aaa84ee3a6a CREDITS.md
+Garcon Games/bellflower-pass.desktop visible
+Traceback (most recent call last):
+  File "/home/arduino/.local/share/mojo-games/bellflower-pass.STAGING/desktop.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/home/arduino/.local/share/mojo-games/bellflower-pass.STAGING/desktop.py", line 141, in main
+    play(info, root / "bellflower-pass")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arduino/.local/share/mojo-games/bellflower-pass.STAGING/desktop.py", line 85, in play
+    win = game_window(pid)
+  File "/home/arduino/.local/share/mojo-games/bellflower-pass.STAGING/desktop.py", line 61, in game_window
+    if "_NET_WM_STATE_FULLSCREEN" in xprop("-id", active, "_NET_WM_STATE"):
+                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arduino/.local/share/mojo-games/bellflower-pass.STAGING/desktop.py", line 53, in xprop
+    return subprocess.check_output(["xprop", *args], text=True).strip()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['xprop', '-id', '0x2c00002', '_NET_WM_STATE']' returned non-zero exit status 1.

@@ -1,0 +1,14 @@
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+safe-10142
+Virtual SDL axes, triggers, A and T through interactive play, controls=10142 status=0
+t=10142 mode=3 cp=4 xy=(9.00,77.08) h=-30.98 speed=5.604 vy=-0.31 air=0 impact=5.54 split=0 bank=10142 crashes=0 reason=0
+PASS identical finish telemetry and pixels
+cut-9662
+Virtual SDL axes, triggers, A and T through interactive play, controls=9662 status=0
+t=9662 mode=3 cp=4 xy=(9.00,77.08) h=-30.98 speed=5.605 vy=-0.31 air=0 impact=5.53 split=0 bank=9662 crashes=0 reason=0
+PASS identical finish telemetry and pixels
+miss-11021
+Virtual SDL axes, triggers, A and T through interactive play, controls=11021 status=0
+t=11021 mode=3 cp=4 xy=(9.03,77.08) h=-30.98 speed=5.596 vy=-0.30 air=0 impact=5.51 split=0 bank=10258 crashes=1 reason=0
+PASS identical finish telemetry and pixels
+PASS first 2520 ticks byte-identical

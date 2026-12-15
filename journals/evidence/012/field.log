@@ -1,0 +1,6 @@
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+audio=coreaudio hz=48000 mono
+scene_threads=4
+run intervals=574 seconds=9.540 fps=60.17 median_ms=16.71 p95_ms=21.81 worst_ms=39.20 over_33ms=1
+audio_samples=463616 status=0 queue_empty=0 focus_or_device_loss=0
+exit=0 frames=575

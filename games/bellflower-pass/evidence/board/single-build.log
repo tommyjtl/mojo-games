@@ -1,0 +1,22 @@
+build/host/bellflower-pass: Mach-O 64-bit executable arm64
+build/unoq/bellflower-pass: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped
+Mojo 1.2.0 (2016d0cd)
+0.17.1
+2fcdc3459bdbed1f17a39ca84f78057449ac83640b7c7ac05ae2acea8b001983  build/host/bellflower-pass
+89457f8255ed9f808b3d8323a1313ecae04ea1262093c4ee8323231f8f2ee7fb  build/unoq/bellflower-pass
+2af2c3568ec72ee38df7806261334f8393040fe8e3ddf905d05bfe27fcb66294  games/bellflower-pass/src/canvas.mojo
+9866904fe9d4be1c40881788eca7ff6f0fb388ec569a52b415545ec025da3657  games/bellflower-pass/src/game.mojo
+48655da8ced219902fce5d8b6c3647bcc1e12950ebe1204f6950ad37c49ae0c0  games/bellflower-pass/src/hud.mojo
+31a081925ee737db4c6e29f224955ada1c5483ec4afdb10d2802590b2d9820ab  games/bellflower-pass/src/landscape.mojo
+b89c0b628ee2d4d2c02982ff24c359c424ed10595da825a92eec66a93f97e363  games/bellflower-pass/src/opening.mojo
+bfc0330260fbb8ccbf4483f6cc58239cd2a60fcc6ef1733cdb60988d37774c64  games/bellflower-pass/src/ride.mojo
+aaae47446db18f7d89f042f082a6527c2911ac41fd4942d6c11503416b9df755  games/bellflower-pass/src/rider.mojo
+374273428c45bf496c6242bfbe2dfe8a50d26586d229731040a4216a88584d18  games/bellflower-pass/src/sdl.c
+7a06a69ad776ce0ec93997d3b913f160eb144ba1e7e455759c86c332d55804fd  games/bellflower-pass/src/sound.mojo
+fe8f4f7328eda8782b1aecad9db72258d7a87d611898612f33ada8d5b5ae0e05  games/bellflower-pass/src/trail.mojo
+b287fa9c3e446b9f23ca6c67785939734648aa161662f4e8b72c44f04a514131  games/bellflower-pass/src/trials.mojo
+d18d3332b0379ad3377bd4e16bf0f3a8a8c165703401b3607e949a29d33e8316  games/bellflower-pass/evidence/cut.pad
+8b6f7517db0d495c7da1e76d6bdf06209b67332e6353ac5827b36e8f63be2948  games/bellflower-pass/evidence/miss.pad
+d6f3dac6328477ef2488b291a3f8b7566387117b1e248a8fc280a94e09abe6f3  games/bellflower-pass/evidence/safe.pad
+bdc3a995bbfd0e56f560ead945b7bca10d082ea131ad8179a605c4ad21827373  games/bellflower-pass/desktop/bellflower-pass.svg
+941e460e685193a991afd288d659943efb8331fd8fad44624bcc8dd9726e652e  games/bellflower-pass/desktop/install_desktop.py

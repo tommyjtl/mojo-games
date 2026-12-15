@@ -1,0 +1,33 @@
+Use $mojo-games, $mojo-games-art, $mojo-games-document and $mojo-games-judge in the root of this mojo-games checkout. Read the current local skills, journals/010-alpine-descent.md and the relevant engineering lessons first. Preserve the existing index, local edits, game entry points and build commands. Leave the work local for review.
+
+Build Bellflower Pass, an original single-player 3D mountain-bike descent. Deliver one polished playable trail, one rider and one bike. The reference is the feel of Megagon Industries’ Lonely Mountains: Downhill. Design a new mountain, rider, interface, sound and route geometry. Use the supplied footage for study only.
+
+BEFORE DRAWING
+Inspect the local Nintendo Life review at ~/Downloads/*6kYCNDqJsCI*.mkv or https://www.youtube.com/watch?v=6kYCNDqJsCI. Watch 00:02–00:13 for the grassy ledge, rock drop, crash and reset, 00:59–01:09 for trees and switchbacks, and 01:35–01:43 for braking space and the checkpoint. The green alpine setting in the opening is the visual priority. Use the catalog’s orange canyon screenshot only to judge scale and air separation. Record sources, timecodes, original visual targets and credits before implementation.
+
+ONE TRAIL
+Aim for 60–90 seconds on a cautious clean ride. Build four linked sections with three intermediate checkpoints, each with a distinct sight line.
+1. A sunny meadow teaches pedaling, coasting and braking before a broad bend.
+2. From a high shelf, show a lower trail across a ravine. The main dirt path curls through a wide switchback. A faint crease through the flowers leads to a shorter slanted rock slab and a narrow grassy landing. Both reconnect before the same checkpoint. An early brake keeps the safe route comfortable. A well-judged approach makes the shortcut faster. Too much speed can overshoot it.
+3. A shaded fir grove alternates tight turns with a short flat sprint. Revisit the lower trail glimpsed from above.
+4. Cross a shallow brook, clear a small roller and coast to a lakeside shelter. End with time, crashes, best splits and an immediate retry.
+
+BIKE FEEL FIRST
+Ride freely in world space. A trail spline may shape the mountain but must never pull the bike back to a centerline. Use a stable, tunable bike body with front and rear terrain probes. Gravity follows the grade. Include pedal effort, rolling resistance, drag, limited tire grip, speed-dependent turning, braking skids, recoverable slides and a short stamina-limited sprint. Dirt, grass, stone and damp ground must feel different. Let the terrain and speed determine takeoff. No jump button. Carry momentum in air and judge landings against the surface normal and direction of travel. Animate both wheels, pedals, steering, rider lean, weight shifts and compression. Keep both tires and the cast shadow visible as the rider leaves the ground and touches down.
+
+Use screen-relative stick steering, mapping the desired heading through the camera and limiting the rate of turn. Support analog pads, eight-way Joy-Con hats and arrow keys. Provide bike-relative left/right steering as an option. ZR/W pedals, ZL/S brakes, A/Space sprints, Plus/P pauses or resumes, X/R restarts the run and B from pause, 0, keypad 0 or Escape exits. After a crash, a fresh A/Space press retries the last checkpoint. Prevent a held sprint from skipping the crash or launching a boost on reset. Clear stale input on focus loss or controller removal.
+
+CAMERA AND ENVIRONMENT
+Use an elevated oblique, nearly orthographic camera with a stable compass, damped look-ahead and a gentle pullback before the drop. At 640 × 480 start with a side-on bike about 45–60 pixels wide. Leave room ahead to brake. Show both lines before the player commits. Keep the wheels, ground contact, shadow and landing clear during every camera transition. Fade or cut away only obstructing foreground foliage.
+
+Build a layered alpine diorama with irregular pale limestone faces, cool violet rock shadows, green grass shelves, worn sandy dirt fading at the edges, varied fir silhouettes, clustered wildflowers, scree, dappled light, a distant valley and moving water. Compose landmarks by hand. Use restrained depth haze or selective softness outside the riding plane. Keep the middle crisp. Avoid floating route arrows and permanent barriers. Use small corner timers, a temporary stamina meter and a quiet trail marker for each checkpoint. Synthesize chain clicks, coasting, tires changing surface, skid, touchdown, wind, birds and the brook. Leave space for quiet.
+
+RETRY AND CHALLENGE
+Offer a relaxed first ride and timed repeats on this same trail. Make crashes brief and readable. On checkpoint retry, restore a safe position, heading, camera, stamina and banked time. Clear the current split and retain the crash count. Save clean section bests and show a separate zero-crash goal. Restart in under a second after the retry press.
+
+BUILD AND VERIFY
+Start on Apple silicon with Mojo 1.2.0, SDL2, a fixed 120 Hz simulation and a new games/bellflower-pass directory and executable. Reuse the project’s scheduling, clipping, depth, input and replay work where useful. Prove a gray-box turn, the fork, a drop and checkpoint retry before decorating. Then finish the whole level. Keep rules, drawing decisions and synthesis in Mojo.
+
+Record and replay real controls for a safe finish, a faster clean cut and an overshoot followed by recovery. Compare the two lines between the same checkpoints from the same entry state. Log exit speeds, landing, banked ticks and crash counts. Test coasting, braking, sprint recovery, pause, resume, retry and exit. Capture the fork, apex, touchdown, most occluded bend and finish at 640 × 480, plus a short motion clip with sound. Inspect them and revise. Measure a complete paced run with audio. Report average FPS, p95, worst stall and interruptions. Use 30 FPS and 33.33 ms p95 as UNO Q comparison points. Cross-build ARM64 after Mac checks. Keep physical results and hands-on feel unverified until tested. Leave installation for a separate request.
+
+Deliver the playable build, README, PROCESS.md, REFERENCES.md, CREDITS.md and RESULTS.md with commands, evidence, remaining gaps and the judge’s verdict. Prioritize the depth of this single descent over a second level, bike inventory, unlocks or multiplayer.

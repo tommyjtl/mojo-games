@@ -1,0 +1,39 @@
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+Mojo 1.2.0 (2016d0cd)
+2.32.10
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+build/host/bellflower-pass: Mach-O 64-bit executable arm64
+build/host/bellflower-pass:
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+_SDL_Delay
+___sincosf_stret
+_audio_needed
+_best_io
+_bzero
+_cosf
+_memset_pattern16
+_movie_frame
+_poll_controls
+_present
+_printf
+_puts
+_queue_audio
+_seconds
+_sinf
+_tape_io
+aa73119a0d71e13433346f863479e8675ef6bbbb2fb3424222a043a593b3255b  build/host/bellflower-pass
+dd8b53a688f7e9e538703e0beef6730eadeda93fcec979ffdef958434a45cca3  games/bellflower-pass/src/canvas.mojo
+7dc02d40d3bf921e6c68918198641bb6b22c16607338f20da98d864d3d4c1f75  games/bellflower-pass/src/game.mojo
+fb4d911b8ceab902cd1fcd63a027d51890e323c1c2e4a311dfac427f8f8a48bf  games/bellflower-pass/src/hud.mojo
+31a081925ee737db4c6e29f224955ada1c5483ec4afdb10d2802590b2d9820ab  games/bellflower-pass/src/landscape.mojo
+ef0c55fa895db90fbaf6aded1595ae93f7d8eadacead464c4bef99cd9cfe2e22  games/bellflower-pass/src/ride.mojo
+cca2d820f04d9466cc5afa74dada9dd143c0eda6e25859ef846ebcdc285946bf  games/bellflower-pass/src/rider.mojo
+d1042c7cb7c4970f1ddb2883555cf6afb28176a2b8dc0b7141259c98bce175bb  games/bellflower-pass/src/sdl.c
+a00ea435e8351b7efbe656a22fb85d13ae2d9b3717741fe4027abec7d0df02fc  games/bellflower-pass/src/sound.mojo
+fe8f4f7328eda8782b1aecad9db72258d7a87d611898612f33ada8d5b5ae0e05  games/bellflower-pass/src/trail.mojo
+c97c2c693b15302abeb0faf6a47910f32c2080229d72860f307695816c556586  games/bellflower-pass/src/trials.mojo

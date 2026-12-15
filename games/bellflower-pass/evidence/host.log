@@ -1,0 +1,40 @@
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+Mojo 1.2.0 (2016d0cd)
+2.32.10
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+build/host/bellflower-pass: Mach-O 64-bit executable arm64
+build/host/bellflower-pass:
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+_SDL_Delay
+___sincosf_stret
+_audio_needed
+_best_io
+_bzero
+_cosf
+_memset_pattern16
+_movie_frame
+_poll_controls
+_present
+_printf
+_puts
+_queue_audio
+_seconds
+_sinf
+_tape_io
+905b4d22987a5004e28df9ccf3074eda74a450f2c905a93e571fe9b34ad52a8c  build/host/bellflower-pass
+2af2c3568ec72ee38df7806261334f8393040fe8e3ddf905d05bfe27fcb66294  games/bellflower-pass/src/canvas.mojo
+9866904fe9d4be1c40881788eca7ff6f0fb388ec569a52b415545ec025da3657  games/bellflower-pass/src/game.mojo
+a4a0fd3ced22e1e546b9a697a5eb5c09317eb07a698c61a7f7f3c7145091bbc5  games/bellflower-pass/src/hud.mojo
+31a081925ee737db4c6e29f224955ada1c5483ec4afdb10d2802590b2d9820ab  games/bellflower-pass/src/landscape.mojo
+b89c0b628ee2d4d2c02982ff24c359c424ed10595da825a92eec66a93f97e363  games/bellflower-pass/src/opening.mojo
+cf739093086408f981b9621c1c7f1f9db72005bfef75413293dc45dc22bbf0d6  games/bellflower-pass/src/ride.mojo
+095829fe0a047168c818f4c086ddba7f81efb85566dcabb35e56bdbac4536771  games/bellflower-pass/src/rider.mojo
+f39c7bd30d0d455ee2c273568d1fb60da1387c09edc8138040baa17526f814eb  games/bellflower-pass/src/sdl.c
+7a06a69ad776ce0ec93997d3b913f160eb144ba1e7e455759c86c332d55804fd  games/bellflower-pass/src/sound.mojo
+fe8f4f7328eda8782b1aecad9db72258d7a87d611898612f33ada8d5b5ae0e05  games/bellflower-pass/src/trail.mojo
+c97c2c693b15302abeb0faf6a47910f32c2080229d72860f307695816c556586  games/bellflower-pass/src/trials.mojo

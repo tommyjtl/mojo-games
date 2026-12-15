@@ -1,0 +1,27 @@
+build/host/bellflower-pass: Mach-O 64-bit executable arm64
+build/unoq/bellflower-pass: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped
+Mojo 1.2.0 (2016d0cd)
+0.17.1
+build/host/bellflower-pass:
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+26b59c06f4927b72d69199f413a0251ecab2af762cc7c42f3a51e6e240d7827c  build/host/bellflower-pass
+b0cbccaaf33a751a0da782af11d905175a805736a5f84164172476a8c21f2276  build/unoq/bellflower-pass
+bef7b606f50c9e30f651931f6cef9f726e4bdd8144ea5b8a53275b175a975a49  games/bellflower-pass/src/canvas.mojo
+dc7fc93c2940f22d2e7237f137ef0c6d18cae5cd28436845886f2df68f56b8ef  games/bellflower-pass/src/game.mojo
+48655da8ced219902fce5d8b6c3647bcc1e12950ebe1204f6950ad37c49ae0c0  games/bellflower-pass/src/hud.mojo
+1cce7623641d487e8107974c4ad0e9376b59a57a7e3ed8e7323843f2f120aee9  games/bellflower-pass/src/landscape.mojo
+705200635a9d32b75b062ae065c975c5ed8b1f3a26c18125466ea1dc355247fc  games/bellflower-pass/src/opening.mojo
+bfc0330260fbb8ccbf4483f6cc58239cd2a60fcc6ef1733cdb60988d37774c64  games/bellflower-pass/src/ride.mojo
+aaae47446db18f7d89f042f082a6527c2911ac41fd4942d6c11503416b9df755  games/bellflower-pass/src/rider.mojo
+6ae1247223938e08c3e4886b59ad17c9f7165098c127c280289ae62c9bd0d3a3  games/bellflower-pass/src/sdl.c
+7a06a69ad776ce0ec93997d3b913f160eb144ba1e7e455759c86c332d55804fd  games/bellflower-pass/src/sound.mojo
+5cb36e6b289f4033752eba63dc6bb293ae0ee81fcfa51296bc014d653e74a7e9  games/bellflower-pass/src/strips.h
+fe8f4f7328eda8782b1aecad9db72258d7a87d611898612f33ada8d5b5ae0e05  games/bellflower-pass/src/trail.mojo
+b287fa9c3e446b9f23ca6c67785939734648aa161662f4e8b72c44f04a514131  games/bellflower-pass/src/trials.mojo
+d18d3332b0379ad3377bd4e16bf0f3a8a8c165703401b3607e949a29d33e8316  games/bellflower-pass/evidence/cut.pad
+8b6f7517db0d495c7da1e76d6bdf06209b67332e6353ac5827b36e8f63be2948  games/bellflower-pass/evidence/miss.pad
+d6f3dac6328477ef2488b291a3f8b7566387117b1e248a8fc280a94e09abe6f3  games/bellflower-pass/evidence/safe.pad
+bdc3a995bbfd0e56f560ead945b7bca10d082ea131ad8179a605c4ad21827373  games/bellflower-pass/desktop/bellflower-pass.svg
+941e460e685193a991afd288d659943efb8331fd8fad44624bcc8dd9726e652e  games/bellflower-pass/desktop/install_desktop.py
+4d3b7238c65bd4c5f6bb365d338f52e812207310ee127862ca5200e9326e400d  games/bellflower-pass/desktop/README.md

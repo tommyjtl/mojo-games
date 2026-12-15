@@ -1,0 +1,13 @@
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+PASS synthetic Joy-Con pair, 205 frames, interactive path, no physical input
+ZR pedal, A sprint, left hat steer, ZL brake, Plus pause/resume, X restart
+Focus loss and left disconnect clear both halves and freeze frames. B from pause exits.
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+PASS SDL key edges P R A Space Escape 0 keypad-0, virtual analog XY RT A, removal, isolated split storage
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+PASS opening, held navigation, Auto start, pause freeze, B to menu, Timed and Relaxed ready states, exit
+ld: warning: object file (build/host/bellflower-pass-obj/game.o) was built for newer 'macOS' version (27.3) than being linked (27.2)
+driver=cocoa output=960x720 fullscreen=0 present=metal raster=Mojo-CPU-640x480 pad=0 joycons=0+0
+run intervals=115 seconds=1.894 fps=60.71 median_ms=16.53 p95_ms=19.54 worst_ms=45.10 over_33ms=1
+audio_samples=0 status=0 queue_empty=0 focus_or_device_loss=0
+PASS own-window Cocoa W, right, Space, S, P pause and resume pixels, R, Escape

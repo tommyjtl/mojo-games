@@ -1,0 +1,2639 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Spillway · 60 studies in 3D game design</title>
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--paper:#f6f5f0;--ink:#1b211f;--muted:#575f5b;--line:#cfcec5;--pop:#f55727;--teal:#06645c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth}
+*{box-sizing:border-box} body,h1,h2,h3,h4,p{margin:0}body{padding:0 clamp(18px,4.8vw,84px)}main,header,footer{max-width:1550px;margin:auto}button,select,input{font:inherit;color:inherit}button,a,select{cursor:pointer}button{background:none;border:none;padding:0;text-align:left}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--teal)}button:hover{color:var(--teal)}:focus-visible{outline:3px solid #3473f0;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+header,.between,.actions,.brand,.tagrow,.sections,.controls,.tabs,.dock,.bar,.hero nav{display:flex;align-items:center;gap:12px}.between,header,.bar{justify-content:space-between}header{min-height:70px;border-bottom:2px solid var(--ink)}.brand{font-size:17px;letter-spacing:-.5px;font-weight:800}.brand svg{width:34px;height:29px}.mono,.eyebrow,.pill,.meta,.artlabel{font:600 11px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase}.eyebrow{color:var(--muted);display:flex;align-items:center;gap:8px}.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pop)}.toplinks{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600}.toplinks a{text-decoration:none}.rule{height:1px;background:var(--line);margin:22px 0}.cta,.soft,.inverse{background:var(--ink);color:white;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 17px;border-radius:7px;font-weight:600;text-decoration:none}.cta:hover,.soft:hover,.inverse:hover{background:var(--teal);color:white}.soft{border:1px solid var(--line);color:var(--ink);background:transparent}.inverse{background:var(--paper);color:var(--ink)}
+.intro{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;padding:34px 0 27px}.intro h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(52px,6.65vw,101px);line-height:.96;letter-spacing:-.079em;font-weight:750;margin:12px 0 2px}.intro h1 i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.075em;margin-left:.09em}.intro p{max-width:394px;font-size:clamp(15px,1.2vw,18px);line-height:1.46;color:var(--muted)}
+.hero{background:#17201f;color:white;border-radius:12px;overflow:hidden}.deck{display:grid;grid-template-columns:40% 60%;min-height:305px}.pitch{padding:clamp(24px,2.7vw,46px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.pitch h2{font-size:clamp(29px,3vw,51px);letter-spacing:-.055em;line-height:1.01;margin:17px 0 12px}.pitch p{color:#e3e8e4;font-size:clamp(15px,1.1vw,18px);line-height:1.46}.pitch .mono{color:#ff966c}.pitch button{margin-top:22px}.twoup{display:grid;grid-template-columns:55% 45%;gap:2px;position:relative;overflow:hidden}.art{overflow:hidden;position:relative;background:#27332f;color:#fbfaed;display:block;width:100%;isolation:isolate}.art:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 53%,#060d10ad)}.art img,.still img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .24s}.art:hover img,.still:hover img{transform:scale(1.04)}.artlabel{position:absolute;z-index:1;left:19px;bottom:18px;color:white;font-size:12px;text-shadow:1px 1px 2px #000;max-width:88%}.artlabel small{display:block;color:#e4e3cd;font:500 10px var(--mono);margin-bottom:6px}.hero nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #ffffff2a}.hero nav button{font-size:14px;font-weight:600;letter-spacing:-.01em;padding:15px 8px 15px 20px;color:#bfc9c4;border-right:1px solid #ffffff26}.hero nav button:last-of-type{border:none}.hero nav button span{font:500 11px var(--mono);margin-right:12px}.hero nav button[aria-pressed=true]{background:var(--pop);color:#160f0d}.hero nav button:hover{color:white;background:#34453f}
+#catalog{scroll-margin:14px;padding:45px 0 25px}.bar h2,.data h2{font-size:clamp(29px,2.8vw,43px);line-height:1.1;letter-spacing:-.057em}.bar h2 span{font:500 15px var(--mono);color:var(--teal);letter-spacing:0;vertical-align:middle;margin-left:7px}.tabs{gap:5px;flex-wrap:wrap}.tabs button{padding:8px 14px;font-size:14px;border-radius:30px;border:1px solid var(--line);font-weight:550}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.controls{border-bottom:1px solid var(--line);padding:18px 0;gap:9px;flex-wrap:wrap;margin-bottom:20px}.controls select,.search{height:39px;border:1px solid var(--line);background:#fffefa;border-radius:6px;padding:0 11px;font-size:14px;max-width:100%}.controls select{min-width:129px}.search{display:flex;align-items:center;gap:10px;flex:1;min-width:230px}.search input{flex:1;background:none;border:none;font-size:14px;width:100%;min-width:0}.search input:focus{outline:none}.search:focus-within{outline:2px solid var(--teal)}#clear{font-size:13px;margin:0 5px;text-decoration:underline;text-underline-offset:3px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 23px}.entry{min-width:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:15px}.entry .cover{position:relative}.still{width:100%;display:block;position:relative;aspect-ratio:16/9;border-radius:9px;background:var(--ink);overflow:hidden;color:white}.still .fallback,.art .fallback{position:absolute;inset:0;display:grid;place-content:center;font:500 14px var(--mono);padding:20px;text-align:center;color:white}.art .fallback{z-index:-1}.still img{z-index:1}.still .number{position:absolute;top:11px;left:11px;background:#141d1cf2;padding:3px 8px;font-size:11px;border-radius:4px;color:white;z-index:2}.still .play{position:absolute;bottom:11px;left:11px;border-radius:5px;background:#141d1ce8;padding:6px 10px;color:white;font-size:12px;z-index:2}.save{width:35px;height:35px;background:#fffefaeb;color:var(--ink);border-radius:50%;display:grid;place-items:center;z-index:3;position:absolute;top:10px;right:10px}.save[aria-pressed=true]{color:white;background:var(--teal)}.save svg{width:18px;height:18px}.meta{margin:15px 0 7px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10.5px;gap:6px}.meta span:last-child{color:var(--teal)}.meta span.extend{color:#89540a}.meta span.research{color:#8b3467}.entry h3{font-size:clamp(22px,1.85vw,31px);line-height:1.03;letter-spacing:-.043em}.entry h3 button{font:inherit;letter-spacing:inherit}.entry .hook{color:var(--muted);font-size:15px;margin:7px 0 15px;line-height:1.36}.foot{display:flex;gap:13px;align-items:center;margin-top:auto;font-size:13px;font-weight:600;flex-wrap:wrap}.foot button{color:var(--teal)}.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}.foot .sep{margin-left:auto;color:#555f59;font:500 11px var(--mono)}.empty{padding:45px;text-align:center;grid-column:1/-1}.data{margin:40px auto 0;border-top:2px solid var(--ink);padding:35px 0;scroll-margin:20px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:27px}.cols h3,.sheet h3{font-size:18px;letter-spacing:-.025em;margin-bottom:5px}.cols p,.sheet p{color:var(--muted);font-size:15px}.stat{font-size:49px;letter-spacing:-.075em;line-height:1.2}.stat small{font-size:15px;letter-spacing:0}.data details{border-top:1px solid var(--line);padding:18px 0}.data summary{font-weight:650;cursor:pointer}.data p{margin:7px 0 14px;color:var(--muted);max-width:81ch}.data li{margin-bottom:9px;font-size:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--muted)}.scroller{overflow-x:auto;margin:17px 0}.scroller table{min-width:500px}.data td button{font-weight:600}.data td button:hover{text-decoration:underline}.data details a{color:var(--teal)}footer{padding:24px 0 94px;border-top:1px solid var(--ink);display:flex;gap:20px;justify-content:space-between;font-size:13px;color:var(--muted)}.dock{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);max-width:96vw;background:#141e1c;color:white;z-index:6;padding:9px 12px 9px 18px;border-radius:10px;box-shadow:0 7px 27px #13222333;gap:15px;font-size:14px;white-space:nowrap}.dock button{color:white}.dock .orange{background:var(--pop);color:var(--ink);padding:7px 14px;border-radius:5px;font-weight:650}.dock[hidden]{display:none}
+dialog{border:none;padding:0;border-radius:14px;color:var(--ink);background:var(--paper);width:min(960px,94vw);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 14px 46px #151e1c55}dialog::backdrop{background:#101515bf}body:has(dialog[open]){overflow:hidden}.dialogtop{position:sticky;top:0;background:var(--paper);padding:16px 25px;z-index:5;border-bottom:1px solid var(--line)}.dialogtop button{font-size:14px;font-weight:600}.sheet{padding:26px 30px 34px}.sheet h2{font-size:clamp(28px,3.45vw,50px);letter-spacing:-.055em;line-height:1.03}.sheet .sub{font-size:14px;margin:8px 0 20px}.detailgrid{display:grid;grid-template-columns:1.12fr 1fr;gap:28px}.sheet h4,.cell h4{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}.sheet .topic{margin-bottom:17px}.detailgrid .topic:last-child{margin:0}.media{position:relative;border-radius:8px;overflow:hidden;background:#152023;aspect-ratio:16/9;display:grid;place-items:center}.media img,.media video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.media a{position:absolute;inset:0}.sheet .actions{flex-wrap:wrap;margin:10px 0 13px;gap:8px}.actions .soft,.actions .cta{font-size:13px;padding:8px 11px}.sheet .fine{font-size:12px;line-height:1.48;color:var(--muted);margin:6px 0}.sheet a.ink{color:var(--teal);font-weight:600;font-size:14px}.sheet .related{display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600}.related img{width:93px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}.related span{flex:1}.related em{display:block;font-size:13px;font-style:normal;color:var(--muted);font-weight:400}.sheet .introtext{font-size:18px;max-width:67ch;margin:12px 0 22px}.rows{display:grid;grid-template-columns:1fr 1fr;gap:26px}.cell{border-top:1px solid var(--line);padding:17px 0 10px}.cell h3{font-size:21px}.cell .topic{margin-top:14px}.cell img{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:6px}.badge{font:600 11px var(--mono);color:var(--teal)}.linklist{display:grid;grid-template-columns:1fr 1fr;gap:8px 35px;padding-left:20px}.sheet .loading{color:white;font-size:14px;position:absolute;z-index:2;background:#17201fdd;padding:5px 12px;border-radius:5px}
+@media(min-width:1540px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deck{grid-template-columns:48% 52%}.intro p{max-width:320px}.bar{align-items:flex-start;flex-direction:column;gap:16px}.hero nav button{padding:12px 8px;font-size:13px}.hero nav button span{margin-right:5px}.detailgrid{grid-template-columns:1fr 1fr}.controls .search{flex-basis:100%}.artlabel{font-size:10px;left:9px}.controls select{flex:1}}
+@media(max-width:735px){.intro{display:block;padding:27px 0 20px}.intro h1{font-size:clamp(41px,10.5vw,66px);white-space:nowrap}.intro p{max-width:100%;margin-top:16px;font-size:15px}.deck,.cols,.detailgrid,.linklist{grid-template-columns:1fr}.twoup{grid-row:1;height:185px}.pitch{padding:21px}.pitch h2{margin:10px 0 8px}.pitch .inverse{margin-top:15px}.hero nav{grid-template-columns:1fr 1fr}.hero nav button{padding-left:12px;border-bottom:1px solid #ffffff2a}.toplinks{gap:11px}.toplinks .hide,.brand .mono{display:none}.brand{font-size:16px;gap:7px}header{min-height:60px}.cta,.inverse{font-size:13px;padding:10px 13px}.grid,.rows{grid-template-columns:1fr}.grid{gap:23px}#catalog{padding-top:28px}.tabs{gap:6px}.tabs button{font-size:13px;padding:6px 12px}.controls select{min-width:44%;font-size:13px}.sheet{padding:20px}.dialogtop{padding:13px 18px}.sheet h2{margin-bottom:7px}.sheet .between{flex-wrap:wrap}.dock{gap:10px;font-size:12px}.dock .orange{padding:6px 10px}.cols{gap:8px}.data{margin-top:18px}.stat{font-size:38px}.controls .search input{font-size:16px}footer{flex-wrap:wrap}.entry h3{font-size:25px}.deck .artlabel{bottom:9px;max-width:90%}.toplinks button{font-size:12px}.detailgrid{gap:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#sportpanel{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0 18px}#sportpanel h3{font-size:24px;line-height:1.1;margin:8px 0;letter-spacing:-.035em}#sportpanel p{color:var(--muted);font-size:15px;max-width:74ch}#sportpanel .actions{flex-shrink:0;gap:8px}#sportgroups{margin-top:15px}#sportgroups button{font-size:13px;padding:6px 11px}#sportgroups button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}#sportjump{font-weight:600}#sportjump:hover{text-decoration:underline}.bar{flex-wrap:wrap}
+@media(max-width:985px){#sportpanel .between{align-items:flex-start;flex-direction:column}#sportpanel .actions{flex-wrap:wrap}}
+@media(max-width:460px){.toplinks a[href="#catalog"]{display:none}#sportpanel .actions{gap:6px}#sportpanel .actions>*{font-size:12px;padding:8px}#sportgroups button{padding:6px 10px}}
+</style></head>
+<body id="top"><header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path fill="#f55727" d="M1 16 10 2h9L5 25zm7 13L24 2h10L18 29zm15 0L36 7l3 9-7 13z"/></svg> Mojo Games <span class="mono" style="color:var(--muted)"> / Field guide 009</span></div>
+<div class="toplinks"><a href="#catalog">Catalog</a><button id="sportjump">Sports</button><a class="hide" href="#bench">Mojo fit</a><button class="cta" id="savedtop">Saved <span id="savednum">0</span></button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow mono">3D game research &nbsp; / &nbsp; 14 Dec 2026</div><h1>Beyond <i>Spillway</i></h1></div><p>60 games, four possible directions. Compare how a camera, a color or a single rule changes what players can do on a 640 × 480 screen.</p></section>
+<section class="hero" aria-label="Original prototype ideas"><div class="deck" id="pitch"></div><nav id="routebar" aria-label="Choose a concept"></nav></section>
+<section id="catalog"><div class="bar"><h2>Game catalog <span id="count" aria-live="polite"></span></h2><nav class="tabs" id="tabs" aria-label="Collection"></nav></div>
+<section id="sportpanel" hidden aria-label="Sports game collection">
+<div class="between"><div><div class="eyebrow">Camera study</div><h3>How soon can you see the landing?</h3>
+<p>Compare the chase view in Descenders with the overhead trail in Lonely Mountains. Try Snow Riders for a second camera on skis.</p></div><div class="actions"><button class="cta" data-compare="43,3">Compare bikes →</button><a class="soft" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=91y80kzg-tE&amp;t=17s">SwitchStars · 00:17 ↗</a></div></div>
+<nav class="tabs" id="sportgroups" aria-label="Filter sports"></nav>
+</section>
+<div class="controls">
+<label class="search"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/></svg><input type="search" id="q" aria-label="Search references" placeholder="Search games, art, mechanics…"></label>
+<select id="topic" aria-label="Focus"></select><select id="cam" aria-label="Camera"></select><select id="fit" aria-label="Mojo scope"></select><select id="order" aria-label="Order"><option value="edit">Curated order</option><option value="az">Title A–Z</option><option value="top">Revenue rank</option><option value="players">Player rank</option><option value="year">Year ↑</option></select><button id="clear">Reset</button>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+<section id="bench" class="data"><h2>What fits the current build?</h2>
+<div class="cols"><div><div class="stat">37.80 <small>FPS</small></div><h3>UNO Q · physical run</h3><p>Spillway runs on a 120 Hz simulation. Mojo draws a 640 × 480 color and depth buffer on the CPU. Four threads share the shading work. SDL2 presents the result.</p></div><div><div class="stat">31.44 <small>ms p95</small></div><h3>1.89 ms below the target</h3><p>The worst frame took 40.32 ms. The jump reached 31.85 ms p95. These margins belong to one measured scene and cannot be spent like a guaranteed budget.</p></div><div><div class="stat">26 <small>/ 26 frames</small></div><h3>Same image, same inputs</h3><p>The Mac and UNO Q produced identical reference images. Keep deterministic ticks and compare the heaviest view in every experiment. A different renderer may need visual tolerances.</p></div></div>
+<details open><summary>How to read the scope estimates</summary>
+<div class="cols" style="margin-top:16px"><div><h3>Adapt</h3><p>Test one idea with the existing depth buffer, meshes, sampled routes, fixed clock and input recorder. Keep the world small.</p></div><div><h3>Extend</h3><p>Prototype a new subsystem first. Examples include free-camera collision, a worker graph or a surface shared by rendering and physics.</p></div><div><h3>Research</h3><p>Isolate the hard question in a separate demo. Online cooperation, changing topology or variable gravity can consume more work than the visual style.</p></div></div><p>These are engineering judgments for the proposed experiments. No listed commercial game was ported or benchmarked. The targets are at least 30 FPS average and no more than 33.33 ms p95 on the physical board.</p></details>
+<details><summary>Where to spend the next frame</summary>
+<p>On the board, the full-game p95 went from <a href="../games/spillway/evidence/board/baseline-demo.log">55.08 ms</a> to <a href="../games/spillway/evidence/board/threads-demo.log">35.88 ms</a> to <a href="../games/spillway/evidence/board/unoq-demo.log">31.44 ms</a>. Skipping hidden sky pixels, parallelizing the remaining shading, simplifying skyline fills and skipping empty contour regions mattered.</p>
+<div class="scroller"><table><thead><tr><th>Experiment</th><th>Keep from Spillway</th><th>Measure before adding art</th></tr></thead><tbody>
+<tr><td>Harbor</td><td>Animated strips, fog, pitch damping</td><td>Boat turning through foam and three island silhouettes</td></tr>
+<tr><td>Rooftops</td><td>Pose rig, projected shadow, grind input</td><td>Camera contact, near clipping and the first wall jump</td></tr>
+<tr><td>Orchard</td><td>Clock, depth plane, replay checks</td><td>Eight agents at one blocked junction, then double the count</td></tr>
+<tr><td>Gravity</td><td>Input recorder, camera projection</td><td>Up-vector continuity across a pole and a transfer</td></tr>
+</tbody></table></div>
+<p>Around the approach, <a href="../games/spillway/evidence/board/profile-final.log">24 repeated draws</a> averaged 6.92 ms of geometry, 6.94 ms of surface shading and 4.01 ms of rider and effects. These are stage means without presentation, not frame percentiles. Adding a group of fully detailed riders would be a risky first experiment.</p>
+<p>Use one fixed or assisted camera first. The tested Joy-Con driver sends eight directions plus neutral. Plan a stick-centering action or target lock for free movement. Physical play with both halves still needs verification.</p></details>
+<details id="charts"><summary>Steam snapshot · 11 selections from two global charts</summary><p>Read on 14 December 2026 at about 20:47 Pacific time. <a href="https://store.steampowered.com/charts/topselling/global?l=english" target="_blank" rel="noopener">Top Sellers</a> measures revenue. <a href="https://store.steampowered.com/charts/mostplayed?l=english" target="_blank" rel="noopener">Most Played</a> was set to current players. A dash means the game was absent from that top 100 in this snapshot. Positions change and do not measure design quality.</p><div id="ranks" class="scroller"></div>
+<p>The indie filter follows the Indie genre in Steam metadata. It can overlap the chart selection. Some independent teams use other labels. Rocket League is a legacy Steam listing. A chart position does not guarantee availability to new accounts. Furi may show a store age screen.</p></details>
+<details><summary>Engineering notes, developer interviews and further reading</summary><div id="reading"></div></details>
+<details><summary>Sources, footage and credits</summary><p>Steam dates are the year on the store listing, sometimes a full release after early access or a later PC port. Nintendo dates use the year first released in Japan. The studio or original creator is named on each study. Nintendo UK supplies the gallery stills except for Star Fox 64, from Nintendo Japan. Several N64 stills show Wii U Virtual Console releases. Linked videos have uploader and version notes. Excitebike 64 uses the Nintendo Switch Online trailer. Super Mario Strikers is called Mario Smash Football in the UK. Its original Japanese release was in 2006 after its 2005 Western debut.</p>
+<p>Steam videos are publisher trailers, often edited. Each timecode is relative to the named clip. The player requests a short silent stream from Valve on demand. Nintendo links open the credited upload at the selected time. Remote images and video require internet access. The code and notes are local. Saved titles are kept in this browser where local storage is available. Export a list to keep it when moving the file. No third-party image, video or audio file is bundled or cleared for use in a game.</p>
+<p><a href="009-3d-field-guide.md">Plain-text directory and method</a> · <a href="../games/spillway/RESULTS.md">Spillway results</a> · <a href="../games/spillway/evidence/board/unoq-demo.log">Raw board run</a> · <a href="../games/spillway/evidence/board/profile-final.log">Drawing costs</a></p></details>
+</section></main>
+<footer><span>Mojo Games &nbsp; / &nbsp; 60 references · 42 Steam · 18 Nintendo</span><a href="#top">Back to top ↑</a></footer>
+<div id="dock" class="dock" hidden><span id="savecount"></span><button id="review" class="orange">Compare</button><button id="export">Export list ↓</button></div>
+<dialog id="viewer" aria-label="Field notes"><div class="dialogtop between"><button id="back">← Back</button><span id="dialogindex" class="mono"></span><button id="close">Close ×</button></div><div class="sheet" id="sheet"></div></dialog>
+<script>
+const rows=[
+ {
+  "id": 1,
+  "appid": "1353230",
+  "name": "Bomb Rush Cyberfunk",
+  "studio": "Team Reptile",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1353230/ss_88eb0d62109e0994e6b7efc23d4d8f3b6ad7d08e.600x338.jpg?t=1785851738",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1353230/ss_88eb0d62109e0994e6b7efc23d4d8f3b6ad7d08e.1920x1080.jpg?t=1785851738",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1353230/ss_044bea0014a39e31e6c3893dc6a4e80ad52896cd.600x338.jpg?t=1785851738",
+  "url": "https://store.steampowered.com/app/1353230/",
+  "cue": 51,
+  "footage": "Bomb Rush Cyberfunk Release Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1353230/598686/8ed98fcc928ff5712bc273ed11725da2f04326d8/1750677281/hls_264_master.m3u8?t=1692382441",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1353230/598686/8ed98fcc928ff5712bc273ed11725da2f04326d8/1750677281/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   48.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00017.m4s",
+   "dash_h264/chunk-stream2-00018.m4s",
+   "dash_h264/chunk-stream2-00019.m4s",
+   "dash_h264/chunk-stream2-00020.m4s",
+   "dash_h264/chunk-stream2-00021.m4s"
+  ],
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 35,
+  "title": "Read the next rail",
+  "loop": "Skate, grind and change direction to keep a line alive.",
+  "look": "The waterfront cut puts streaks behind the skater and a bright burst exactly at contact. In the still, the narrow rail cuts across a wall of windows.",
+  "build": "Build a rooftop triangle with two rails. Project the board onto a rail segment and preserve its tangent speed on release.",
+  "risk": "At a crossing, choose by approach angle. Replay it from both directions and check for a wrong snap. Skip crowds and the city simulation.",
+  "reads": [],
+  "group": "Bikes & boards",
+  "sport": "Skating / BMX"
+ },
+ {
+  "id": 2,
+  "appid": "2011780",
+  "name": "Yellow Taxi Goes Vroom",
+  "studio": "Panik Arcade",
+  "year": "2024",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2011780/ss_758b9e48d3e2b1ab009e0ac59ccba7058dd45fbd.600x338.jpg?t=1744194362",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2011780/ss_758b9e48d3e2b1ab009e0ac59ccba7058dd45fbd.1920x1080.jpg?t=1744194362",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2011780/ss_d52d71d9a9d7008c029eb8581bb6a813c8a1a292.600x338.jpg?t=1744194362",
+  "url": "https://store.steampowered.com/app/2011780/",
+  "cue": 4,
+  "footage": "Wishlist Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2011780/668772/38cfcbb7cd4c3060cb6ef2d84b90157f9826738f/1750744698/hls_264_master.m3u8?t=1709259622",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2011780/668772/38cfcbb7cd4c3060cb6ef2d84b90157f9826738f/1750744698/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   3.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00002.m4s",
+   "dash_h264/chunk-stream2-00003.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s"
+  ],
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 31,
+  "title": "Turn a slope into a jump button",
+  "loop": "Carry momentum over ramps and chain moves to reach collectibles without a conventional jump button.",
+  "look": "A row of gold pickups sketches a parabola above a checkerboard ledge. Even the far side of a gap gives the player something to aim at.",
+  "build": "Use the vehicle’s speed and the ramp normal to launch a wheeled courier. Put one pickup just beyond a slow attempt.",
+  "risk": "Compare two entry speeds with identical steering. Mesh-edge contact and the follow camera are the risks. Keep one small yard.",
+  "reads": []
+ },
+ {
+  "id": 3,
+  "appid": "711540",
+  "name": "Lonely Mountains: Downhill",
+  "studio": "Megagon Industries",
+  "year": "2019",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/711540/ss_02e45e1273dee428cdf2c83044372f0d60cb9664.600x338.jpg?t=1765990642",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/711540/ss_02e45e1273dee428cdf2c83044372f0d60cb9664.1920x1080.jpg?t=1765990642",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/711540/ss_81d85d389ceca2759304319b5640031401945454.600x338.jpg?t=1765990642",
+  "url": "https://store.steampowered.com/app/711540/",
+  "cue": 15,
+  "footage": "Lonely Mountains: Downhill - Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/711540/246172/5daa14f87cb3423cc9f33c75d2810ee42761d9ce/1750573405/hls_264_master.m3u8?t=1570122783",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/711540/246172/5daa14f87cb3423cc9f33c75d2810ee42761d9ce/1750573405/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   12.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s"
+  ],
+  "topic": "Speed",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 35,
+  "title": "Let the player spot a shortcut",
+  "loop": "Pick a line down a mountain, brake on entry and decide whether a straight drop is worth the risk.",
+  "look": "The rider becomes a tiny blue mark against rust-colored rock. The cut to the forest shows how easily a tree can wipe out that silhouette.",
+  "build": "Build a two-branch dirt descent. Keep the camera high, fade one blocking tree and make retry immediate.",
+  "risk": "Freeze the view a second before the fork. Can someone point out both exits? Fake distant softness with color bands and skip full suspension.",
+  "reads": [
+   [
+    "Designing downhill trails",
+    "https://blog.playstation.com/archive/2019/10/02/conquer-demanding-biking-trails-in-arcade-racer-lonely-mountains-downhill-out-this-month-on-ps4"
+   ]
+  ],
+  "group": "Bikes & boards",
+  "sport": "Mountain biking",
+  "keywords": "bicycle mountain bike high-angle isometric"
+ },
+ {
+  "id": 4,
+  "appid": "550320",
+  "name": "art of rally",
+  "studio": "Funselektor",
+  "year": "2020",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550320/ss_9e6de963c60552e484d87ebf720ce1f4cf40f441.600x338.jpg?t=1794912738",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550320/ss_9e6de963c60552e484d87ebf720ce1f4cf40f441.1920x1080.jpg?t=1794912738",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550320/ss_032d3b8d120b113e1b1cf06da250dff616226ea6.600x338.jpg?t=1794912738",
+  "url": "https://store.steampowered.com/app/550320/",
+  "cue": 24,
+  "footage": "Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/550320/313707/7a30bfccc93f3022e491dc272316c5a895ed1c78/1750548845/hls_264_master.m3u8?t=1600866444",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/550320/313707/7a30bfccc93f3022e491dc272316c5a895ed1c78/1750548845/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   21.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s"
+  ],
+  "topic": "Speed",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 33,
+  "title": "Show the corner before the slide",
+  "loop": "Read the bend, start the slide early and countersteer to recover.",
+  "look": "The same ribbon of road cuts through pink trees, dark forest and near-white snow. Raising the eye puts the exit and the moving car in one composition.",
+  "build": "Reuse the course sampler. Draw a dark vehicle, one pale switchback and a fading strip of tire marks. Offer two chase heights.",
+  "risk": "Time the first visible exit on both cameras. A high view needs a larger vehicle silhouette at 640 × 480. Start without reflections or dynamic weather.",
+  "reads": [
+   [
+    "An angle change in art of rally",
+    "https://www.jalopnik.com/how-a-small-change-in-camera-angle-completely-transform-1849152549/"
+   ]
+  ],
+  "group": "Racing",
+  "sport": "Rally driving"
+ },
+ {
+  "id": 5,
+  "appid": "473770",
+  "name": "BallisticNG",
+  "studio": "Neognosis",
+  "year": "2018",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/473770/ss_6505cb3570dcf6f97cd59f4dd2e7f81ad46949a9.600x338.jpg?t=1746111732",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/473770/ss_6505cb3570dcf6f97cd59f4dd2e7f81ad46949a9.1920x1080.jpg?t=1746111732",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/473770/ss_8ac7593633c072b374537793826261ac40046b02.600x338.jpg?t=1746111732",
+  "url": "https://store.steampowered.com/app/473770/",
+  "cue": 20,
+  "footage": "Release Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/473770/199581/2b1e91badb2015b6e03a4068ed4b55a17cc25790/1750535075/hls_264_master.m3u8?t=1699150384",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/473770/199581/2b1e91badb2015b6e03a4068ed4b55a17cc25790/1750535075/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 10 & 11",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   18.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s"
+  ],
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 36,
+  "title": "Make speed legible in a tunnel",
+  "loop": "Steer a hovering craft through banked turns and choose a fast line.",
+  "look": "A bright trail points back to the craft as strips of light sweep past. The corner arrows stay on the inner wall through dark passages.",
+  "build": "Sweep a five-sided tunnel along a short spline. Use unlit strips, a fixed shadow and one recorded ghost.",
+  "risk": "Compare a bare tunnel with one marked every few metres. Tune speed until the first turn can be read without a minimap. Leave out a full field of racers.",
+  "reads": [],
+  "group": "Racing",
+  "sport": "Hover racing"
+ },
+ {
+  "id": 6,
+  "appid": "252950",
+  "name": "Rocket League",
+  "studio": "Psyonix LLC",
+  "year": "2015",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/94c1a6af68435a14550fa4e40e6f98c3e44d29a4/ss_94c1a6af68435a14550fa4e40e6f98c3e44d29a4.600x338.jpg?t=1797267586",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/94c1a6af68435a14550fa4e40e6f98c3e44d29a4/ss_94c1a6af68435a14550fa4e40e6f98c3e44d29a4.1920x1080.jpg?t=1797267586",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/3887a857b4384af1ccc13cb89bc3641d39733145/ss_3887a857b4384af1ccc13cb89bc3641d39733145.600x338.jpg?t=1797267586",
+  "url": "https://store.steampowered.com/app/252950/",
+  "cue": 16,
+  "footage": "Rocket League® - Season 24 | Gameplay Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/252950/1639996300/b675c8c00be8662f5f9fb2b2de4cd4bb51618f14/1789681434/hls_264_master.m3u8?t=1789756583",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/252950/1639996300/b675c8c00be8662f5f9fb2b2de4cd4bb51618f14/1789681434/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 5 & 9",
+  "indie": true,
+  "ea": false,
+  "top": null,
+  "players": 59,
+  "pop": "17,948",
+  "clip": [
+   15.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s"
+  ],
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 33,
+  "title": "Keep two moving subjects in view",
+  "loop": "Use vehicle momentum to redirect a large ball into a goal.",
+  "look": "The seasonal reel cuts from a low car to a ball high over the lit pitch. Blue and amber identify the ends even at the edge of the frame.",
+  "build": "Make a one-car rebound drill. Track the midpoint between a cart and a sphere, and widen the view as they separate.",
+  "risk": "Test a high wall bounce with the car beneath the ball. Use swept contact against a simple bowl. Multiplayer and full vehicle physics can wait.",
+  "reads": [],
+  "group": "Team sports",
+  "sport": "Car soccer / football"
+ },
+ {
+  "id": 7,
+  "appid": "1055540",
+  "name": "A Short Hike",
+  "studio": "adamgryu",
+  "year": "2019",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_0e864bf975bb71f238de6861fc8fd3d6ed6e4ce8.600x338.jpg?t=1777758958",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_0e864bf975bb71f238de6861fc8fd3d6ed6e4ce8.1920x1080.jpg?t=1777758958",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_a22817e259c4220cad0c25db315f417b6d3641b8.600x338.jpg?t=1777758958",
+  "url": "https://store.steampowered.com/app/1055540/",
+  "cue": 29,
+  "footage": "Launch Date Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1055540/232619/db12cb0eed3e04cbd8762810eb1046e0b26dfde6/1750610204/hls_264_master.m3u8?t=1562963541",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1055540/232619/db12cb0eed3e04cbd8762810eb1046e0b26dfde6/1750610204/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   27.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s",
+   "dash_h264/chunk-stream2-00014.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "High angle",
+  "fit": "Extend",
+  "pair": 31,
+  "title": "Make a tiny island feel large",
+  "loop": "Explore on foot, earn extra climbing capacity and glide back down by a different route.",
+  "look": "White glide streaks cross dark trees and dissolve over a warm canopy. A few strong color zones give the little character a geographic address.",
+  "build": "Build a ring trail around a hill with two perches. Give the player one extra glide after the first climb. Keep the camera guided.",
+  "risk": "Can the player see the starting hut from the summit and glide home without a map? Slopes and occlusion are the work. Defer quests.",
+  "reads": [
+   [
+    "Building a tiny open world",
+    "https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/"
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "appid": "757310",
+  "name": "Sable",
+  "studio": "Shedworks",
+  "year": "2021",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/ss_dbe1b07f58393b56c20e9ac031442e1e161fa989.600x338.jpg?t=1792068075",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/ss_dbe1b07f58393b56c20e9ac031442e1e161fa989.1920x1080.jpg?t=1792068075",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/ss_cad83dc56ce2d4e690df7d31eac8346db25baa9d.600x338.jpg?t=1792068075",
+  "url": "https://store.steampowered.com/app/757310/",
+  "cue": 14,
+  "footage": "Sable Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/757310/403155/9cc4fb8c7c74bbe2a127df32c4e39d9115723431/1750579351/hls_264_master.m3u8?t=1632397783",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/757310/403155/9cc4fb8c7c74bbe2a127df32c4e39d9115723431/1750579351/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   12.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 41,
+  "title": "Use the skyline as a compass",
+  "loop": "Ride across open terrain, choose a landmark and dismount to explore it.",
+  "look": "One warm ground plane, one cool sky and a thin red trail sell distance. The shadow gives an outlined bike a convincing height above the sand.",
+  "build": "Keep three distinct towers visible over a coarse heightfield. Reuse the contour pass only for the vehicle and nearby stone edges.",
+  "risk": "Hide the compass and turn around. Are the towers still distinguishable? Avoid outlining every distant triangle.",
+  "reads": [
+   [
+    "How Shedworks refined Sable for readability",
+    "https://www.gamedeveloper.com/marketing/how-shedworks-refined-the-art-of-sable-in-pursuit-of-readability"
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "appid": "1977170",
+  "name": "Jusant",
+  "studio": "DON'T NOD",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1977170/ss_7232c8d9a147a80fa31cb6811099ee8510adf6a2.600x338.jpg?t=1771331092",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1977170/ss_7232c8d9a147a80fa31cb6811099ee8510adf6a2.1920x1080.jpg?t=1771331092",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1977170/ss_46d56466bf68624124cdf6ec80531f99d6ce7a94.600x338.jpg?t=1771331092",
+  "url": "https://store.steampowered.com/app/1977170/",
+  "cue": 22,
+  "footage": "Gameplay Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1977170/600781/ef437ee897e8ac6699ba2f17a9dd83c4dc60f41a/1750743390/hls_264_master.m3u8?t=1711028092",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1977170/600781/ef437ee897e8ac6699ba2f17a9dd83c4dc60f41a/1750743390/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 7 & 10",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   21.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 37,
+  "title": "Make reaching a deliberate choice",
+  "loop": "Alternate hands to climb, manage effort and place protection before a risky move.",
+  "look": "Light picks out a narrow seam against shadow. The camera looks along the wall and then down past the hands, changing the apparent cost of a slip.",
+  "build": "Author twelve grip nodes. Give each hand a button and light the next valid grip. Use an animated slack curve for the rope.",
+  "risk": "Try crossing one arm past the other. Block impossible reaches and keep both grips visible. Postpone a general rope solver.",
+  "reads": []
+ },
+ {
+  "id": 10,
+  "appid": "1478500",
+  "name": "Big Walk",
+  "studio": "House House",
+  "year": "2026",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fb03f4d478bfa9f90e655854c0b0b60fb81d7c7b/ss_fb03f4d478bfa9f90e655854c0b0b60fb81d7c7b.600x338.jpg?t=1785911674",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fb03f4d478bfa9f90e655854c0b0b60fb81d7c7b/ss_fb03f4d478bfa9f90e655854c0b0b60fb81d7c7b.1920x1080.jpg?t=1785911674",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/303352b4f2d93de55e332b2d5df0f30d1d256129/ss_303352b4f2d93de55e332b2d5df0f30d1d256129.600x338.jpg?t=1785911674",
+  "url": "https://store.steampowered.com/app/1478500/",
+  "cue": 46,
+  "footage": "Gameplay Overview",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1478500/1707833502/a1997710ef7354004e9a0552d7f9c41ba577ff0c/1750992902/hls_264_master.m3u8?t=1749251174",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1478500/1707833502/a1997710ef7354004e9a0552d7f9c41ba577ff0c/1750992902/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 4",
+  "indie": false,
+  "ea": false,
+  "top": 34,
+  "players": null,
+  "pop": null,
+  "clip": [
+   45.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00016.m4s",
+   "dash_h264/chunk-stream2-00017.m4s",
+   "dash_h264/chunk-stream2-00018.m4s",
+   "dash_h264/chunk-stream2-00019.m4s",
+   "dash_h264/chunk-stream2-00020.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "First person",
+  "fit": "Research",
+  "pair": 40,
+  "title": "Design a puzzle around communication",
+  "loop": "Coordinate with friends using voices and physical gestures when communication is restricted.",
+  "look": "The red room and transparent partition separate players who can see each other. The saturated shapes of their heads make orientation obvious.",
+  "build": "Try one switch room with a recorded partner. The previous run signals which lever the live player should pull.",
+  "risk": "Can a tester infer the signal with the sound muted? The replay tests communication, but cannot validate the live social experience. Defer voice and networking.",
+  "reads": []
+ },
+ {
+  "id": 11,
+  "appid": "1417930",
+  "name": "Lorn's Lure",
+  "studio": "Rubeki Games",
+  "year": "2024",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1417930/ss_4b042ad73cf991fe540eb0f30441fa5717ffb165.600x338.jpg?t=1783484845",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1417930/ss_4b042ad73cf991fe540eb0f30441fa5717ffb165.1920x1080.jpg?t=1783484845",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1417930/ss_573f8541b29394fe9e451a7e84c4de1956699b8e.600x338.jpg?t=1783484845",
+  "url": "https://store.steampowered.com/app/1417930/",
+  "cue": 19,
+  "footage": "Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1417930/131576987/200c437404635ae12a6aec2d64576e5fdb198a69/1783484493/hls_264_master.m3u8?t=1783484771",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1417930/131576987/200c437404635ae12a6aec2d64576e5fdb198a69/1783484493/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 1",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   18.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "First person",
+  "fit": "Extend",
+  "pair": 37,
+  "title": "Make empty space feel enormous",
+  "loop": "Scale industrial surfaces and plan a safe route through a towering structure.",
+  "look": "A dark opening cuts to pale sky and beams stretching into haze. Repeated girders provide scale before the player looks down.",
+  "build": "Instance one repeating beam module around a service shaft. Use a narrow interaction cone to snap to a nearby surface.",
+  "risk": "Step backward from a ledge and recover without losing the exit. Test near clipping and comfort with the eight-way stick before adding free look.",
+  "reads": []
+ },
+ {
+  "id": 12,
+  "appid": "2365810",
+  "name": "Pseudoregalia",
+  "studio": "rittzler",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2365810/ss_93f3f0e60556d05568eac90b88e345110ede8630.600x338.jpg?t=1770075281",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2365810/ss_93f3f0e60556d05568eac90b88e345110ede8630.1920x1080.jpg?t=1770075281",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2365810/ss_f42949407a371eab4cdb2d971e04b0bb38511950.600x338.jpg?t=1770075281",
+  "url": "https://store.steampowered.com/app/2365810/",
+  "cue": 15,
+  "footage": "Short Gameplay",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2365810/584498/42959508c50c2b37226f66da6ca46f1b1ea3a149/1750813089/hls_264_master.m3u8?t=1688517385",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2365810/584498/42959508c50c2b37226f66da6ca46f1b1ea3a149/1750813089/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   12.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 31,
+  "title": "Teach movement by revisiting a wall",
+  "loop": "Combine movement abilities to cross spaces that once looked unreachable.",
+  "look": "A dark floor separates green ledges. The moving shadow on the landing block gives a cleaner distance cue than the patterned walls.",
+  "build": "Build one looped chamber with a wall kick and a higher return path. Reuse the landing shadow and timed input recorder.",
+  "risk": "Repeat the same room before and after one mobility upgrade. Prioritize wall normals, buffered jumps and camera obstruction over level count.",
+  "reads": []
+ },
+ {
+  "id": 13,
+  "appid": "1497440",
+  "name": "COCOON",
+  "studio": "Geometric Interactive",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1497440/ss_e1760582c4ed7da2bc737b878126864f83308ca0.600x338.jpg?t=1763721043",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1497440/ss_e1760582c4ed7da2bc737b878126864f83308ca0.1920x1080.jpg?t=1763721043",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1497440/ss_33edba0e9cbf89a896e9ec2e9b2731303c4ea83a.600x338.jpg?t=1763721043",
+  "url": "https://store.steampowered.com/app/1497440/",
+  "cue": 36,
+  "footage": "COCOON | Available Now",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1497440/612785/ccaa0c1e3a0a9f922eb74c51a83e59db2f0d58c5/1750695526/hls_264_master.m3u8?t=1696537632",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1497440/612785/ccaa0c1e3a0a9f922eb74c51a83e59db2f0d58c5/1750695526/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 2",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   33.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s",
+   "dash_h264/chunk-stream2-00014.m4s",
+   "dash_h264/chunk-stream2-00015.m4s",
+   "dash_h264/chunk-stream2-00016.m4s"
+  ],
+  "topic": "Puzzles",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 40,
+  "title": "Give one object two meanings",
+  "loop": "Carry a world as an object, use its power and enter it to change the puzzle.",
+  "look": "The traveler and socket sit inside circles of bright ground. The palette changes as the world changes, while the active object remains the focal point.",
+  "build": "Make two rooms. A portable lamp in one becomes the sun in the other. Switch rooms with a circular wipe and preserve each room’s state.",
+  "risk": "Can the player predict the second use after seeing the first? Store two scenes and render only one at a time. Avoid recursive live views.",
+  "reads": [
+   [
+    "How COCOON fits its worlds together",
+    "https://www.pushsquare.com/features/interview-how-cocoon-melds-many-worlds-into-one-promising-game"
+   ]
+  ]
+ },
+ {
+  "id": 14,
+  "appid": "553420",
+  "name": "TUNIC",
+  "studio": "TUNIC Team",
+  "year": "2022",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553420/ss_9c0184ba83022786f74f4a70ebae5c47d2a3c35c.600x338.jpg?t=1783359656",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553420/ss_9c0184ba83022786f74f4a70ebae5c47d2a3c35c.1920x1080.jpg?t=1783359656",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553420/ss_5fc49d3c5fa34b0d0e6b6a5621f9062bec7ac4d7.600x338.jpg?t=1783359656",
+  "url": "https://store.steampowered.com/app/553420/",
+  "cue": 47,
+  "footage": "Tunic Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/553420/1799901029/e20fb5fc701a9f120e06959a878badca28cc96c4/1781189643/hls_264_master.m3u8?t=1781190729",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/553420/1799901029/e20fb5fc701a9f120e06959a878badca28cc96c4/1781189643/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 2",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   45.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00016.m4s",
+   "dash_h264/chunk-stream2-00017.m4s",
+   "dash_h264/chunk-stream2-00018.m4s",
+   "dash_h264/chunk-stream2-00019.m4s",
+   "dash_h264/chunk-stream2-00020.m4s"
+  ],
+  "topic": "Puzzles",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 37,
+  "title": "Hide a path in plain sight",
+  "loop": "Explore from a fixed angle and reinterpret a familiar place after finding a clue.",
+  "look": "Purple lines cross dark ground and connect lit pads. Isometric walls hide just enough floor to make the unexplained end of a line interesting.",
+  "build": "Create a terraced ruin with a wire that vanishes behind a buttress. Offer one camera turn to reveal the hidden walkway.",
+  "risk": "Stop before the reveal. If nobody follows the line, move the light or shorten the wall. One room is enough to test discovery.",
+  "reads": []
+ },
+ {
+  "id": 15,
+  "appid": "653530",
+  "name": "Return of the Obra Dinn",
+  "studio": "Lucas Pope",
+  "year": "2018",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/653530/ss_380dc35237fde7d3863a44270abafc37924d1db4.600x338.jpg?t=1686697594",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/653530/ss_380dc35237fde7d3863a44270abafc37924d1db4.1920x1080.jpg?t=1686697594",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/653530/ss_4f555f01fa82723c28fcce8f0909570caaee8e8f.600x338.jpg?t=1686697594",
+  "url": "https://store.steampowered.com/app/653530/",
+  "cue": 20,
+  "footage": "Announcement",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/653530/183863/74b83c24f842bfa11fd5e45b0a8322446c9fd813/1750567368/hls_264_master.m3u8?t=1686697587",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/653530/183863/74b83c24f842bfa11fd5e45b0a8322446c9fd813/1750567368/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 4",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   18.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s"
+  ],
+  "topic": "Puzzles",
+  "cam": "First person",
+  "fit": "Adapt",
+  "pair": 39,
+  "title": "Turn light into evidence",
+  "loop": "Inspect a frozen scene from different angles and use clues to infer what happened.",
+  "look": "On the deck, ropes, shadows and figures must read in two tones. Fine hatching supplies a middle value without adding a third color.",
+  "build": "Freeze a midnight train platform. Threshold flat shading with a small ordered pattern and let the player inspect three silhouettes.",
+  "risk": "Pan slowly past a railing. Compare screen-fixed and surface-fixed dither for shimmer. The bigger cost is authoring clues that support one answer.",
+  "reads": [
+   [
+    "The creator’s one-bit mystery",
+    "https://dukope.itch.io/return-of-the-obra-dinn"
+   ]
+  ]
+ },
+ {
+  "id": 16,
+  "appid": "1382070",
+  "name": "Viewfinder",
+  "studio": "Sad Owl Studios",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1382070/ss_080379206cfd1972567fce770bb79ee4b6b35d6c.600x338.jpg?t=1764842475",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1382070/ss_080379206cfd1972567fce770bb79ee4b6b35d6c.1920x1080.jpg?t=1764842475",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1382070/ss_1392613d4ff0f7c3f989cc899cb40ce93b3ff8fb.600x338.jpg?t=1764842475",
+  "url": "https://store.steampowered.com/app/1382070/",
+  "cue": 3,
+  "footage": "Viewfinder - Gameplay Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1382070/551438/b91b65a0639038416e920af897f9fd59225c63d7/1750681890/hls_264_master.m3u8?t=1679650439",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1382070/551438/b91b65a0639038416e920af897f9fd59225c63d7/1750681890/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 4 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00001.m4s",
+   "dash_h264/chunk-stream2-00002.m4s",
+   "dash_h264/chunk-stream2-00003.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s"
+  ],
+  "topic": "Puzzles",
+  "cam": "First person",
+  "fit": "Research",
+  "pair": 38,
+  "title": "Turn a picture into floor",
+  "loop": "Place a photograph into the scene and walk into its new geometry.",
+  "look": "A tile patch is framed, lifted as a photograph and aligned with open sky. The border tells you exactly which part of the world might change.",
+  "build": "Try one card that unfolds a prefabricated staircase at two approved sockets. Show the final footprint before placement.",
+  "risk": "Can the player cross immediately and undo safely? Arbitrary cuts require geometry, collision and occlusion to agree. A faster GPU alone cannot solve that.",
+  "reads": [
+   [
+    "Changing a scene with photographs",
+    "https://blog.playstation.com/2023/07/18/reshape-reality-with-your-perspective-in-viewfinder-out-today/"
+   ]
+  ]
+ },
+ {
+  "id": 17,
+  "appid": "753640",
+  "name": "Outer Wilds",
+  "studio": "Mobius Digital",
+  "year": "2020",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/ss_ec95a283483f0438be40d033f08b9d956e748d54.600x338.jpg?t=1785424341",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/ss_ec95a283483f0438be40d033f08b9d956e748d54.1920x1080.jpg?t=1785424341",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/ss_8683942f8d09eec32daeebe94867287424968f97.600x338.jpg?t=1785424341",
+  "url": "https://store.steampowered.com/app/753640/",
+  "cue": 26,
+  "footage": "Outer Wilds | Reveal Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/753640/151711/33469b4e2c598f87186aad4b814684d3a4e3325e/1750579120/hls_264_master.m3u8?t=1521129497",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/753640/151711/33469b4e2c598f87186aad4b814684d3a4e3325e/1750579120/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 4",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   24.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s"
+  ],
+  "topic": "Puzzles",
+  "cam": "First person",
+  "fit": "Research",
+  "pair": 42,
+  "title": "Use time as the key",
+  "loop": "Explore a changing system, carry knowledge across resets and arrive when a route opens.",
+  "look": "The reel moves from a small campfire to a vortex larger than the viewer. The sharp change of scale gives a distant hazard a recognizable shape.",
+  "build": "Run a 90-second tide in a single cove. Reveal a cave at low water and a shortcut at high water. Preserve the player’s notebook across resets.",
+  "risk": "On the second cycle can the player arrive early on purpose? Use a deterministic clock. Defer seamless orbital motion and multiple gravity fields.",
+  "reads": [
+   [
+    "Sparking curiosity in Outer Wilds",
+    "https://www.gdcvault.com/play/1027008"
+   ]
+  ]
+ },
+ {
+  "id": 18,
+  "appid": "1562430",
+  "name": "DREDGE",
+  "studio": "Black Salt Games",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1562430/ss_70f88014423ed93eaa111c0d0daca2c500f76908.600x338.jpg?t=1793158823",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1562430/ss_70f88014423ed93eaa111c0d0daca2c500f76908.1920x1080.jpg?t=1793158823",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1562430/ss_d4d4b14c5cd071307e27b4e9737f23f28b096248.600x338.jpg?t=1793158823",
+  "url": "https://store.steampowered.com/app/1562430/",
+  "cue": 40,
+  "footage": "Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1562430/553322/db0df35acf025e6ecd0c3305a8b97ed97c0bab33/1750701500/hls_264_master.m3u8?t=1680192002",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1562430/553322/db0df35acf025e6ecd0c3305a8b97ed97c0bab33/1750701500/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 2",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   39.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00014.m4s",
+   "dash_h264/chunk-stream2-00015.m4s",
+   "dash_h264/chunk-stream2-00016.m4s",
+   "dash_h264/chunk-stream2-00017.m4s",
+   "dash_h264/chunk-stream2-00018.m4s"
+  ],
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 41,
+  "title": "Make the trip home a decision",
+  "loop": "Fish, fit the catch into a limited hold and decide how long to stay out.",
+  "look": "The cut from open daylight to a dark crossing removes distant detail. The boat light and wake still show heading. The harbor screenshot puts a lighthouse above the cliffs, well clear of the boat.",
+  "build": "Build three islands and a four-slot ferry. In fog the headland disappears while the lighthouse pulse and white wake remain.",
+  "risk": "Ask a player to point home before and after fog. Fake sea reflections with narrow spans. Skip an economy until the return trip is interesting.",
+  "reads": []
+ },
+ {
+  "id": 19,
+  "appid": "5275590",
+  "name": "Dirt Town",
+  "studio": "Skyturns",
+  "year": "2026",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/ea8d90875e071cce7a8cb9aecc3ad343924eba1e/ss_ea8d90875e071cce7a8cb9aecc3ad343924eba1e.600x338.jpg?t=1796392453",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/ea8d90875e071cce7a8cb9aecc3ad343924eba1e/ss_ea8d90875e071cce7a8cb9aecc3ad343924eba1e.1920x1080.jpg?t=1796392453",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/5872a89d9d96c01bf375470d0238cebe22790425/ss_5872a89d9d96c01bf375470d0238cebe22790425.600x338.jpg?t=1796392453",
+  "url": "https://store.steampowered.com/app/5275590/",
+  "cue": 4,
+  "footage": "Dirt Town - Early Access Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/5275590/472603809/eade399f1481267a02fb24864ac58b53afb7908a/1796389220/hls_264_master.m3u8?t=1796390340",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/5275590/472603809/eade399f1481267a02fb24864ac58b53afb7908a/1796389220/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 3",
+  "indie": true,
+  "ea": true,
+  "top": 10,
+  "players": 73,
+  "pop": "14,097",
+  "clip": [
+   3.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00002.m4s",
+   "dash_h264/chunk-stream2-00003.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s"
+  ],
+  "topic": "Systems",
+  "cam": "Chase",
+  "fit": "Research",
+  "pair": 35,
+  "title": "Draw a route by changing the ground",
+  "loop": "Move soil, build a road and drive over what you made.",
+  "look": "A strip of brown soil cuts through bright grass. The overhead angle records the route as clearly as a drawn map.",
+  "build": "Let a grader raise or lower one strip of a small height grid, then race a cart across it. Rebuild only changed cells.",
+  "risk": "Save the edit commands and replay the crossing. Verify the tires meet the same surface that is drawn. Defer loose soil and cooperative simulation.",
+  "reads": []
+ },
+ {
+  "id": 20,
+  "appid": "361420",
+  "name": "ASTRONEER",
+  "studio": "System Era Softworks",
+  "year": "2019",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/ss_858b8bece04b753a6b35a009776a4de9dd6e0df7.600x338.jpg?t=1796940557",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/ss_858b8bece04b753a6b35a009776a4de9dd6e0df7.1920x1080.jpg?t=1796940557",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/ss_539bc5211ccdad2bc6cc70e4af40194d74eb0256.600x338.jpg?t=1796940557",
+  "url": "https://store.steampowered.com/app/361420/",
+  "cue": 49,
+  "footage": "ASTRONEER - Release Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/361420/208224/ccb243797b957af9258bbd600f8bae766e740455/1750517069/hls_264_master.m3u8?t=1549606228",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/361420/208224/ccb243797b957af9258bbd600f8bae766e740455/1750517069/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 1",
+  "indie": true,
+  "ea": false,
+  "top": 28,
+  "players": null,
+  "pop": null,
+  "clip": [
+   48.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00017.m4s",
+   "dash_h264/chunk-stream2-00018.m4s",
+   "dash_h264/chunk-stream2-00019.m4s",
+   "dash_h264/chunk-stream2-00020.m4s",
+   "dash_h264/chunk-stream2-00021.m4s"
+  ],
+  "topic": "Systems",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 40,
+  "title": "Make a lifeline visible",
+  "loop": "Reshape the terrain and expand exploration outward from connected equipment.",
+  "look": "Bright white suits and cables remain visible against saturated purple ground. A translucent placement silhouette changes into a solid machine.",
+  "build": "Run power along six pylons. Show connected versus dead lines by pulse and shape. Give one cart a finite battery.",
+  "risk": "Sever a middle link and check which machines stop. Keep the graph exact and the terrain fixed before experimenting with editable caves.",
+  "reads": []
+ },
+ {
+  "id": 21,
+  "appid": "526870",
+  "name": "Satisfactory",
+  "studio": "Coffee Stain Studios",
+  "year": "2024",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_b1104309f1c22c85de6ad6c401e6d889411c14d2.600x338.jpg?t=1791192059",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_b1104309f1c22c85de6ad6c401e6d889411c14d2.1920x1080.jpg?t=1791192059",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_9083ccf8fbb22c4068a6e233e3de343f815f9dc1.600x338.jpg?t=1791192059",
+  "url": "https://store.steampowered.com/app/526870/",
+  "cue": 30,
+  "footage": "1.0!",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/526870/753593/79f874ad17faa4ceebc26380fc79a1adafcec294/1750544336/hls_264_master.m3u8?t=1725980382",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/526870/753593/79f874ad17faa4ceebc26380fc79a1adafcec294/1750544336/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": true,
+  "ea": false,
+  "top": null,
+  "players": 92,
+  "pop": "10,914",
+  "clip": [
+   27.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s",
+   "dash_h264/chunk-stream2-00014.m4s"
+  ],
+  "topic": "Systems",
+  "cam": "First person",
+  "fit": "Research",
+  "pair": 40,
+  "title": "Let the factory explain itself",
+  "loop": "Connect resources and machines with moving belts, then find a bottleneck.",
+  "look": "A luminous preview makes a machine’s footprint clear before placement. Repeated belt lanes reveal both direction and scale from high above.",
+  "build": "Start with three machines, a sorter and one loop of belt. Simulate counts and transport delays, drawing only a few representative parcels.",
+  "risk": "Back up one line and ask where the jam began. Test a high camera before committing to first-person building or a giant simulation.",
+  "reads": []
+ },
+ {
+  "id": 22,
+  "appid": "2198150",
+  "name": "Tiny Glade",
+  "studio": "Pounce Light",
+  "year": "2024",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_1a98b0d5e8111f100b3ececda8f682333337e3cb.600x338.jpg?t=1797256555",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_1a98b0d5e8111f100b3ececda8f682333337e3cb.1920x1080.jpg?t=1797256555",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_6a8c7a510715796a659bd9fd828cc02cf73e11de.600x338.jpg?t=1797256555",
+  "url": "https://store.steampowered.com/app/2198150/",
+  "cue": 11,
+  "footage": "Tiny Glade Gameplay Trailer - Future Games Show at Gamescom 2023",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2198150/600423/b629270d984cd6a711148ec9c3307bb254e6ba48/1750809548/hls_264_master.m3u8?t=1692820872",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2198150/600423/b629270d984cd6a711148ec9c3307bb254e6ba48/1750809548/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 2",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   9.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s"
+  ],
+  "topic": "Systems",
+  "cam": "High angle",
+  "fit": "Extend",
+  "pair": 38,
+  "title": "Make neighboring pieces negotiate",
+  "loop": "Draw buildings and paths that reshape each other at contact.",
+  "look": "The path brush moves up to a wall and openings appear. The interface is mostly a small circle, so the building itself shows the rule.",
+  "build": "Draw a quay on a grid. Where a footpath meets the seawall, swap in a stair or arch from a hand-authored set of joins.",
+  "risk": "Drag the brush back and forth across a corner. Check for holes and confirm undo restores every neighbor. Limit the first build to eight join types.",
+  "reads": [
+   [
+    "Proceduralism in Tiny Glade",
+    "https://80.lv/articles/exclusive-tiny-glade-developers-discuss-bevy-proceduralism-publishers-cozy-games"
+   ]
+  ]
+ },
+ {
+  "id": 23,
+  "appid": "3241660",
+  "name": "R.E.P.O.",
+  "studio": "semiwork",
+  "year": "2025",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_cd332c2299810a65c6aee61c04750197a919692a.600x338.jpg?t=1796910897",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_cd332c2299810a65c6aee61c04750197a919692a.1920x1080.jpg?t=1796910897",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_af7d8d6302d543d89019bad49ea853a970bb82de.600x338.jpg?t=1796910897",
+  "url": "https://store.steampowered.com/app/3241660/",
+  "cue": 17,
+  "footage": "Release Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/3241660/835161/c897cc391cd03bc74fb7149e9d3373357aa7db2c/1750825077/hls_264_master.m3u8?t=1750942483",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/3241660/835161/c897cc391cd03bc74fb7149e9d3373357aa7db2c/1750825077/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 4 & 2",
+  "indie": false,
+  "ea": true,
+  "top": null,
+  "players": 75,
+  "pop": "13,872",
+  "clip": [
+   15.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s"
+  ],
+  "topic": "Systems",
+  "cam": "First person",
+  "fit": "Extend",
+  "pair": 39,
+  "title": "Make a fragile object funny",
+  "loop": "Carry awkward valuables through tight spaces and protect their value under pressure.",
+  "look": "Small bright faces float in dark rooms. An oversize white object blocks a doorway and briefly becomes the whole composition.",
+  "build": "Pilot a warehouse tug with a hanging glass bell through three doors. Use a spring and one collision hull. Let the bell ring on a near miss.",
+  "risk": "Repeat two identical turns with different speeds. Does the swing feel predictable? Omit general rigid-body stacking, network synchronization and voice.",
+  "reads": []
+ },
+ {
+  "id": 24,
+  "appid": "892970",
+  "name": "Valheim",
+  "studio": "Iron Gate AB",
+  "year": "2026",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/ss_a600a7d4ca954543e22f571a9629521a13f82143.600x338.jpg?t=1791544831",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/ss_a600a7d4ca954543e22f571a9629521a13f82143.1920x1080.jpg?t=1791544831",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/5a31353178f635b67f0c8720ebb8a1a95b637276/ss_5a31353178f635b67f0c8720ebb8a1a95b637276.600x338.jpg?t=1791544831",
+  "url": "https://store.steampowered.com/app/892970/",
+  "cue": 18,
+  "footage": "1.0 Out Now",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/892970/1773403435/2417a8f159c3b08912ee0c08e6a78d70452a083f/1788934690/hls_264_master.m3u8?t=1788958575",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/892970/1773403435/2417a8f159c3b08912ee0c08e6a78d70452a083f/1788934690/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": true,
+  "ea": false,
+  "top": null,
+  "players": 57,
+  "pop": "18,441",
+  "clip": [
+   15.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s"
+  ],
+  "topic": "Systems",
+  "cam": "Chase",
+  "fit": "Research",
+  "pair": 41,
+  "title": "Make shelter change the atmosphere",
+  "loop": "Gather, build shelter and explore beyond the reach of home.",
+  "look": "The reel moves from firelight to a cold forest and back to a warm doorway. The same geometric house can signify safety at more than one distance.",
+  "build": "Build one weather station. Collect fuel, repair the lamp and walk back through fog toward the warm window.",
+  "risk": "Can someone find shelter without a compass? Test three color ramps and silhouette fog before adding procedural terrain, crafting or multiplayer.",
+  "reads": []
+ },
+ {
+  "id": 25,
+  "appid": "1817230",
+  "name": "Hi-Fi RUSH",
+  "studio": "Tango Gameworks",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817230/ss_8a13650ffe930da77593dae80f0118588c46a5ca.600x338.jpg?t=1764916407",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817230/ss_8a13650ffe930da77593dae80f0118588c46a5ca.1920x1080.jpg?t=1764916407",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817230/ss_382e9d5abb00498eee6a86b0366a2db7826268b7.600x338.jpg?t=1764916407",
+  "url": "https://store.steampowered.com/app/1817230/",
+  "cue": 13,
+  "footage": "Hi-Fi RUSH | Gameplay Deep Dive Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1817230/1281668388/8472e30dd411a996f0f6f42cef1a7ee529b54d40/1762756682/hls_264_master.m3u8?t=1763072079",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1817230/1281668388/8472e30dd411a996f0f6f42cef1a7ee529b54d40/1762756682/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 1",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   12.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s"
+  ],
+  "topic": "Timing",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 38,
+  "title": "Make the room keep time",
+  "loop": "Act on the beat while enemies, scenery and feedback reinforce the pulse.",
+  "look": "High-contrast rings, expanding bursts and a timing lane punctuate hard comic outlines. The still is busy, so watch when the shapes disappear.",
+  "build": "Set a conveyor hall to 120 BPM. At 120 simulation ticks per second, a beat is 60 ticks. Animate pistons, jump windows and a single scoring cue together.",
+  "risk": "Log input phase against samples actually played. Compare muted and audible runs. The queued audio buffer can shift perceived timing.",
+  "reads": []
+ },
+ {
+  "id": 26,
+  "appid": "423230",
+  "name": "Furi",
+  "studio": "The Game Bakers",
+  "year": "2016",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/423230/ss_99a46681e5cbf7078be1e8cb22c7b885b6dcbc54.600x338.jpg?t=1769717975",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/423230/ss_99a46681e5cbf7078be1e8cb22c7b885b6dcbc54.1920x1080.jpg?t=1769717975",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/423230/ss_6df6ec0ab472fffe1d18a4dce7ec9b91f44411cc.600x338.jpg?t=1769717975",
+  "url": "https://store.steampowered.com/app/423230/",
+  "cue": 38,
+  "footage": "Gameplay Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/423230/597256301/ed64df2d84107a34bbfdfee86f12c5ee6cd7ceb6/1754037910/hls_264_master.m3u8?t=1754041316",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/423230/597256301/ed64df2d84107a34bbfdfee86f12c5ee6cd7ceb6/1754037910/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 2",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   36.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00013.m4s",
+   "dash_h264/chunk-stream2-00014.m4s",
+   "dash_h264/chunk-stream2-00015.m4s",
+   "dash_h264/chunk-stream2-00016.m4s",
+   "dash_h264/chunk-stream2-00017.m4s"
+  ],
+  "topic": "Timing",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 37,
+  "title": "Choreograph one readable opponent",
+  "loop": "Alternate broad evasive movement with close-range timing against one opponent at a time.",
+  "look": "An overhead view exposes expanding rings across a dark arena. The camera closes in as the distance between the two figures collapses.",
+  "build": "Make a lighthouse keeper dodge three families of light waves. Give each a distinct outline and an anticipation pose.",
+  "risk": "Ask a player to predict the safe wedge before the wave travels. Keep the arena fixed and time contacts in simulation ticks.",
+  "reads": []
+ },
+ {
+  "id": 27,
+  "appid": "1384160",
+  "name": "Guilty Gear Strive",
+  "studio": "Arc System Works",
+  "year": "2021",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1384160/ss_2561a4ae822856797b5fb231502b820a962336e0.600x338.jpg?t=1796974484",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1384160/ss_2561a4ae822856797b5fb231502b820a962336e0.1920x1080.jpg?t=1796974484",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1384160/ss_104e16788c2ea35e1dac31d96be8d4f1df00f330.600x338.jpg?t=1796974484",
+  "url": "https://store.steampowered.com/app/1384160/",
+  "cue": 21,
+  "footage": "GGST Season5 2.0 Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1384160/1202603821/4f0f6690f2e280e0e546d40ed193d6496cc5668c/1774421240/hls_264_master.m3u8?t=1774423103",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1384160/1202603821/4f0f6690f2e280e0e546d40ed193d6496cc5668c/1774421240/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 2 & 3",
+  "indie": false,
+  "ea": false,
+  "top": 100,
+  "players": null,
+  "pop": null,
+  "clip": [
+   18.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s"
+  ],
+  "topic": "Timing",
+  "cam": "Side stage",
+  "fit": "Extend",
+  "pair": 38,
+  "title": "Make a 3D pose read like a drawing",
+  "loop": "Read a wind-up, choose a response and recover in a tightly framed duel.",
+  "look": "A side view compresses depth. Graphic arcs and a large slanted word interrupt movement on contact, while the silhouettes carry the action.",
+  "build": "Stage two wind-up toys in profile. Author anticipation, contact, a short hold and recovery using keyed 3D poses and ink contours.",
+  "risk": "Remove the sparks. Can a player still tell who acted first? The costly part is pose design and timing, even with only two characters.",
+  "reads": [
+   [
+    "Anime in 3D · the earlier Xrd",
+    "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf"
+   ]
+  ]
+ },
+ {
+  "id": 28,
+  "appid": "1533420",
+  "name": "Neon White",
+  "studio": "Angel Matrix",
+  "year": "2022",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1533420/ss_7ebe34f5d96739a0901619b31b8f5a2a1c43bc50.600x338.jpg?t=1785424399",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1533420/ss_7ebe34f5d96739a0901619b31b8f5a2a1c43bc50.1920x1080.jpg?t=1785424399",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1533420/ss_27ea65326988eeeaa504bb8c0d2c892aae894b57.600x338.jpg?t=1785424399",
+  "url": "https://store.steampowered.com/app/1533420/",
+  "cue": 16,
+  "footage": "Neon White | Available Now",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1533420/472487/40490dd2da30db0949511a46a7f9fcb1c7c0eff3/1750698276/hls_264_master.m3u8?t=1655410316",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1533420/472487/40490dd2da30db0949511a46a7f9fcb1c7c0eff3/1750698276/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 4 & 2",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   15.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s"
+  ],
+  "topic": "Timing",
+  "cam": "First person",
+  "fit": "Extend",
+  "pair": 34,
+  "title": "Spend a move to save time",
+  "loop": "Turn a collectible card into movement, find a faster line and reset the run.",
+  "look": "A bright card occupies a consistent corner of the view. Saturated targets break up long stretches of almost white architecture.",
+  "build": "Make a timed rooftop course with one expendable updraft and one dash. Use automatic forward motion and snap turns as an alternative control scheme.",
+  "risk": "Run the same route twice. Does spending the dash early close off a better shortcut? Test first-person steering on the actual eight-way pad.",
+  "reads": []
+ },
+ {
+  "id": 29,
+  "appid": "2694490",
+  "name": "Path of Exile 2",
+  "studio": "Grinding Gear Games",
+  "year": "2026",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.600x338.jpg?t=1797031047",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.1920x1080.jpg?t=1797031047",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/29a8f70e50291aa9fab22a51ec8334f3eedeb267/ss_29a8f70e50291aa9fab22a51ec8334f3eedeb267.600x338.jpg?t=1797031047",
+  "url": "https://store.steampowered.com/app/2694490/",
+  "cue": 47,
+  "footage": "Path of Exile 2 - 1.0 Full Release Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2694490/448308184/f5a86807fbafca52108f142b8ee7b9e0ec40d2b9/1797027314/hls_264_master.m3u8?t=1797030960",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2694490/448308184/f5a86807fbafca52108f142b8ee7b9e0ec40d2b9/1797027314/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": false,
+  "ea": false,
+  "top": 1,
+  "players": 3,
+  "pop": "319,331",
+  "clip": [
+   45.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00016.m4s",
+   "dash_h264/chunk-stream2-00017.m4s",
+   "dash_h264/chunk-stream2-00018.m4s",
+   "dash_h264/chunk-stream2-00019.m4s",
+   "dash_h264/chunk-stream2-00020.m4s"
+  ],
+  "topic": "Timing",
+  "cam": "High angle",
+  "fit": "Research",
+  "pair": 40,
+  "title": "Budget the brightest pixels",
+  "loop": "Thread a path through groups and use timed abilities to clear space.",
+  "look": "Tiny bright events cut through mostly brown and charcoal scenes. Compare the sparse corridor with the crowded fire-lit floor in the stills.",
+  "build": "Draw a single chamber with six moving hazards and two effect colors. Give the player a dash with an unmistakable recovery period.",
+  "risk": "Replay the busiest overlap at 640 × 480. Count lost silhouettes. Cut translucent layers and roster size before expanding the room.",
+  "reads": []
+ },
+ {
+  "id": 30,
+  "appid": "570",
+  "name": "Dota 2",
+  "studio": "Valve",
+  "year": "2013",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.600x338.jpg?t=1796860592",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1796860592",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494.600x338.jpg?t=1796860592",
+  "url": "https://store.steampowered.com/app/570/",
+  "cue": 16,
+  "footage": "Dota 2 - Sizzle Reel",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/570/343440/a4bddad5bacce0e8395f7458ef4d8d9bad3efca9/1749859790/hls_264_master.m3u8?t=1762820641",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/570/343440/a4bddad5bacce0e8395f7458ef4d8d9bad3efca9/1749859790/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 4",
+  "indie": false,
+  "ea": false,
+  "top": 3,
+  "players": 2,
+  "pop": "394,273",
+  "clip": [
+   15.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s"
+  ],
+  "topic": "Timing",
+  "cam": "High angle",
+  "fit": "Extend",
+  "pair": 40,
+  "title": "Make a crowd readable by team",
+  "loop": "Move a group down a lane while reading ranges, opposing units and timed area effects.",
+  "look": "The overhead passages place bright circles on muted grass. Teams still need distinct outlines when a large effect crosses the lane.",
+  "build": "Guide eight workers between two depots. Assign distinctive top silhouettes to carriers, guides and blockers. Use rings only for active commands.",
+  "risk": "Remove team color and ask the player to pick the guide. Limit route finding to a small graph. Leave out online competitive play.",
+  "reads": [
+   [
+    "Character art guide",
+    "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935"
+   ]
+  ]
+ },
+ {
+  "id": 31,
+  "name": "Super Mario 64",
+  "studio": "Nintendo",
+  "year": 1996,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_supermario64/WiiUVC_SuperMario64_02.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_supermario64/WiiUVC_SuperMario64_02.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_supermario64/WiiUVC_SuperMario64_04.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Super-Mario-64-269745.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nsmj/index.html",
+  "cue": 132,
+  "footage": "Project Longplay · NTSC · BizHawk emulation",
+  "media": "https://www.youtube.com/watch?v=m0f-8buQMA0&t=132s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 7,
+  "title": "Design a hill you can read from below",
+  "loop": "Run, jump and circle back to explore a compact 3D playground.",
+  "look": "In Bob-omb Battlefield the dirt path wraps around a rock face. The green edge, moving shadow and sudden glimpse of a tunnel make the next few steps clear.",
+  "build": "Build one terraced hill with a long path, a risky jump and a return slide. Give the player a shoulder-button camera reset.",
+  "risk": "Circle the hill in both directions. Check every landing with the camera against the wall. This is a bigger step from Spillway than adding another trick.",
+  "reads": []
+ },
+ {
+  "id": 32,
+  "name": "Wave Race 64",
+  "studio": "Nintendo",
+  "year": 1996,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_waverace64/WiiUVC_WaveRace64_05.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_waverace64/WiiUVC_WaveRace64_05.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_waverace64/WiiUVC_WaveRace64_02.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Wave-Race-64-269789.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nwrj/index.html",
+  "cue": 171,
+  "footage": "Dissection Jogando · N64 playthrough · hardware unspecified",
+  "media": "https://www.youtube.com/watch?v=hAUc3feQCbY&t=171s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 18,
+  "title": "Show what the water is doing",
+  "loop": "Lean through turns, ride swells and pass course markers on the indicated side.",
+  "look": "In the warm-up the pale wake spreads behind the craft, a rock breaks the skyline and the hull rises as the water brightens. The clip is the training area.",
+  "build": "Use two traveling waves and six gates. Sample the same wave heights for the mesh, hull and buoy bases. Dampen the horizon separately.",
+  "risk": "Can someone steer through three gates while the hull pitches? Compare fixed and rolling camera horizons. Skip fluid simulation.",
+  "reads": [],
+  "group": "Racing",
+  "sport": "Water racing"
+ },
+ {
+  "id": 33,
+  "name": "Mario Kart 64",
+  "studio": "Nintendo",
+  "year": 1996,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_mariokart64/WiiUVC_MarioKart64_03.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_mariokart64/WiiUVC_MarioKart64_03.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_mariokart64/WiiUVC_MarioKart64_05.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Mario-Kart-64-269558.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nmkj/index.html",
+  "cue": 52,
+  "footage": "Project Longplay · NTSC · BizHawk emulation",
+  "media": "https://www.youtube.com/watch?v=vPBqm1P4t4Q&t=52s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 4,
+  "title": "Make a turn readable in traffic",
+  "loop": "Race a lap, steer through a pack and react to changing positions.",
+  "look": "A checker stripe and a large tunnel mouth guide the turn. The exit is a bright rectangle ahead even when another kart fills the lower frame.",
+  "build": "Make a one-minute industrial circuit with one ghost and two simple pace cars. Use lane offsets on the existing course spline.",
+  "risk": "Let a rival pass at the tunnel entrance. Is the corner still readable? Defer split-screen and item systems until overtaking works.",
+  "reads": [],
+  "group": "Racing",
+  "sport": "Kart racing"
+ },
+ {
+  "id": 34,
+  "name": "Star Fox 64",
+  "studio": "Nintendo",
+  "year": 1997,
+  "platform": "N64",
+  "img": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nfxj/07.gif",
+  "full": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nfxj/07.gif",
+  "alt": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nfxj/06.gif",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Lylat-Wars-277897.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nfxj/index.html",
+  "cue": 302,
+  "footage": "N64 Archive · PAL copy · Lylat Wars",
+  "media": "https://www.youtube.com/watch?v=ajLFEw_LCg8&t=302s",
+  "shot": "Nintendo Japan · N64 archive",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 5,
+  "title": "Frame a moving corridor",
+  "loop": "Fly forward, steer within the frame and pick a line through arches and gaps.",
+  "look": "In Corneria, canyon walls frame the aircraft before the view opens onto a road and towers. A ring makes an optional route visible far ahead.",
+  "build": "Combine Floodline’s flying body with Spillway’s sampled route for a storm survey. Photograph three beacons through a sequence of gates.",
+  "risk": "Time the visible approach to the narrowest opening. Preserve the horizon in a bank. Start with one branch and no squad AI.",
+  "reads": []
+ },
+ {
+  "id": 35,
+  "name": "1080° Snowboarding",
+  "studio": "Nintendo",
+  "year": 1998,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_1080snowboarding/WiiUVC_1080Snowboarding_05.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_1080snowboarding/WiiUVC_1080Snowboarding_05.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_1080snowboarding/WiiUVC_1080Snowboarding_02.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/1080-Snowboarding-269404.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_ntej/index.html",
+  "cue": 98,
+  "footage": "N64 Archive · PAL copy",
+  "media": "https://www.youtube.com/watch?v=qdi0XKVOUlE&t=98s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 3,
+  "title": "Show edge grip with lean and spray",
+  "loop": "Carve, manage momentum and land aligned with the downhill route.",
+  "look": "The countdown gives way to an open snow slope. A saturated jacket and a dark edge of trees keep the rider legible, then a rival crosses the line.",
+  "build": "Replace one canal bend with a snow shelf. Drive a narrow spray fan from the angle between board and travel direction.",
+  "risk": "Compare a straight landing to a sideways one. Can a viewer predict which will lose speed before looking at the counter?",
+  "reads": [],
+  "group": "Bikes & boards",
+  "sport": "Snowboarding"
+ },
+ {
+  "id": 36,
+  "name": "F-Zero X",
+  "studio": "Nintendo",
+  "year": 1998,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_fzerox/WiiUVC_FZeroX_05.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_fzerox/WiiUVC_FZeroX_05.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_fzerox/WiiUVC_FZeroX_04.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/F-Zero-X-269492.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nfzj/index.html",
+  "cue": 65,
+  "footage": "BlueHedgehogMan17 · N64 hardware per uploader",
+  "media": "https://www.youtube.com/watch?v=Wdf4Tj_Xvj8&t=65s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 5,
+  "title": "Trade scenery for a readable crest",
+  "loop": "Pilot a high-speed craft through banking roads and a crowded field.",
+  "look": "A dark roadway rises against pink sky. Lit edge marks remain visible on the descent and the crest briefly hides the route beyond.",
+  "build": "Use a ribbon track with banked cross sections, three traffic ghosts and a long hill. Let the camera look ahead farther at higher speed.",
+  "risk": "Can a tester point toward the next turn before seeing the road beyond the crest? Start with banks below 60 degrees. A full loop needs a stable local frame.",
+  "reads": [],
+  "group": "Racing",
+  "sport": "Futuristic racing"
+ },
+ {
+  "id": 37,
+  "name": "The Legend of Zelda: Ocarina of Time",
+  "studio": "Nintendo",
+  "year": 1998,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_thelegendofzeldaocarinaoftime/WiiUVC_TheLegendOfZeldaOcarinaOfTime_03.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_thelegendofzeldaocarinaoftime/WiiUVC_TheLegendOfZeldaOcarinaOfTime_03.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_thelegendofzeldaocarinaoftime/WiiUVC_TheLegendOfZeldaOcarinaOfTime_06.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/The-Legend-of-Zelda-Ocarina-of-Time-269536.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/zelda/index.html",
+  "cue": 828,
+  "footage": "LongplayArchive · NTSC version per uploader",
+  "media": "https://www.youtube.com/watch?v=_KO2a83jfas&t=828s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 14,
+  "title": "Let a target steer the camera",
+  "loop": "Explore rooms and lock onto a subject to change how movement and facing work.",
+  "look": "Inside the Deku Tree triangular marks frame one subject. The next shot drops most of the room to focus on a conversation.",
+  "build": "Make a rescue robot orbit a jammed valve while keeping both the robot and the valve visible. Use one shoulder button to enter or leave focus.",
+  "risk": "Cross behind a pillar while focused. Test for a camera flip, a spurious target switch and an unexpected reversal of the stick.",
+  "reads": [
+   [
+    "Targeting and attention",
+    "https://iwataasks.nintendo.com/interviews/3ds/zelda-ocarina-of-time/1/2/"
+   ]
+  ]
+ },
+ {
+  "id": 38,
+  "name": "Paper Mario",
+  "studio": "Intelligent Systems",
+  "year": 2000,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_papermario_1/WiiUVC_PaperMario_03.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_papermario_1/WiiUVC_PaperMario_03.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_papermario_1/WiiUVC_PaperMario_02.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Paper-Mario-269624.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nmqj/index.html",
+  "cue": 1378,
+  "footage": "LiOH 3 · N64 playthrough · hardware unspecified",
+  "media": "https://www.youtube.com/watch?v=wyuwQzsIkoE&t=1378s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "topic": "Puzzles",
+  "cam": "Side stage",
+  "fit": "Adapt",
+  "pair": 27,
+  "title": "Put flat performers on a solid stage",
+  "loop": "Move between three-dimensional scenery and turn-based encounters with timed inputs.",
+  "look": "The forest fight keeps the figures broadside. The camera tightens on a jump and then reopens for a tiny damage mark and the next decision.",
+  "build": "Build a tabletop courier scene with two folded signs and six illustrated poses. Keep the stage in 3D and the characters on upright quads.",
+  "risk": "Rotate the view 30 degrees. Check feet at steps, edge-on poses and occlusion by props. Limit camera rotation before commissioning more poses.",
+  "reads": []
+ },
+ {
+  "id": 39,
+  "name": "Luigi’s Mansion",
+  "studio": "Nintendo",
+  "year": 2001,
+  "platform": "GameCube",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/gamecube_2/gcn_luigismansion/luigis_mansion_1.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/gamecube_2/gcn_luigismansion/luigis_mansion_1.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/gamecube_2/gcn_luigismansion/luigis_mansion_3.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Luigi-s-Mansion-268236.html",
+  "jp": "https://www.nintendo.co.jp/ngc/glmj/index.html",
+  "cue": 552,
+  "footage": "LongplayArchive · NTSC version per uploader",
+  "media": "https://www.youtube.com/watch?v=6V_kyQuHNVw&t=552s",
+  "shot": "Nintendo UK · GameCube gallery",
+  "topic": "Puzzles",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 23,
+  "title": "Make a flashlight the interface",
+  "loop": "Search a room, reveal a hidden presence, then pull against its escape direction.",
+  "look": "An amber figure appears inside the light cone while webs and furniture stay dim. The same room becomes readable in patches as the beam swings.",
+  "build": "Search a dark pump house for four leaks. Aim a wedge with a stick and hold to seal one while backing away.",
+  "risk": "Use a lit floor patch and a line-of-sight test. Check that the lamp and the interaction both stop at the same wall. Defer whole-room dynamic shadows.",
+  "reads": []
+ },
+ {
+  "id": 40,
+  "name": "Pikmin",
+  "studio": "Nintendo",
+  "year": 2001,
+  "platform": "GameCube",
+  "img": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/pikmin/pikmin_1.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/pikmin/pikmin_1.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/pikmin/pikmin.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Pikmin-268533.html",
+  "jp": "https://www.nintendo.co.jp/ngc/gpij/index.html",
+  "cue": 566,
+  "footage": "LongplayArchive · NTSC version per uploader",
+  "media": "https://www.youtube.com/watch?v=AUXINFV9NVI&t=566s",
+  "shot": "Nintendo UK · GameCube gallery",
+  "topic": "Systems",
+  "cam": "High angle",
+  "fit": "Extend",
+  "pair": 13,
+  "title": "Make a group feel like one tool",
+  "loop": "Gather helpers, assign work and use the size of the group to change what can move.",
+  "look": "The view widens as the group enters a clearing, then cuts close to a large ship part. Red bodies still read as one cluster on the moss.",
+  "build": "Send eight signal kites to lift one of two bridges. Each needs a visible minimum count. Use assigned slots and a waypoint graph.",
+  "risk": "Recall half the group at a bottleneck. Check that no helper gets trapped and that the bridge count updates on the right tick.",
+  "reads": []
+ },
+ {
+  "id": 41,
+  "name": "The Legend of Zelda: The Wind Waker",
+  "studio": "Nintendo",
+  "year": 2002,
+  "platform": "GameCube",
+  "img": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/the_legend_of_zelda_the_wind_waker/the_legend_of_zelda_the_wind_waker_24.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/the_legend_of_zelda_the_wind_waker/the_legend_of_zelda_the_wind_waker_24.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/the_legend_of_zelda_the_wind_waker/the_legend_of_zelda_the_wind_waker_7.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/The-Legend-of-Zelda-The-Wind-Waker-269039.html",
+  "jp": "https://www.nintendo.co.jp/ngc/gzlj/index.html",
+  "cue": 3360,
+  "footage": "LongplayArchive · NTSC version per uploader",
+  "media": "https://www.youtube.com/watch?v=QBWHTh7jGs8&t=3360s",
+  "shot": "Nintendo UK · GameCube gallery",
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 18,
+  "title": "Make a sea readable with a few marks",
+  "loop": "Set a heading, catch the wind and navigate toward distant islands.",
+  "look": "The sail sweeps across flat cobalt water. White lines fan out as speed builds. A dark landmass and small bright pickups are easy to track through the turn.",
+  "build": "Build a boat, two triangular islands, a wind vane and two animated wake strips. Turn the sail with the wind and keep the destination above it.",
+  "risk": "Desaturate the test frame. Can players still read the wind and identify home? Defer reflective water and a large archipelago.",
+  "reads": []
+ },
+ {
+  "id": 42,
+  "name": "Super Mario Galaxy",
+  "studio": "Nintendo",
+  "year": 2007,
+  "platform": "Wii",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_7/wii_supermariogalaxy/Wii_SuperMarioGalaxy_02.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_7/wii_supermariogalaxy/Wii_SuperMarioGalaxy_02.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_7/wii_supermariogalaxy/Wii_SuperMarioGalaxy_05.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Wii/Super-Mario-Galaxy-283322.html",
+  "jp": "https://www.nintendo.co.jp/wii/rmgj/index.html",
+  "cue": 989,
+  "footage": "TanderXS · Wii playthrough · hardware unspecified",
+  "media": "https://www.youtube.com/watch?v=ITP8wFtc0-Y&t=989s",
+  "shot": "Nintendo UK · Wii gallery",
+  "topic": "Explore",
+  "cam": "Chase",
+  "fit": "Research",
+  "pair": 17,
+  "title": "Change what counts as down",
+  "loop": "Run and leap between small worlds where the surface determines up.",
+  "look": "The opening of Good Egg Galaxy switches from a bright flower garden through darkness to a second landing. The change of palette helps restore orientation.",
+  "build": "Try a single spherical orchard and a tiny second moon. Derive up from the center and blend camera orientation on one authored transfer.",
+  "risk": "Walk over a pole, stop, then jump. Test input continuity and camera roll before adding another gravity source. A full arbitrary gravity system is a separate project.",
+  "reads": [
+   [
+    "Camera and gravity",
+    "https://iwataasks.nintendo.com/interviews/wii/supermariogalaxy2/1/3/"
+   ]
+  ]
+ },
+ {
+  "id": 43,
+  "cue": 33,
+  "reads": [
+   [
+    "SwitchStars · Switch review at 00:17",
+    "https://www.youtube.com/watch?v=91y80kzg-tE&t=17s"
+   ],
+   [
+    "Nintendo · Switch edition",
+    "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Descenders-1868065.html"
+   ]
+  ],
+  "appid": "681280",
+  "name": "Descenders",
+  "studio": "RageSquid",
+  "year": "2019",
+  "platform": "Steam",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_descenders/NSwitch_Descenders_02.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_descenders/NSwitch_Descenders_02.jpg",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/681280/ss_1181f30337b71335b8dc34bb52025ee7932c3762.600x338.jpg?t=1764690930",
+  "url": "https://store.steampowered.com/app/681280/",
+  "footage": "Gameplay Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/681280/221840/d042dea2df067ebed903f5fd76f1945701824be8/1750570565/hls_264_master.m3u8?t=1557245354",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/681280/221840/d042dea2df067ebed903f5fd76f1945701824be8/1750570565/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Nintendo UK · Switch still 2 / Steam still 9",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   33.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s",
+   "dash_h264/chunk-stream2-00014.m4s",
+   "dash_h264/chunk-stream2-00015.m4s",
+   "dash_h264/chunk-stream2-00016.m4s"
+  ],
+  "group": "Bikes & boards",
+  "sport": "Mountain biking",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 3,
+  "title": "See the landing from behind the bike",
+  "loop": "Choose a downhill line on a procedurally generated course. Build speed, commit to a trick and decide how much risk the next jump is worth.",
+  "look": "In the SwitchStars review at 00:17 the rider lines up between striped tapes. By 00:23 the wooden ramp fills the frame. The trail comes back into view mid-flip, just before the landing cue. Compare the open valley with the forest in the Steam clip.",
+  "build": "Run one original trail with two cameras. Put the chase camera behind the velocity vector, damp its pitch independently of the bike and preserve the horizon through a flip. Let the rider alter pitch and settle the wheels on a slope.",
+  "risk": "Replay identical inputs from above and behind. Count how long the landing stays hidden at the crest and how early the player can brake. Build a fixed hill before attempting procedural courses.",
+  "keywords": "bicycle downhill mountain bike third-person third person TPS freeride trailing follow camera SwitchStars"
+ },
+ {
+  "id": 44,
+  "cue": 33,
+  "reads": [],
+  "appid": "2290180",
+  "name": "Riders Republic",
+  "studio": "Ubisoft Annecy, Ubisoft Belgrade, Ubisoft Kyiv, Ubisoft Pune, Ubisoft Odesa",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290180/d0e9407cdc37f3bf8e4e9b86085bbe1c36f75ae0/ss_d0e9407cdc37f3bf8e4e9b86085bbe1c36f75ae0.600x338.jpg?t=1796892686",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290180/d0e9407cdc37f3bf8e4e9b86085bbe1c36f75ae0/ss_d0e9407cdc37f3bf8e4e9b86085bbe1c36f75ae0.1920x1080.jpg?t=1796892686",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290180/2f80a42936e626fb6ef89e5c680e61c85b1b15cc/ss_2f80a42936e626fb6ef89e5c680e61c85b1b15cc.600x338.jpg?t=1796892686",
+  "url": "https://store.steampowered.com/app/2290180/",
+  "footage": "2026 Gameplay Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2290180/647114181/53b62a6c0e5040f46636193150be4a92083c31e1/1777484426/hls_264_master.m3u8?t=1777485916",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2290180/647114181/53b62a6c0e5040f46636193150be4a92083c31e1/1777484426/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 4 & 3",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   33.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s",
+   "dash_h264/chunk-stream2-00014.m4s",
+   "dash_h264/chunk-stream2-00015.m4s",
+   "dash_h264/chunk-stream2-00016.m4s"
+  ],
+  "group": "Bikes & boards",
+  "sport": "Downhill cycling, skiing and snowboarding",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Research",
+  "pair": 43,
+  "title": "Make a pack readable at speed",
+  "loop": "Change disciplines across a large mountain playground. Ride, ski, snowboard or fly a wingsuit.",
+  "look": "The bike sequence cuts from a dusty turn to tree trunks passing close to the lens. Compare that with the gallery’s crowded start. Nearby motion conveys speed and can hide another rider.",
+  "build": "Build a 30-second dirt sprint with three recorded ghosts. Tint their jerseys differently and keep the player near the lower center. Add a second sport only after the camera works.",
+  "risk": "Let two ghosts cross the view before a jump. Check that the ground remains visible. Defer the shared online world and mass races."
+ },
+ {
+  "id": 45,
+  "cue": 9,
+  "reads": [],
+  "appid": "1263240",
+  "name": "Skate Story",
+  "studio": "Sam Eng",
+  "year": "2025",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1263240/8bd0497ee249acfd5e17bbfb536fdf0fbca753dc/ss_8bd0497ee249acfd5e17bbfb536fdf0fbca753dc.600x338.jpg?t=1785447867",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1263240/8bd0497ee249acfd5e17bbfb536fdf0fbca753dc/ss_8bd0497ee249acfd5e17bbfb536fdf0fbca753dc.1920x1080.jpg?t=1785447867",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1263240/b9975ddf06e29db1117ea2270c4a918f547f2a8c/ss_b9975ddf06e29db1117ea2270c4a918f547f2a8c.600x338.jpg?t=1785447867",
+  "url": "https://store.steampowered.com/app/1263240/",
+  "footage": "Launch Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1263240/1136574035/73d0673fb01ebef22d51bfc06621c656f90aa166/1764668095/hls_264_master.m3u8?t=1765213351",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1263240/1136574035/73d0673fb01ebef22d51bfc06621c656f90aa166/1764668095/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   9.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s"
+  ],
+  "group": "Bikes & boards",
+  "sport": "Skateboarding",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 1,
+  "title": "Draw speed with reflected light",
+  "loop": "Build a line of ollies, grinds and flips, then regain balance on landing.",
+  "look": "The road stays dark and the glass skater catches strips of bright light. Luminous edges flow past the wheels while the camera sits close to the ground.",
+  "build": "Try an industrial night run with a dark rider mesh, two bright edge colors and a narrow strip of fake reflection beneath the deck. Use the existing contact and shadow checks.",
+  "risk": "Can a player tell which end of the board will hit first with the effects disabled? Test a silhouette pass before attempting glass refraction."
+ },
+ {
+  "id": 46,
+  "cue": 6,
+  "reads": [],
+  "appid": "2545360",
+  "name": "Lonely Mountains: Snow Riders",
+  "studio": "Megagon Industries",
+  "year": "2025",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2545360/ss_aac6c91d63ddd61193dfab5513af6f470b7fcc7c.600x338.jpg?t=1779370906",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2545360/ss_aac6c91d63ddd61193dfab5513af6f470b7fcc7c.1920x1080.jpg?t=1779370906",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2545360/ss_823123cf180b275459f3640efe869beec209aa8f.600x338.jpg?t=1779370906",
+  "url": "https://store.steampowered.com/app/2545360/",
+  "footage": "Alternative Camera",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2545360/882465102/0d72113150d793343c007dbb6b5839f86c44f942/1766072316/hls_264_master.m3u8?t=1766073344",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2545360/882465102/0d72113150d793343c007dbb6b5839f86c44f942/1766072316/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 4 & 2",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   6.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00003.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s"
+  ],
+  "group": "Bikes & boards",
+  "sport": "Downhill skiing",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 3,
+  "title": "Change camera without changing the hill",
+  "loop": "Ski down a mountain, link turns and recover from falls. The selected update shows the optional third-person view.",
+  "look": "The trailer moves from the camera setting to a skier framed against open snow. Compare the shadow and the visible exit with the higher view in the gallery.",
+  "build": "Ride the same slope with a high camera and a trailing camera. Keep the same steering rule for the first trial, then test camera-relative input separately.",
+  "risk": "Ask a tester to point to the next turn in both views. Record late turns, missed gates and camera corrections. Avoid changing grip and framing in one experiment.",
+  "keywords": "downhill ski third person alternative follow camera"
+ },
+ {
+  "id": 47,
+  "cue": 17,
+  "reads": [],
+  "appid": "2138720",
+  "name": "REMATCH",
+  "studio": "Sloclap",
+  "year": "2025",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138720/f27b62620af398202c73f3f4990a0e3be34bba4b/ss_f27b62620af398202c73f3f4990a0e3be34bba4b.600x338.jpg?t=1796807011",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138720/f27b62620af398202c73f3f4990a0e3be34bba4b/ss_f27b62620af398202c73f3f4990a0e3be34bba4b.1920x1080.jpg?t=1796807011",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138720/e751d318ace64865838880dc103d363f5955258c/ss_e751d318ace64865838880dc103d363f5955258c.600x338.jpg?t=1796807011",
+  "url": "https://store.steampowered.com/app/2138720/",
+  "footage": "Rematch Golden Rules Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/2138720/339915904/f3c119c0603f0c3e70e04859ea42e11406b7ddb9/1750362096/hls_264_master.m3u8?t=1750327092",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/2138720/339915904/f3c119c0603f0c3e70e04859ea42e11406b7ddb9/1750362096/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 6 & 10",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   15.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s"
+  ],
+  "group": "Team sports",
+  "sport": "Soccer / football",
+  "topic": "Team play",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 58,
+  "title": "Play one position, see the next pass",
+  "loop": "Control one footballer from behind. Move into space, choose a teammate and time a pass or a shot.",
+  "look": "The field markings and goal converge in the distance. As the player turns, the ball and open teammate can be on opposite sides of the screen.",
+  "build": "Build a two-on-one passing drill with one scripted teammate. Keep the camera close to the runner, bias it toward the ball and offer a recenter action.",
+  "risk": "Replay a pass behind the player. Count how long the ball and receiver disappear. Local drills come before networked matches.",
+  "keywords": "third person soccer football"
+ },
+ {
+  "id": 48,
+  "cue": 57,
+  "reads": [],
+  "appid": "4356430",
+  "name": "NBA 2K27",
+  "studio": "Visual Concepts",
+  "year": "2026",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/80b9c51723cdddd5fc65f19a04505c6e9513f471/ss_80b9c51723cdddd5fc65f19a04505c6e9513f471.600x338.jpg?t=1796237638",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/80b9c51723cdddd5fc65f19a04505c6e9513f471/ss_80b9c51723cdddd5fc65f19a04505c6e9513f471.1920x1080.jpg?t=1796237638",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/2a04508bf934834c93cfe5c91f27f45d3043a83d/ss_2a04508bf934834c93cfe5c91f27f45d3043a83d.600x338.jpg?t=1796237638",
+  "url": "https://store.steampowered.com/app/4356430/",
+  "footage": "NBA 2K27 Gameplay - EN - ESRB",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/4356430/1203739326/d7f3135b28799778fb3fb0e312d74e3b2e264502/1787853772/hls_264_master.m3u8?t=1787855110",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/4356430/1203739326/d7f3135b28799778fb3fb0e312d74e3b2e264502/1787853772/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 5 & 2",
+  "indie": false,
+  "ea": false,
+  "top": 50,
+  "players": 93,
+  "pop": "10,910",
+  "clip": [
+   57.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00020.m4s",
+   "dash_h264/chunk-stream2-00021.m4s",
+   "dash_h264/chunk-stream2-00022.m4s",
+   "dash_h264/chunk-stream2-00023.m4s",
+   "dash_h264/chunk-stream2-00024.m4s"
+  ],
+  "group": "Team sports",
+  "sport": "Basketball",
+  "topic": "Team play",
+  "cam": "Broadcast",
+  "fit": "Research",
+  "pair": 60,
+  "title": "Recognize a move from the stance",
+  "loop": "Create separation, drive into space and release a shot before the defender closes.",
+  "look": "The edited gameplay trailer alternates close views and wider drives. Compare the ball hand, planted foot and defender’s hips before the cut. These are presentation shots rather than one continuous play camera.",
+  "build": "Test a half-court one-on-one game with a drive, a stop and a jump shot. Key the ball to the hand until release and switch to a flight arc.",
+  "risk": "Can someone distinguish a fake from a shot before the ball leaves the hand? A large motion library and five-player tactics are separate projects."
+ },
+ {
+  "id": 49,
+  "cue": 26,
+  "reads": [],
+  "appid": "1566200",
+  "name": "Tape to Tape",
+  "studio": "Excellent Rectangle",
+  "year": "2026",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1566200/40c13543a85d9cdd3365364b0a9e979b6757903a/ss_40c13543a85d9cdd3365364b0a9e979b6757903a.600x338.jpg?t=1793653053",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1566200/40c13543a85d9cdd3365364b0a9e979b6757903a/ss_40c13543a85d9cdd3365364b0a9e979b6757903a.1920x1080.jpg?t=1793653053",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1566200/74960a2d3af8df7738cc2eec0b000ff5b04d7735/ss_74960a2d3af8df7738cc2eec0b000ff5b04d7735.600x338.jpg?t=1793653053",
+  "url": "https://store.steampowered.com/app/1566200/",
+  "footage": "Official 1.0 release",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1566200/666498711/81b0035e926b81a95246e5725517d1dd1279178b/1792000147/hls_264_master.m3u8?t=1792002409",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1566200/666498711/81b0035e926b81a95246e5725517d1dd1279178b/1792000147/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 3",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   24.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s"
+  ],
+  "group": "Team sports",
+  "sport": "Ice hockey",
+  "topic": "Team play",
+  "cam": "High angle",
+  "fit": "Extend",
+  "pair": 58,
+  "title": "Make a small puck easy to follow",
+  "loop": "Skate, pass and shoot. Between games, pick a route and recruit or improve players.",
+  "look": "Dark, illustrated skaters stand out on plain white ice. The elevated camera opens up around the goal. The puck is much smaller than any player.",
+  "build": "Make a two-on-two rink with one goalie per side. Test a puck shadow, one bank pass and a short possession marker. Reuse planar motion and friction.",
+  "risk": "Track a rebound through a cluster at 640 × 480. Check puck contrast against lines and jerseys. Add the team-building campaign later."
+ },
+ {
+  "id": 50,
+  "cue": 26,
+  "reads": [],
+  "appid": "1487210",
+  "name": "Super Mega Baseball 4",
+  "studio": "Metalhead Software Inc.",
+  "year": "2023",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1487210/ss_b04e653f84c29a88999db3f1455fc599947553aa.600x338.jpg?t=1779987212",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1487210/ss_b04e653f84c29a88999db3f1455fc599947553aa.1920x1080.jpg?t=1779987212",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1487210/ss_f2471a2ea4149ca5b748317deae26d069df7d65e.600x338.jpg?t=1779987212",
+  "url": "https://store.steampowered.com/app/1487210/",
+  "footage": "Buy Now version",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1487210/571123/a2b52c40502c53d618ec6b2b1a9bc6e1d1261226/1750694171/hls_264_master.m3u8?t=1685721644",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1487210/571123/a2b52c40502c53d618ec6b2b1a9bc6e1d1261226/1750694171/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   24.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s",
+   "dash_h264/chunk-stream2-00012.m4s",
+   "dash_h264/chunk-stream2-00013.m4s"
+  ],
+  "group": "Team sports",
+  "sport": "Baseball",
+  "topic": "Timing",
+  "cam": "Broadcast",
+  "fit": "Extend",
+  "pair": 48,
+  "title": "Hand off the camera after contact",
+  "loop": "Read a pitch, time a swing and respond to where the ball goes.",
+  "look": "A pitching view gives way to fielding action. The large heads and exaggerated poses help distinguish the throw, bat and catch across cuts.",
+  "build": "Make a batting drill with three pitch speeds and two fielders. Cut to a higher view only after contact and keep a landing shadow on the grass.",
+  "risk": "Freeze the first fielding frame. Can players predict the landing quadrant? Tune the camera transition before implementing a full inning."
+ },
+ {
+  "id": 51,
+  "cue": 12,
+  "reads": [],
+  "appid": "1785650",
+  "name": "TopSpin 2K25",
+  "studio": "Hangar 13",
+  "year": "2024",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1785650/ss_d255e3d3c59af1aa3c4023eef702db2a70d3806b.600x338.jpg?t=1781211302",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1785650/ss_d255e3d3c59af1aa3c4023eef702db2a70d3806b.1920x1080.jpg?t=1781211302",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1785650/ss_028117562255584592cad4be3a76ece4d6438ab8.600x338.jpg?t=1781211302",
+  "url": "https://store.steampowered.com/app/1785650/",
+  "footage": "Launch - EN - ESRB",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1785650/691975/69967b391934043e39cc9adcab0ddfe2b5f222a2/1750736137/hls_264_master.m3u8?t=1714104478",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1785650/691975/69967b391934043e39cc9adcab0ddfe2b5f222a2/1750736137/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 1",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   12.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s"
+  ],
+  "group": "Racket sports",
+  "sport": "Tennis",
+  "topic": "Timing",
+  "cam": "Broadcast",
+  "fit": "Extend",
+  "pair": 56,
+  "title": "Separate arrival from swing timing",
+  "loop": "Move into position, prepare a stroke and direct the return into open court.",
+  "look": "The trailer cuts between a bright ball, the whole court and close-up strokes. The singles lines give a constant distance reference.",
+  "build": "Build a baseline rally against a feeder. Separate the movement stick from the stroke button, project the ball’s shadow and track the ideal contact window.",
+  "risk": "Feed the same ball three times. Compare an early swing, late footwork and a centered hit. Display why the return was weak."
+ },
+ {
+  "id": 52,
+  "cue": 19,
+  "reads": [],
+  "appid": "785790",
+  "name": "WHAT THE GOLF?",
+  "studio": "Triband",
+  "year": "2020",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/785790/ss_71f1cc9276cc32e51ee6a23c05c55432a219c3e4.600x338.jpg?t=1761576547",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/785790/ss_71f1cc9276cc32e51ee6a23c05c55432a219c3e4.1920x1080.jpg?t=1761576547",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/785790/ss_47ea59ab1d1cd550ab3466fd0c150dbef730def2.600x338.jpg?t=1761576547",
+  "url": "https://store.steampowered.com/app/785790/",
+  "footage": "Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/785790/321038/837c32623221265f86f5b6ff3a48048255afc6b3/1750583874/hls_264_master.m3u8?t=1699534837",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/785790/321038/837c32623221265f86f5b6ff3a48048255afc6b3/1750583874/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 1 & 3",
+  "indie": true,
+  "ea": false,
+  "clip": [
+   18.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s"
+  ],
+  "group": "Golf & bowling",
+  "sport": "Arcade golf",
+  "topic": "Timing",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 57,
+  "title": "Change the object, keep the aiming rule",
+  "loop": "Aim and release to send unexpected objects toward a flag. Each short hole changes the joke.",
+  "look": "A compact island, an aiming mark and a flag stay easy to find even when the thing moving across the scene changes.",
+  "build": "Build one miniature hole and three original objects. Use the same aim and release action while changing mass, bounce and rolling friction.",
+  "risk": "Can players explain the change after one shot? Use simple collision shapes and restart directly at the tee."
+ },
+ {
+  "id": 53,
+  "cue": 19,
+  "reads": [],
+  "appid": "1595050",
+  "name": "PBA Pro Bowling 2023",
+  "studio": "FarSight Studios",
+  "year": "2022",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1595050/ss_1352fa70452cf079e2839610bda562019a4202ef.600x338.jpg?t=1662573342",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1595050/ss_1352fa70452cf079e2839610bda562019a4202ef.1920x1080.jpg?t=1662573342",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1595050/ss_872215f91661c97c7c882c68d076fa2c774d4e79.600x338.jpg?t=1662573342",
+  "url": "https://store.steampowered.com/app/1595050/",
+  "footage": "PBA Pro Bowling 2023 Gameplay Trailer",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/1595050/467656/e9a841b1c5ab64e135d1eb017f1af44172d4ce2c/1751007768/hls_264_master.m3u8?t=1660320961",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/1595050/467656/e9a841b1c5ab64e135d1eb017f1af44172d4ce2c/1751007768/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 8 & 9",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   18.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00007.m4s",
+   "dash_h264/chunk-stream2-00008.m4s",
+   "dash_h264/chunk-stream2-00009.m4s",
+   "dash_h264/chunk-stream2-00010.m4s",
+   "dash_h264/chunk-stream2-00011.m4s"
+  ],
+  "group": "Golf & bowling",
+  "sport": "Ten-pin bowling",
+  "topic": "Timing",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 59,
+  "title": "Make the hook predictable",
+  "loop": "Set up a delivery, release the ball and read its curve into the pins.",
+  "look": "At lane height the boards converge on the pins. The low view follows the ball into a close impact shot, then the replay changes angle.",
+  "build": "Build one lane. Hold to set pace, use a horizontal direction for spin and release to roll. Simulate a single ball and ten capped pin bodies with fixed steps.",
+  "risk": "Repeat an identical throw ten times. Compare pin states and the first contact point. Start with one spare setup before a tournament."
+ },
+ {
+  "id": 54,
+  "cue": 6,
+  "reads": [],
+  "appid": "488310",
+  "name": "Eleven Table Tennis",
+  "studio": "For Fun Labs",
+  "year": "2016",
+  "platform": "Steam",
+  "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/488310/ss_28697e0f6df03293d52172ade8ba81246dc389ba.600x338.jpg?t=1793722151",
+  "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/488310/ss_28697e0f6df03293d52172ade8ba81246dc389ba.1920x1080.jpg?t=1793722151",
+  "alt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/488310/ss_426b0db973ed5406a273a6fd782153824b27bbd8.600x338.jpg?t=1793722151",
+  "url": "https://store.steampowered.com/app/488310/",
+  "footage": "MRC ELEVEN VR",
+  "media": "https://video.akamai.steamstatic.com/store_trailers/488310/330685/566fdee0f8f221f42005390ffe496a772b4d3d4b/1751291746/hls_264_master.m3u8?t=1606847537",
+  "stream": "https://video.akamai.steamstatic.com/store_trailers/488310/330685/566fdee0f8f221f42005390ffe496a772b4d3d4b/1751291746/hls_264_2_video.m3u8",
+  "codec": "avc1.640029",
+  "shot": "Steam gallery · 3 & 4",
+  "indie": false,
+  "ea": false,
+  "clip": [
+   6.0,
+   "dash_h264/init-stream2.m4s",
+   "dash_h264/chunk-stream2-00003.m4s",
+   "dash_h264/chunk-stream2-00004.m4s",
+   "dash_h264/chunk-stream2-00005.m4s",
+   "dash_h264/chunk-stream2-00006.m4s",
+   "dash_h264/chunk-stream2-00007.m4s"
+  ],
+  "group": "Racket sports",
+  "sport": "Table tennis · VR",
+  "topic": "Timing",
+  "cam": "First person",
+  "fit": "Research",
+  "pair": 51,
+  "title": "Read a bounce at arm’s length",
+  "loop": "Use the position and angle of a tracked paddle to return a fast ball in virtual reality.",
+  "look": "The mixed-reality trailer shows the player’s actual arm beside a virtual table. The ball has very little screen time between a bounce and a return.",
+  "build": "Prototype a desktop practice table with a two-axis paddle and a fixed contact plane. Use swept collision for the ball and an audible tap on impact.",
+  "risk": "Measure misses between ticks. An eight-way stick can test timing, but cannot reproduce tracked paddle orientation or headset depth."
+ },
+ {
+  "id": 55,
+  "cue": 22,
+  "reads": [],
+  "name": "Excitebike 64",
+  "studio": "Left Field Productions",
+  "year": 2000,
+  "platform": "N64",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_excitebike64/WiiUVC_Excitebike64_02.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_excitebike64/WiiUVC_Excitebike64_02.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/virtual_console_wii_u_3/wiiuvc_excitebike64/WiiUVC_Excitebike64_03.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Excitebike-64-269470.html",
+  "jp": "https://www.nintendo.co.jp/n01/n64/software/nus_p_nmxj/index.html",
+  "footage": "Nintendo of America · Switch Online trailer for the N64 game",
+  "media": "https://www.youtube.com/watch?v=mVHhNyEQeio&t=22s",
+  "shot": "Nintendo UK · Wii U Virtual Console gallery",
+  "group": "Bikes & boards",
+  "sport": "Motocross",
+  "topic": "Speed",
+  "cam": "Chase",
+  "fit": "Extend",
+  "pair": 43,
+  "title": "Make a series of bumps feel different",
+  "loop": "Carry speed over successive motocross jumps and balance the bike for the landing.",
+  "look": "In the Switch Online trailer, track crests appear in quick succession. Compare the rider’s shadow on the dirt with the wider stadium shot and its line of riders.",
+  "build": "Build three rounded rollers of different spacing. Drive fork compression from two terrain probes. Let one well-timed lean set up the next crest.",
+  "risk": "Run three approach speeds. Confirm that the fastest entry can leave the bike poorly lined up for bump two. Check that the camera keeps the next lip in frame."
+ },
+ {
+  "id": 56,
+  "cue": 397,
+  "reads": [],
+  "name": "Mario Power Tennis",
+  "studio": "Camelot",
+  "year": 2004,
+  "platform": "GameCube",
+  "img": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/mario_power_tennis/mario_power_tennis_15.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/mario_power_tennis/mario_power_tennis_15.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/mario_power_tennis/mario_power_tennis_14.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Mario-Power-Tennis-268324.html",
+  "jp": "https://www.nintendo.co.jp/ngc/gomj/index.html",
+  "footage": "LongplayArchive · GameCube · NTSC per uploader",
+  "media": "https://www.youtube.com/watch?v=QtUHRYpXjGE&t=397s",
+  "shot": "Nintendo UK · GameCube gallery",
+  "group": "Racket sports",
+  "sport": "Arcade tennis",
+  "topic": "Timing",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 51,
+  "title": "Make a special shot interrupt a rally cleanly",
+  "loop": "Move to the bounce, choose a stroke and decide when to use a power shot.",
+  "look": "The normal court view keeps the net and baselines visible. A close-up and bright effect briefly take over, then the wide view restores the point.",
+  "build": "Build one sunset court with a feeder, a lob and a fast return. Keep the court fixed and use one brief contact effect for a well-timed shot.",
+  "risk": "Compare a fast rally with and without the effect. The opponent and ball must both be visible when control resumes.",
+  "keywords": "racket racquet sports"
+ },
+ {
+  "id": 57,
+  "cue": 277,
+  "reads": [],
+  "name": "Mario Golf: Toadstool Tour",
+  "studio": "Camelot / Nintendo",
+  "year": 2003,
+  "platform": "GameCube",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/gamecube_2/gcn_mariogolftoadstooltour/GCN_MarioGolfToadstoolTour_01.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/gamecube_2/gcn_mariogolftoadstooltour/GCN_MarioGolfToadstoolTour_01.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/gamecube_2/gcn_mariogolftoadstooltour/GCN_MarioGolfToadstoolTour_03.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Mario-Golf-Toadstool-Tour-268258.html",
+  "jp": "https://www.nintendo.co.jp/ngc/gftj/index.html",
+  "footage": "LongplayArchive · GameCube · NTSC per uploader",
+  "media": "https://www.youtube.com/watch?v=YoFpf8kp4n4&t=277s",
+  "shot": "Nintendo UK · GameCube gallery",
+  "group": "Golf & bowling",
+  "sport": "Golf",
+  "topic": "Timing",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 52,
+  "title": "Connect the planning view to the shot",
+  "loop": "Read the landing area from above, choose direction and power, then watch the ball fly.",
+  "look": "The tee drill moves from a grid over the landing zone to a camera behind the golfer. The flight trace connects the two scales.",
+  "build": "Build a short par-three with a sloped green and a crosswind. Keep a world-space landing marker consistent as the camera changes.",
+  "risk": "Repeat the same shot with opposite winds. Check that the preview and actual first bounce agree. Use one club and omit spin initially."
+ },
+ {
+  "id": 58,
+  "cue": 138,
+  "reads": [],
+  "name": "Super Mario Strikers",
+  "studio": "Next Level Games",
+  "year": 2006,
+  "platform": "GameCube",
+  "img": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/mario_smash_football/mario_smash_football_8.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/mario_smash_football/mario_smash_football_8.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/gamecube_4/mario_smash_football/mario_smash_football_19.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Nintendo-GameCube/Mario-Smash-Football-268335.html",
+  "jp": "https://www.nintendo.co.jp/ngc/g4qj/index.html",
+  "footage": "LongplayArchive · GameCube · NTSC per uploader",
+  "media": "https://www.youtube.com/watch?v=u_49AE139ys&t=138s",
+  "shot": "Nintendo UK · GameCube gallery",
+  "group": "Team sports",
+  "sport": "Arcade soccer / football",
+  "topic": "Team play",
+  "cam": "High angle",
+  "fit": "Extend",
+  "pair": 47,
+  "title": "Keep both passing lanes in view",
+  "loop": "Move the ball around a compact pitch and choose whether to pass or shoot.",
+  "look": "The Pipeline Central view follows the ball from above. Bright player markers and a short trail let you read a pass across a gray surface.",
+  "build": "Build a fenced three-on-three court. Make passes pick a receiver from a facing cone, and let the ball ricochet off one wall.",
+  "risk": "Stop the frame before a pass. Can a player name both options? Compare possession changes against the single-athlete view in REMATCH.",
+  "keywords": "Mario Smash Football"
+ },
+ {
+  "id": 59,
+  "cue": 31,
+  "reads": [],
+  "name": "Wii Sports",
+  "studio": "Nintendo",
+  "year": 2006,
+  "platform": "Wii",
+  "img": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/wii_13/wii_sports/wii_sports_13.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/wii_13/wii_sports/wii_sports_13.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/migration/games_7/screenshots/wii_13/wii_sports/wii_sports_1.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Wii/Wii-Sports-283971.html",
+  "jp": "https://www.nintendo.co.jp/wii/rspj/index.html",
+  "footage": "Shockwave TLS · Wii Sports · standard bowling, 2006 segment",
+  "media": "https://www.youtube.com/watch?v=Jb6gHacbuIc&t=31s",
+  "shot": "Nintendo UK · Wii gallery",
+  "group": "Golf & bowling",
+  "sport": "Bowling",
+  "topic": "Timing",
+  "cam": "Chase",
+  "fit": "Adapt",
+  "pair": 53,
+  "title": "Teach spin with the lane itself",
+  "loop": "Line up, deliver the ball and adjust the next throw using the result.",
+  "look": "In the original Wii Sports portion, the view closes in on the pins. A bold strike result punctuates the impact before the lane resets.",
+  "build": "Start with one ball, one target pin and a fixed lane. Map the left stick to start position, hold A for pace and tap a direction for hook. This tests the release without motion hardware.",
+  "risk": "Repeat three releases from the same mark. Ask the player to predict the curve before adding the full pin set. This control proposal does not test Wii gestures.",
+  "keywords": "golf tennis bowling baseball boxing arcade party games"
+ },
+ {
+  "id": 60,
+  "cue": 198,
+  "reads": [],
+  "name": "Mario Sports Mix",
+  "studio": "Square Enix",
+  "year": 2010,
+  "platform": "Wii",
+  "img": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_7/wii_mariosportsmix/Wii_MarioSportsMix_05.jpg",
+  "full": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_7/wii_mariosportsmix/Wii_MarioSportsMix_05.jpg",
+  "alt": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_7/wii_mariosportsmix/Wii_MarioSportsMix_03.jpg",
+  "url": "https://www.nintendo.com/en-gb/Games/Wii/Mario-Sports-Mix-281881.html",
+  "jp": "https://www.nintendo.co.jp/wii/rmkj/index.html",
+  "footage": "SwitchPlay Gaming · Wii · volleyball filmed off-screen",
+  "media": "https://www.youtube.com/watch?v=e7lo4jKTDkM&t=198s",
+  "shot": "Nintendo UK · Wii gallery",
+  "group": "Team sports",
+  "sport": "Volleyball, basketball, ice hockey and dodgeball",
+  "topic": "Team play",
+  "cam": "High angle",
+  "fit": "Adapt",
+  "pair": 56,
+  "title": "Make the next touch obvious",
+  "loop": "Play short team matches in several sports. The linked sequence focuses on volleyball.",
+  "look": "The off-screen Wii recording shows teams on opposite halves of a compact court. Bright color blocks and the net distinguish the two sides even from a distance.",
+  "build": "Prototype a two-on-two beach rally. Use a projected landing circle, one automated teammate and a single input that changes from set to spike with ball height.",
+  "risk": "Can a player name the next receiver before the ball crosses the net? Keep one sport and defer power-ups until the handoff reads clearly.",
+  "keywords": "arcade party games"
+ }
+];
+const routes=[
+ {
+  "name": "Last Light Ferry",
+  "label": "Start here",
+  "refs": [
+   18,
+   41,
+   32,
+   7
+  ],
+  "question": "Can you find home after dark?",
+  "idea": "Pilot a ferry through three islands. Take the long, sheltered route or cut across a shifting sandbar for one last passenger. The light fades on the way back.",
+  "look": "Use a cobalt sea, one warm lighthouse and a white wake. A sideways lean should show the wave without rolling the horizon.",
+  "controls": "Steer with the left stick, hold A for throttle and B to brake. Tap X to try the route again.",
+  "slice": "One 90-second trip, two routes, one tide change and one passenger. Use two wave functions, buoy contact and a rear camera that turns freely with the hull.",
+  "test": "Replay the same crossing at noon and dusk. Ask a fresh player to point home before a turn. Keep both gates visible through the largest swell.",
+  "avoid": "No water solver, economy or streaming. Start with an unlit sea mesh and strips of foam.",
+  "why": "Adds free steering and navigation while keeping one moving body, a readable horizon and a short replay. This is the best first experiment on the current renderer."
+ },
+ {
+  "name": "Roofline Express",
+  "label": "Closest to Spillway",
+  "refs": [
+   1,
+   31,
+   12,
+   35
+  ],
+  "question": "Can one plaza teach three lines?",
+  "idea": "Deliver a parcel across a stepped market. Run the stairs, latch onto a rail or chain a wall kick into a high shortcut. Loop back before the bell.",
+  "look": "Black ink, pale paving, one safety-orange transit line and a shadow that never vanishes behind a landing ledge.",
+  "controls": "Left stick moves, A jumps, B brakes and a shoulder button centers the camera. Snap the view when the stick is neutral.",
+  "slice": "One courtyard, two elevations, two rails and three parcels. Keep the skater, 120 Hz movement and input traces. Replace fixed progress with local X/Z motion and capsule contact.",
+  "test": "Approach a corner from both directions. The landing and its shadow must remain visible. Measure the cost of one overlapping wall and rail junction.",
+  "avoid": "No seamless city or crowd. Build a set of boxes first and test camera obstruction before adding facades.",
+  "why": "Builds on the rider and landing work. Free movement changes the collision and camera problems more than the art suggests."
+ },
+ {
+  "name": "Signal Orchard",
+  "label": "Most new systems",
+  "refs": [
+   40,
+   13,
+   20,
+   22
+  ],
+  "question": "Can a junction explain a puzzle?",
+  "idea": "Gather eight mechanical pollinators. Send them to hold a bridge or power a lift, then recall a few to open the path home.",
+  "look": "High, steady view, chunky terracotta platforms and yellow wings. Animate a cable pulse in the direction the workers will move.",
+  "controls": "Move with the left stick, tap A to send one, hold B to recall. Snap the cursor between stations.",
+  "slice": "One clearing with six waypoints, three work sites and two moving crossings. Eight helpers follow assigned slots. A simple count drives each machine.",
+  "test": "Call four helpers back midway across the bridge. Compare the worker counts and route state after a retry. Check the smallest helper on the 640 × 480 panel.",
+  "avoid": "No general pathfinding, large colony or dynamic world mesh. Start with eight agents and a graph.",
+  "why": "The fixed camera keeps costs predictable. It is a strong way to learn group behavior, state machines and puzzle feedback."
+ },
+ {
+  "name": "Second Shift",
+  "label": "Biggest technical leap",
+  "refs": [
+   42,
+   17,
+   16,
+   37
+  ],
+  "question": "Can a tiny world turn beneath you?",
+  "idea": "Repair three lights on a rotating weather station. Every cycle, a second station passes overhead and a short transfer window opens.",
+  "look": "Two curved silhouettes in a dark sky. A continuously lit horizon stripe and one warm landing circle keep the player oriented.",
+  "controls": "Use the stick relative to the local surface. A jumps, hold B to anchor, shoulder button to recenter.",
+  "slice": "One sphere, one scripted transfer and one moving target. Store a tangent frame, a stable up vector and a clock phase. Build a gray model before art.",
+  "test": "Cross a pole in both directions and jump during the transfer. Stop if a held direction reverses, the camera rolls abruptly or the landing leaves the screen.",
+  "avoid": "No free orbital solver or arbitrary portals. GPU throughput cannot repair an unstable camera.",
+  "why": "A deliberate stretch. Prototype the camera and movement in isolation, with the same deterministic inputs on both devices."
+ }
+];
+const readings=[
+ [
+  "Building a tiny open world",
+  "https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/",
+  7
+ ],
+ [
+  "How Shedworks refined Sable for readability",
+  "https://www.gamedeveloper.com/marketing/how-shedworks-refined-the-art-of-sable-in-pursuit-of-readability",
+  8
+ ],
+ [
+  "Designing downhill trails",
+  "https://blog.playstation.com/archive/2019/10/02/conquer-demanding-biking-trails-in-arcade-racer-lonely-mountains-downhill-out-this-month-on-ps4",
+  3
+ ],
+ [
+  "Changing a scene with photographs",
+  "https://blog.playstation.com/2023/07/18/reshape-reality-with-your-perspective-in-viewfinder-out-today/",
+  16
+ ],
+ [
+  "Character art guide",
+  "https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935",
+  30
+ ],
+ [
+  "Targeting and attention",
+  "https://iwataasks.nintendo.com/interviews/3ds/zelda-ocarina-of-time/1/2/",
+  37
+ ],
+ [
+  "Camera and gravity",
+  "https://iwataasks.nintendo.com/interviews/wii/supermariogalaxy2/1/3/",
+  42
+ ],
+ [
+  "Proceduralism in Tiny Glade",
+  "https://80.lv/articles/exclusive-tiny-glade-developers-discuss-bevy-proceduralism-publishers-cozy-games",
+  22
+ ],
+ [
+  "Sparking curiosity in Outer Wilds",
+  "https://www.gdcvault.com/play/1027008",
+  17
+ ],
+ [
+  "How COCOON fits its worlds together",
+  "https://www.pushsquare.com/features/interview-how-cocoon-melds-many-worlds-into-one-promising-game",
+  13
+ ],
+ [
+  "Anime in 3D · the earlier Xrd",
+  "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
+  27
+ ],
+ [
+  "An angle change in art of rally",
+  "https://www.jalopnik.com/how-a-small-change-in-camera-angle-completely-transform-1849152549/",
+  4
+ ],
+ [
+  "The creator’s one-bit mystery",
+  "https://dukope.itch.io/return-of-the-obra-dinn",
+  15
+ ],
+ [
+  "UNO Q graphics · Arduino datasheet, p.20",
+  "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=20",
+  0
+ ],
+ [
+  "SDL2 · testing OpenGL ES profiles",
+  "https://wiki.libsdl.org/SDL2/SDL_HINT_OPENGL_ES_DRIVER",
+  0
+ ]
+];
+const $=id=>document.getElementById(id), rec=id=>rows[Number(id)-1], two=n=>String(n).padStart(2,'0'),stamp=s=>two(Math.floor(s/60))+':'+two(s%60);
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const attr=s=>escape(s), link=(url,text,cls='')=>'<a class="'+cls+'" href="'+attr(url)+'" target="_blank" rel="noopener noreferrer">'+escape(text)+' ↗</a>';
+const book='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5z"/></svg>';
+const storeKey='spillway-study-saved-v1', saved=new Set();
+try{for(const id of JSON.parse(localStorage.getItem(storeKey)||'[]')) if(rec(id)) saved.add(Number(id))}catch{}
+const tabdefs=[['All',r=>true],['Steam charts',r=>r.top||r.players],['Indie',r=>r.indie],['Nintendo',r=>!!r.jp],['Sports',r=>!!r.group],['Saved',r=>saved.has(r.id)]];
+const order=[43,3,7,40,32,47,1,22,18,41,31,13,35,4,8,9,12,2,5,36,33,34,6,14,37,39,23,15,38,27,25,26,28,11,17,42,16,10,20,19,21,24,29,30,44,45,46,48,49,50,51,52,53,54,55,56,57,58,59,60];
+const sportOrder=[43,3,46,47,58,49,56,51,54,59,53,52,44,45,55,48,60,50,57,1,35,6,32,4,5,33,36];
+const groups=['All sports','Bikes & boards','Team sports','Racket sports','Golf & bowling','Racing'];
+const hashes=['sports','bikes','team','rackets','golf','racing'];
+let group=0;
+
+let tab=0, concept=0, last=[], views=[], controller=null, blob=null;
+function img(r,lazy=true,alt=false){
+ const src=alt?r.alt:r.img;
+ return '<img '+(lazy?'loading="lazy" ':'')+'decoding="async" referrerpolicy="no-referrer" src="'+attr(src)+'" alt="'+attr(r.name+' · '+r.shot)+'" data-fallback="'+attr(alt?r.img:r.alt)+'">';
+}
+document.addEventListener('error',e=>{const x=e.target;if(x.tagName==='IMG'){if(x.dataset.fallback){let next=x.dataset.fallback;delete x.dataset.fallback;x.src=next}else{x.hidden=true}}},true);
+function setRoute(i){
+ concept=i;let route=routes[i];
+ $('pitch').innerHTML='<div class="pitch"><div class="mono">0'+(i+1)+' &nbsp; / &nbsp; '+route.label+'</div><h2>'+route.name+'</h2><p>'+route.idea+'</p><button class="inverse" data-plan="'+i+'">Explore this prototype <span>→</span></button></div><div class="twoup">'+route.refs.slice(0,2).map(id=>{let r=rec(id);return '<button class="art" data-game="'+id+'"><span class="fallback">'+r.platform+'</span>'+img(r,false)+'<span class="artlabel"><small>Study '+two(id)+'</small>'+escape(r.name)+' ↗</span></button>'}).join('')+'</div>';
+ $('routebar').innerHTML=routes.map((o,j)=>'<button data-route="'+j+'" aria-pressed="'+(j===i)+'"><span>0'+(j+1)+'</span>'+o.name+'</button>').join('')
+}
+function fill(id,caption){
+ const options=Array.from(new Set(rows.map(r=>r[id])));
+ $(id).innerHTML='<option value="">'+caption+'</option>'+options.map(v=>'<option>'+escape(v)+'</option>').join('')
+}
+function saveBtn(r){
+ let yes=saved.has(r.id);return '<button class="save" aria-label="'+(yes?'Remove ':'Save ')+attr(r.name)+'" title="'+(yes?'Remove from saved':'Save to compare')+'" data-save="'+r.id+'" aria-pressed="'+yes+'">'+book.replace('<svg ','<svg fill="'+(yes?'currentColor':'none')+'" ')+'</button>'
+}
+function rank(r){return [r.top?'Revenue #'+r.top:'',r.players?'Players #'+r.players:''].filter(Boolean).join(' · ')}
+function entry(r) {
+ return '<article class="entry"><div class="cover"><button class="still" data-game="'+r.id+'" aria-label="Study '+attr(r.name)+'"><span class="fallback">'+escape(r.name)+'</span>'+img(r)+'<span class="number mono">'+two(r.id)+' / '+r.platform+'</span><span class="play">▶ &nbsp;'+stamp(r.cue)+'</span></button>'+saveBtn(r)+'</div><div class="meta"><span>'+escape(r.group&&tab===4?r.group:r.topic)+' / '+r.cam+'</span><span class="'+r.fit.toLowerCase()+'">'+r.fit+'</span></div><h3><button data-game="'+r.id+'">'+escape(r.name)+'</button></h3><p class="hook">'+escape(r.title)+'</p><div class="foot"><button data-game="'+r.id+'">Study →</button>'+link(r.jp?r.media:r.url,r.jp?(r.id===55?'Trailer':'Playthrough'):'Steam')+'<span class="sep">'+(rank(r)||r.year)+'</span></div></article>'
+}
+function render(){
+ const term=$('q').value.toLowerCase().trim().split(/\s+/);
+ $('sportpanel').hidden=tab!==4;
+ if(tab===4)$('sportgroups').innerHTML=groups.map((g,i)=>'<button data-group="'+i+'" aria-pressed="'+(i===group)+'">'+escape(g)+' '+rows.filter(r=>r.group&&(!i||r.group===g)).length+'</button>').join('');
+ let result=(tab===4?sportOrder:order).map(rec).filter(r=>tabdefs[tab][1](r)&&(!group||tab!==4||r.group===groups[group])&&['cam','topic','fit'].every(k=>!$(k).value||r[k]===$(k).value)&&term.every(t=>[r.name,r.studio,r.title,r.platform,r.loop,r.build,r.risk,r.look,r.year,r.topic,r.cam,r.fit,r.sport,r.group,r.keywords,r.cam==='Chase'?'third person third-person trailing camera':''].join(' ').toLowerCase().includes(t)));
+ const sort=$('order').value;
+ if(sort==='az')result.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort==='top'||sort==='players'||sort==='year')result.sort((a,b)=>(a[sort]||9999)-(b[sort]||9999));
+ last=result.map(r=>r.id);
+ $('tabs').innerHTML=tabdefs.map(([key,test],i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+key+' '+rows.filter(test).length+'</button>').join('');
+ $('count').textContent=result.length+' / '+rows.length;
+ $('grid').innerHTML=result.map(entry).join('')||'<div class="empty"><h3>'+(tab===5&&!saved.size?'Save games with the bookmark on each image.':'No studies match those filters.')+'</h3><button class="soft" data-tab="0" style="margin-top:16px">Show all games</button></div>';
+ $('dock').hidden=!saved.size;
+ $('savecount').textContent=saved.size+' saved';
+ $('savednum').textContent=saved.size;
+ $('review').textContent=saved.size>1?'Compare':'View saved';
+}
+function toggleSave(id){if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}catch{}render()}
+function reset(i=0,g=0){tab=i;group=g;for(const k of ['topic','cam','fit','q'])$(k).value='';$('order').value='edit';render()}
+const paragraph=(h,t)=>'<div class="topic"><h4>'+escape(h)+'</h4><p>'+escape(t)+'</p></div>';
+function related(r){return '<button class="related" data-game="'+r.id+'">'+img(r)+'<span>'+escape(r.name)+'<em>'+escape(r.title)+'</em></span>→</button>'}
+function stop(){if(controller)controller.abort();controller=null;if(blob)URL.revokeObjectURL(blob);blob=null;const v=$('clip');if(v){v.pause();v.removeAttribute('src');v.load()}}
+function show(kind,index,replace=false){
+ if(!replace)views.push([kind,index]);
+ if(kind!=='game'&&location.hash.startsWith('#game-'))syncHash();
+ stop();let html='',label='';
+ $('back').textContent=views.length>1?'← Back':'← Catalog';
+ if(kind==='plan'){
+  const p=routes[index];label='Prototype 0'+(index+1)+' / 04';
+  html='<h2>'+p.name+'</h2><p class="introtext">'+p.question+' '+p.idea+'</p><div class="rows"><div>'+paragraph('Visual direction',p.look)+paragraph('First playable build',p.slice)+paragraph('Joy-Con proposal',p.controls)+paragraph('Stop here first',p.avoid)+'</div><div>'+paragraph('Why try it',p.why)+paragraph('First playtest',p.test)+'<h3>Open the studies</h3>'+p.refs.map(id=>related(rec(id))).join('')+'</div></div>'
+ }else if(kind==='game'){
+  const r=rec(index),time=stamp(r.cue),permalink='#game-'+r.id;
+  label='Study '+two(r.id)+' / '+r.platform+' · '+r.year;
+  html='<div class="between"><h2>'+escape(r.name)+'</h2><button class="soft" data-save="'+r.id+'">'+(saved.has(r.id)?'✓ Saved':'＋ Save')+'</button></div><p class="sub">'+escape(r.studio)+' &nbsp; / &nbsp; '+escape(r.sport||r.topic)+' &nbsp; / &nbsp; '+r.cam+(r.ea?' · Early Access':'')+(rank(r)?' &nbsp; / &nbsp; '+rank(r):'')+'</p>';
+  html+='<div class="detailgrid"><div><div class="media" id="media"><a rel="noopener noreferrer" target="_blank" href="'+attr(r.full)+'">'+img(r,false)+'</a></div><div class="actions">'+(r.jp?link(r.media,'Watch at '+time,'cta'):'<button class="cta" data-play="'+r.id+'">▶ &nbsp; Preview '+time+'</button>')+link(r.url,r.jp?'Nintendo UK':'Steam','soft')+'</div>';
+  html+='<p class="fine" id="message">'+(r.jp?'YouTube · '+time+' · ':'Steam trailer · '+time+' · ')+escape(r.footage)+'</p><p class="fine">'+escape(r.shot)+' · '+link(r.full,'Image 1')+' / '+link(r.alt,'Image 2')+'</p>'+(r.jp?link(r.jp,'Nintendo Japan archive','ink'):'')+(r.id===6?'<p class="fine">Legacy Steam listing. The player rank includes previous owners.</p>':'')+r.reads.map(s=>'<p style="margin-top:12px">'+link(s[1],s[0],'ink')+'</p>').join('')+'</div><div>'+paragraph('What the player does',r.loop)+paragraph('Look for this',r.look)+paragraph('Mojo experiment · '+r.fit,r.build)+paragraph('Risk and test',r.risk)+'</div></div>';
+  html+='<div class="rule"></div><h4>Compare with</h4>'+related(rec(r.pair))+'<div class="between"><button class="soft" data-compare="'+r.id+','+r.pair+'">See both studies</button><button class="soft" data-next="'+r.id+'">Next game →</button></div>';
+  if(r.id===3)html+='<div class="rule"></div><h4>Same sport, different camera</h4>'+related(rec(43))+'<button class="soft" data-compare="43,3">Compare bikes →</button>';
+  history.replaceState(null,'',permalink)
+ }else{
+  label=kind==='saved'?'My list':'Pair study';
+  const ids=kind==='saved'?[...saved]:index;
+  html='<h2>'+ids.length+' '+(ids.length===1?'study':'studies')+'</h2><div class="rows">'+ids.map(id=>{const r=rec(id);return '<div class="cell"><div class="between"><h3><button data-game="'+id+'">'+escape(r.name)+' ↗</button></h3><button data-save="'+id+'" class="badge">'+(saved.has(id)?'Remove':'＋ Save')+'</button></div><button style="width:100%" data-game="'+id+'">'+img(r)+'</button>'+paragraph(r.cam+' / '+r.fit,r.loop)+paragraph('Visual cue',r.look)+paragraph('Prototype',r.build)+paragraph('Risk and test',r.risk)+link(r.jp?r.media:r.url,r.jp?(r.id===55?'Trailer':'Playthrough'):'Steam','ink')+'</div>'}).join('')+'</div>';
+ }
+ $('sheet').innerHTML=html;$('dialogindex').textContent=label;if(!$('viewer').open)$('viewer').showModal();$('viewer').scrollTop=0;$('close').focus({preventScroll:true});
+}
+function closeView(){if($('viewer').open)$('viewer').close()}
+function next(id){let a=last.includes(id)&&last.length>1?last:order;show('game',a[(a.indexOf(id)+1)%a.length])}
+function showError(r){$('message').textContent='Preview unavailable. Open Steam and select “'+r.footage+'” at '+stamp(r.cue)+'.'}
+async function preview(id){
+ stop();const r=rec(id),wrap=$('media');controller=new AbortController();const signal=controller.signal;
+ const el=document.createElement('video');el.id='clip';el.muted=true;el.controls=true;el.playsInline=true;el.setAttribute('aria-label',r.name+' silent trailer preview');el.poster=r.img;
+ const loading=document.createElement('span');loading.className='loading';loading.textContent='Loading footage…';wrap.replaceChildren(el,loading);
+ const fail=()=>{if(signal.aborted)return;loading.remove();showError(r);wrap.innerHTML='<a target="_blank" rel="noopener" href="'+attr(r.full)+'">'+img(r,false)+'</a>'};
+ el.addEventListener('error',fail,{once:true});el.onloadeddata=()=>loading.remove();
+ try{
+  const mime='video/mp4; codecs="'+r.codec+'"';
+  if(el.canPlayType('application/vnd.apple.mpegurl') && (!window.chrome || !window.MediaSource || !MediaSource.isTypeSupported(mime))){
+   el.onloadedmetadata=()=>{el.currentTime=r.cue};
+   el.ontimeupdate=()=>{if(el.currentTime>=r.cue+11)el.pause()};
+   el.src=r.media
+  }else if(window.MediaSource && MediaSource.isTypeSupported(mime)){
+   const src=new MediaSource();
+   const opened=new Promise(resolve=>src.addEventListener('sourceopen',resolve,{once:true}));
+   blob=URL.createObjectURL(src);el.src=blob;
+   const [base,...paths]=r.clip;
+   const get=async file=>{const response=await fetch(new URL(file,r.stream),{credentials:'omit',signal});if(!response.ok)throw Error('Unavailable');return response.arrayBuffer()};
+   const files=Promise.all(paths.map(get));await opened;if(signal.aborted)return;
+   const buf=src.addSourceBuffer(mime);buf.timestampOffset=-base;
+   const parts=await files;
+   for (const part of parts){
+    if(signal.aborted)return;
+    await new Promise((resolve,reject)=>{buf.addEventListener('updateend',resolve,{once:true});buf.addEventListener('error',reject,{once:true});buf.appendBuffer(part)});
+   }
+   if(signal.aborted)return;src.endOfStream();el.currentTime=Math.max(0,r.cue-base);
+  }else{fail();return}
+  el.play().catch(()=>loading.remove())
+ }catch(e){fail()}
+}
+$('viewer').onclose=()=>{stop();views=[];$('sheet').innerHTML='';if(location.hash.startsWith('#game-'))syncHash()};
+$('viewer').onclick=e=>{if(e.target===$('viewer')){let rect=e.target.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeView()}};
+$('back').onclick=()=>{if(views.length<=1)return closeView();views.pop();show(...views.at(-1),true)};
+$('close').onclick=closeView;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const t=b.dataset;
+ if(t.game)show('game',+t.game);if(t.route)setRoute(+t.route);if(t.plan)show('plan',+t.plan);if(t.tab!==undefined){reset(+t.tab);syncHash()}
+ if(t.group!==undefined){reset(4,+t.group);syncHash()}
+ if(t.save){toggleSave(+t.save);if(views.length){if(!saved.size&&views.at(-1)[0]==='saved')closeView();else if(views.at(-1)[0]==='game')b.textContent=saved.has(+t.save)?'✓ Saved':'＋ Save';else show(...views.at(-1),true)}}
+ if(t.compare)show('compare',t.compare.split(',').map(Number));
+ if(t.next)next(+t.next);if(t.play)preview(+t.play);
+});
+$('review').onclick=()=>show('saved',0);
+function syncHash(){
+ const section=tab===4?hashes[group]:['catalog','steam','indie','nintendo','sports','saved'][tab];
+ history.replaceState(null,'','#'+section)
+}
+$('savedtop').onclick=()=>{reset(5);syncHash();$('catalog').scrollIntoView()};
+$('sportjump').onclick=()=>{reset(4);syncHash();$('catalog').scrollIntoView()};
+$('export').onclick=()=>{
+ let text='# My 3D references\n\n'+[...saved].map(id=>{const r=rec(id);return '## ['+r.name+']('+r.url+')\n\n'+r.title+' · '+r.fit+'\n\n'+r.look+'\n\n'+r.build+'\n\n'+r.risk+'\n\n'+stamp(r.cue)+' · '+(r.jp?'[Watch]('+r.media+')':'Steam trailer · '+r.footage+(r.id===43?' · [SwitchStars](https://www.youtube.com/watch?v=91y80kzg-tE&t=17s)':''))+' · [Still]('+r.full+')'}).join('\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown'}));a.download='mojo-shortlist.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),900)
+};
+for(const [id,name] of [['cam','Any camera'],['fit','Any scope'],['topic','All mechanics']])fill(id,name);
+for(const k of ['cam','fit','topic','order'])$(k).onchange=render;
+$('q').oninput=render;$('clear').onclick=()=>{reset();syncHash()};
+$('ranks').innerHTML='<table><thead><tr><th>Game</th><th>Global revenue</th><th>Current players rank</th><th>Playing then</th></tr></thead><tbody>'+rows.filter(tabdefs[1][1]).sort((a,b)=>(a.top||999)-(b.top||999)||(a.players||999)-(b.players||999)).map(r=>'<tr><td><button data-game="'+r.id+'">'+escape(r.name)+'</button></td><td>'+(r.top?'#'+r.top:'—')+'</td><td>'+(r.players?'#'+r.players:'—')+'</td><td>'+(r.pop||'—')+'</td></tr>').join('')+'</tbody></table>';
+$('reading').innerHTML='<p>Start with a fixed-step Mac prototype and a recorded input trace. If the board misses its target, profile the expensive view first. A GPU experiment is most useful when pixel shading or geometry is the bottleneck. Test a textured, depth-tested scene under a real graphics context on each device. The existing OpenGL presenter does not prove that path. A separate GPU test should compare a textured slope, two overlapping meshes and a moving silhouette on the Mac and UNO Q at identical camera positions.</p><ul class="linklist">'+readings.map(s=>'<li>'+link(s[1],s[0])+'</li>').join('')+'</ul>';
+setRoute(0);render();
+const part=location.hash.slice(1),index=hashes.indexOf(part);
+const initial=index>=0?4:{steam:1,indie:2,nintendo:3,saved:5}[part];
+if(initial){reset(initial,Math.max(0,index));requestAnimationFrame(()=>$('catalog').scrollIntoView({behavior:'instant'}))}
+if(location.hash==='#charts')$('charts').open=true;
+if(location.hash.startsWith('#game-')){const id=Number(location.hash.slice(6));if(rec(id))show('game',id)}
+</script></body></html>

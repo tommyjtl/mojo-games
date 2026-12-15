@@ -1,0 +1,11 @@
+phase,work,until_exclusive_PST,updates,tool_calls,returned_images,fresh_input,cached_input,output,over_272k,standard_api_proxy_usd
+1,Study and constraints,21:30:32,13,13,9,74952,576895,4018,0,0.991094
+2,Initial physics submission,21:33:15,3,3,0,6616,228043,7794,0,0.455905
+3,Repair through graybox,21:34:32,7,7,5,14287,603958,2480,0,0.455079
+4,Environment and first live build,21:42:18,17,17,24,36250,1961148,19872,0,1.869339
+5,"Motion, input and validation",21:53:02,47,47,18,73975,7998690,21021,0,4.632116
+6,"New opening, Auto and Mac delivery",22:04:53,46,42,35,67924,11235741,24535,3,6.37165
+7,"Board, pedal and parity checks",22:12:12,18,18,2,35503,5300926,5693,18,5.150369
+8,Initial installation and measurement,22:15:51,21,21,6,22459,6674144,5877,21,6.051279
+9,Parallel renderer and retest,22:19:19,13,13,0,10938,4390247,5754,13,4.032446
+10,Final installation and record,22:21:46,12,11,3,8282,4138268,3363,12,3.644906
