@@ -1,0 +1,47 @@
+route market ticks 12953
+tick 12953 age 12953 xz 96.184814 105.25891 yaw 0.000231583 heading 0.00023158253 arm 6.8999505 m 257.06476 steps 196 paused False
+mode 2 car 96.55478 105.419 yaw 0.00023158253 v 0.0 wheel -2.5959053 m 240.5152 hits 0 door 0.0 side -1.0 seat 1.0
+traffic 12953 yield 1355 blocked 1175 queue 990 safety 0
+lane 190.68901 1.7500324 6.4 0
+lane 125.40629 1.7500296 6.7000003 0
+lane 298.25 137.50168 6.55 0
+lane -1.7500064 98.68661 7.7 0
+guest 205.0 185.32999 5
+guest 95.0 95.200005 5
+guest 261.61978 175.0 2
+guest 305.2 65.13388 1
+guest 257.57593 190.4 2
+guest 17.833454 5.0 2
+rolling 2307 mean moving cars 3.7282484 people 4.602177 nearest walker centre 5.55
+yield 1693 released 2174 queue_start 2597 longest 928 resumed 3759
+route quay ticks 4818
+tick 4818 age 4818 xz 14.171394 2.2064018 yaw -1.5758921 heading -1.5758929 arm 6.9 m 3.898984 steps 5 paused False
+mode 2 car 14.329507 1.8355912 yaw -1.5758929 v 0.0 wheel 2.3954759 m 515.6522 hits 0 door 0.0 side -1.0 seat 1.0
+traffic 4818 yield 650 blocked 0 queue 0 safety 0
+lane 74.03697 178.25002 6.4 0
+lane 86.204865 178.25002 6.443203 2
+lane 101.79718 174.49257 6.55 0
+lane 301.75 119.99665 7.7 0
+guest 205.0 174.93 2
+guest 95.0 84.8 2
+guest 269.16446 175.0 1
+guest 305.2 156.66412 1
+guest 213.39122 190.4 0
+guest 92.902 5.0 1
+rolling 4119 mean moving cars 3.8650892 people 4.6444583 nearest walker centre 3.525787
+route tour ticks 9664
+tick 9664 age 9664 xz 270.2444 180.81634 yaw 1.5657094 heading 1.5657085 arm 6.9 m 3.898984 steps 5 paused False
+mode 2 car 270.08627 181.18715 yaw 1.5657085 v 0.0 wheel 2.2887778 m 970.73267 hits 0 door 0.0 side -1.0 seat 1.0
+traffic 9664 yield 650 blocked 0 queue 0 safety 0
+lane 15.238199 1.7500247 6.4 0
+lane 3.2288246 2.8596187 6.548282 2
+lane 285.4483 91.75003 6.55 0
+lane 110.74717 -1.7499709 7.7 0
+guest 205.0 180.71175 3
+guest 95.0 84.8 4
+guest 218.04199 175.0 2
+guest 305.2 102.14617 1
+guest 256.66537 190.4 1
+guest 33.539646 5.0 1
+rolling 7783 mean moving cars 3.93274 people 4.6015105 nearest walker centre 3.525787
+PASS seed 417, 4 cars, 6 walkers, queue, both routes, persistent wagon, U-turn, continuity and replay

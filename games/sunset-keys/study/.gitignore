@@ -1,0 +1,3 @@
+# Local study excerpts only. Never package reference footage with the game.
+/media/
+__pycache__/

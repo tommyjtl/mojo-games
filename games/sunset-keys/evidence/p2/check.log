@@ -1,0 +1,9 @@
+tick 324 owner 0 to 1
+tick 515 owner 1 to 2
+tick 4119 owner 2 to 3
+tick 4310 owner 3 to 0
+tick 4819 owner 0 to 1
+tick 5010 owner 1 to 2
+mode 2 car 68.688385 88.19984 yaw -1.5708076 v 0.0 wheel -1.467116 m 372.3686 hits 0 door 0.0 side 1.0 seat 1.0
+quadrants 15 forward_reverse_ticks 3032 128
+PASS held action and throttle, paused entry, focus on exit, 4 wall combinations, low speed contact

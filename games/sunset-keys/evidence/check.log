@@ -1,0 +1,7 @@
+tick 7580 age 7580 xz 90.76793 85.72827 yaw 2.3561828 heading 2.3561828 arm 4.25 m 212.55391 steps 171 paused False
+orbit_rad 6.283147 min_arm 2.0400055 min_eye_gap 0.20999786 max_pitch_delta 0.012986511 at 4119 max_retraction 0.04660225
+walk_ticks_out_back 291 285 slide_ticks 0
+tick 1751 age 1751 xz 91.62748 85.55327 yaw 2.3561907 heading 2.3561907 arm 4.2500076 m 23.305594 steps 18 paused False
+orbit_rad 6.283147 min_arm 0.25001484 min_eye_gap 0.20999908 max_pitch_delta 0.025153935 at 736 max_retraction 0.054424286
+walk_ticks_out_back 0 0 slide_ticks 111
+PASS tapes x2, camera, collision, focus, restart, planted stride, seawall

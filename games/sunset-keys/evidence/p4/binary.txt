@@ -1,0 +1,6 @@
+build/host/sunset-keys: Mach-O 64-bit executable arm64
+build/host/sunset-keys:
+	@rpath/libKGENCompilerRTShared.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+1d7f128e536c4556663c1f4481bbb0a3060b45a94ca85a55bf02974e769271be  build/host/sunset-keys

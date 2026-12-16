@@ -1,0 +1,23 @@
+tick 240 age 240 xz 289.8259 190.08 yaw -2.44 heading -1.5707964 arm 3.7 m 3.139522 steps 4 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden False
+tick 280 age 280 xz 289.7886 190.08 yaw -2.44 heading -2.44 arm 3.7 m 3.1768146 steps 4 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden False
+tick 664 age 664 xz 289.7886 190.08 yaw -2.5198915 heading -2.44 arm 3.5859132 m 3.1768146 steps 4 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden False
+tick 714 age 714 xz 289.7886 190.08 yaw -2.440011 heading -2.44 arm 3.6891696 m 3.1768146 steps 4 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden False
+traffic 714 yield 0 blocked 0 queue 0 safety 0
+lane 255.77004 178.25 6.4 0
+lane 298.25 166.63637 6.7000003 0
+lane 298.25 150.73378 6.55 0
+lane 132.16254 181.75 7.7 0
+guest 205.0 174.93 0
+guest 95.0 89.186 0
+guest 255.45938 175.0 0
+guest 305.2 146.02945 0
+guest 261.61035 190.4 0
+guest 43.746246 5.0 0

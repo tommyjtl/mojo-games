@@ -1,0 +1,7 @@
+SDL window ready, audio device 2
+tick 7580 age 7580 xz 90.76793 85.72827 yaw 2.3561828 heading 2.3561828 arm 4.25 m 212.55391 steps 171 paused False
+audio_samples 3032000 active 820800 empty_polls 0 remaining 3360 elapsed_clamps 0
+frames 3790 interval_samples 3790 seconds 63.17234345828183 fps 59.99460828143672 p95_ms 20.118749933317304 max_ms 53.63354180008173 over_33ms 3
+metal
+cocoa
+coreaudio

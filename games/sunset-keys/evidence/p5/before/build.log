@@ -1,0 +1,18 @@
+9100c6c8d18488714ca07d368884a59f2b82a1f6
+PASS clean local checkout before game overlay
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+arm64
+Apple M3 Max
+Mojo 1.2.0 (2016d0cd)
+2.32.10
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+ld: warning: object file (/private/var/folders/pb/zdfzhr050zz33l3kfynhghnh0000gn/T/mojo_archive-c71b60a.a) was built for newer 'macOS' version (27.3) than being linked (27.2)
+build/host/sunset-keys: Mach-O 64-bit executable arm64
+build/host/sunset-keys:
+	@rpath/libKGENCompilerRTShared.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+65a30d33f1344be1ecff4a676e20ee82e1d60d2d7352c32521be2fed8380769b  build/host/sunset-keys
+PASS app matches binary

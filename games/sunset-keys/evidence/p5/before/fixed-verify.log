@@ -1,0 +1,23 @@
+Scratch directory /var/folders/pb/zdfzhr050zz33l3kfynhghnh0000gn/T//sunset-verify.hUhXM7
+PASS phase checks 1 through 4 and both regenerated P1 inputs
+PASS twice + log corner
+PASS twice + log field
+PASS twice + log route
+PASS twice + log side
+PASS twice + log street
+PASS twice p2/initial
+PASS twice + log p2/lap
+PASS twice p2/wheels
+PASS twice p2/window
+PASS twice + log p3/drive60
+PASS twice + log p3/market
+PASS twice + log p3/market1
+PASS twice + log p3/quay
+PASS twice + log p3/tour
+PASS twice + log p3/window
+PASS twice + log p4/deliver
+PASS twice p4/first-booth
+PASS twice + log p4/foot
+PASS twice + log p4/look
+PASS twice + log p4/pass
+/var/folders/pb/zdfzhr050zz33l3kfynhghnh0000gn/T//sunset-verify.hUhXM7/a games/sunset-keys/evidence/p4/retry.log differ: char 2847, line 37

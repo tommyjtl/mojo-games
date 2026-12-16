@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunset Keys · Visual study</title>
+<style>
+:root{font:16px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--ink:#142f3e;--paper:#fff8e9;--sea:#066765;--rust:#a13b28;--thin:#cdd1bf;--fire:#fa6744;--gold:#ffbd53;--mono:ui-monospace,Menlo,monospace;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}body{border-top:6px solid var(--fire)}.page{max-width:1390px;padding:0 4.5% 45px;margin:auto}button,select{font:inherit;cursor:pointer;color:inherit}a{color:var(--sea);text-underline-offset:3px;font-weight:600}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e78000;outline-offset:3px}button:hover,a:hover{color:var(--rust)}a,button{touch-action:manipulation}
+.row,nav,.navlinks,.actions,.brand,.keys,.controlbar,.strips,.item,.chapterhead,.poster,.credit{display:flex;align-items:center;gap:14px}.row,nav,.controlbar,.chapterhead,.credit{justify-content:space-between}
+nav{padding:18px 0;border-bottom:1px solid var(--thin)}.logo{width:47px;height:32px}.tag,.stamp,small,.brand,.code{font:650 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}.navlinks a,footer a,.credit a{font-size:13px}.navlinks a{color:var(--ink);text-decoration:none}.navlinks{gap:24px}.navlinks a:hover{text-decoration:underline}.brand{font-size:12px;gap:9px}
+.hero{padding:24px 0 25px;align-items:end}h1{font-size:clamp(56px,6.4vw,94px);font-weight:900;line-height:.98;letter-spacing:-.075em}h1 i{color:#d74929;font-style:normal}h2{font-size:clamp(27px,2.75vw,44px);letter-spacing:-.047em;line-height:1.1}h3{font-size:20px;letter-spacing:-.03em;line-height:1.18}.hero p{margin-top:10px;color:#425861;font-size:16px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;font-size:14px;line-height:1.25;font-weight:650;border-radius:7px;background:var(--ink);color:white;text-decoration:none;white-space:nowrap}.btn:hover{color:var(--gold)}.btn svg{width:12px}.hero .actions{flex-direction:column;gap:7px;align-items:end}.actions .tag{font-size:10px}.tag,.code{color:var(--sea)}.tag{margin-bottom:6px}
+.study{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(330px,1fr);gap:clamp(21px,3vw,43px);align-items:start}.playcol,.rail{min-width:0}
+.view{background:var(--ink);overflow:hidden;border-radius:10px;position:relative;color:#fff9ea}
+video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#102834}.controlbar{padding:11px 15px;gap:8px}.controlbar .stamp{color:#b6e8df}.controlbar button,.controlbar select{font-size:13px;color:#fff8eb;border-radius:4px}.controlbar button:hover{color:var(--gold)}select{border:1px solid #67808a;padding:4px 6px;background:var(--ink)}.keys{gap:12px}.keys button{font-weight:bold;min-height:28px}.keys [aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:4px}.keys [disabled]{opacity:.55;cursor:default}
+.rail{border-top:2px solid var(--ink)}.chapterhead{padding:13px 0}.chapterhead span{color:var(--sea)}.item{border-top:1px solid var(--thin);text-align:left;width:100%;min-height:67px;padding:9px 4px;gap:11px}.item .thumb{display:block;width:76px;flex:none;background:#b4ded4;border-radius:4px;aspect-ratio:16/9;overflow:hidden}.thumb img,.poster img{width:100%;height:100%;object-fit:cover;display:block}.item small{display:block;font-size:10px;letter-spacing:.03em;color:#527078;margin-top:3px}.item .num{font:600 11px var(--mono);min-width:17px;text-align:center}.item b{display:block;font-size:14px;line-height:1.21}.item[aria-current=true]{background:#fbe2c5;box-shadow:inset 4px 0 var(--fire);padding-left:9px}.item:hover{background:#feeeda}.railfoot{font-size:12px;margin:10px 0;color:#425861}.rail .navlist{border-bottom:1px solid var(--thin)}
+.credit{margin:20px 0 5px;gap:8px;flex-wrap:wrap}.credit .tag{margin:0}.caption{margin:8px 0 16px;color:#384f5d;max-width:72ch}.strips{gap:10px;align-items:start}.still{flex:1;min-width:0}.poster{aspect-ratio:16/9;overflow:hidden;border-radius:5px;width:100%;background:#ecdcc6;position:relative}.poster:hover{box-shadow:0 0 0 3px var(--fire)}.poster .stamp{position:absolute;bottom:5px;left:5px;background:#0f283add;padding:3px 6px;border-radius:3px;color:#fff;letter-spacing:0}.full{font-size:12px;padding:5px 0;display:block}.task{background:#dfecdc;border-left:4px solid var(--sea);padding:13px 17px;margin:14px 0 0;font-size:15px}.task .tag{margin:0 0 3px}.map{margin-top:34px;border-top:2px solid var(--ink);padding-top:29px;display:grid;grid-template-columns:1.6fr 1fr;gap:4%;align-items:center}.map img{display:block;width:100%;height:auto;border-radius:7px}.map h2{margin-bottom:13px}.map p{margin:0 0 13px}.map .tag{margin-bottom:8px}.map .routes{border-top:1px solid var(--thin);padding-top:12px}.coast{color:#1f6595}.market{color:var(--rust)}
+footer{border-top:1px solid var(--thin);margin-top:32px;padding-top:17px;font-size:13px;color:#425861}.missing{padding:27px;color:white}.missing a{color:var(--gold)}.missing p{margin:12px 0}.missing h3{color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:1000px){.page{padding:0 3.3% 30px}.study{grid-template-columns:minmax(0,1fr) 302px;gap:22px}.item{gap:8px}.item .thumb{width:62px}.item small{font-size:9px}.item b{font-size:13px}.map{grid-template-columns:1.25fr 1fr}.map p{font-size:15px}.hero p{max-width:50ch}}
+@media(max-width:810px){.study,.map{grid-template-columns:1fr;gap:24px}.navlinks{gap:15px}.map img{max-height:540px;object-fit:contain}.item .thumb{width:90px}.item small{font-size:11px}.item b{font-size:15px}.hero .actions{align-items:start}.hero{align-items:start;flex-direction:column;gap:14px}nav{flex-wrap:wrap;gap:9px}.navlinks{flex-wrap:wrap}.hero p{margin-top:8px}.hero .actions{flex-direction:row;align-items:center;gap:10px}.hero .actions .tag{margin:0}.strips{gap:7px}.full{font-size:11px}.controlbar{flex-wrap:wrap;padding:8px 11px}.map{margin-top:20px}.hero{padding:20px 0}.page{padding:0 4.4% 28px}}
+@media(max-width:495px){.brand{font-size:11px}.navlinks{width:100%;justify-content:space-between;gap:6px}.stamp,.controlbar .stamp{letter-spacing:0;font-size:10px}.hero .actions .tag{max-width:13ch}.navlinks a{font-size:12px}.item .thumb{width:66px}.item b{font-size:14px}.item small{font-size:10px}.hero p{font-size:15px}.btn{font-size:13px}.credit .tag{font-size:10px}.credit{gap:4px}.keys{gap:9px}h1{font-size:clamp(42px,13vw,59px)}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Design folder">
+<div class="brand"><svg class="logo" viewBox="0 0 54 36" aria-hidden="true"><path fill="#ffb23f" d="M5 23a22 22 0 0 1 44 0z"/><path stroke="#ed5733" stroke-width="4" d="M8 14h38M5 21h44"/><path stroke="#08746f" stroke-width="3" d="M0 27h54M9 33h36"/></svg>Mojo Games &nbsp; / &nbsp; V1 study</div>
+<div class="navlinks"><a href="../DESIGN.md">Design ↗</a><a href="#neighborhood">Map ↓</a><a href="../PROGRESS.md">Progress ↗</a><a href="../REFERENCES.md">Sources ↗</a></div>
+</nav>
+<header class="row hero">
+<div><h1>Sunset <i>Keys</i></h1><p>Six blocks by the water. Walk, drive, or take a film reel to the cinema.</p></div>
+<div class="actions"><a id="reel" class="btn" href="media/sunset-keys-study.mp4"><svg viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12L12 7z" fill="#ffbd53"/></svg>Play full reel · 1:30</a><span class="tag" id="reelInfo">8 chapters · silent study</span></div>
+</header>
+<main>
+<div class="study">
+<section id="player" class="playcol" aria-label="Selected reference">
+<div class="view">
+<video controls playsinline muted preload="metadata" id="film" aria-label="Selected reference clip"></video>
+<div id="missing" class="missing" hidden><h3>Watch at the source</h3><p>These previews live on the research Mac. The original timecodes and shot notes are available here.</p><a id="direct" target="_blank" rel="noopener">Open footage ↗</a></div>
+<div class="controlbar"><span class="stamp" id="clock"></span><div class="keys" id="keys"><button id="prevFrame" aria-label="Previous preview frame">−1f</button><button id="nextFrame" aria-label="Next preview frame">+1f</button><button id="repeat" aria-pressed="false">Loop</button><select id="speed" aria-label="Preview speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select></div></div>
+</div>
+<div class="credit"><div class="tag" id="by"></div><a target="_blank" rel="noopener" id="source">Source ↗</a></div>
+<h2 id="name" aria-live="polite"></h2>
+<p id="watch" class="caption"></p>
+<div class="strips" id="stills"></div>
+<div class="task"><div class="tag" id="testlabel"></div><p id="test"></p></div>
+</section>
+<aside class="rail"><div class="chapterhead"><h3>Shot list</h3><span class="stamp" id="counter"></span></div>
+<div id="list" class="navlist"></div>
+<div class="railfoot">Select a scene to load it. Pick a still to pause at its source time. Step controls move through the 30 fps preview.</div>
+</aside>
+</div>
+<section class="map" id="neighborhood">
+<a href="district.svg"><img src="district.svg" alt="Harbor Bend street plan with the ferry in the southeast and cinema in the northwest. Open the map at full size."></a>
+<div><div class="tag">01 neighborhood &nbsp; / &nbsp; 02 sample routes</div>
+<h2>Harbor Bend</h2>
+<p>A film can has arrived on the ferry. Take it to the open-air cinema, or leave it at the kiosk and wander. The traffic keeps moving either way.</p>
+<div class="routes"><p><b class="coast">Along the quay</b> &nbsp; Follow the water north. Turn west at the courts and park by the twin fins.</p>
+<p><b class="market">Through the market</b> &nbsp; Leave the wagon in the loading bay. Walk under the awnings to the ticket booth.</p></div>
+<a href="../DESIGN.md">Read the v1 design ↗</a>
+</div>
+</section>
+</main>
+<footer>Reference footage from BLG, Handheld Players and Walk Shots. These are study excerpts. No game build is shown. <a href="../CREDITS.md">Credits ↗</a> &nbsp; <a href="../AGENTS.md">Agent handoff ↗</a></footer>
+</div>
+<script src="shots.js"></script>
+<script>
+const {shots,sources}=window.study, $=id=>document.getElementById(id), film=$('film');
+const pad=n=>String(n).padStart(2,'0'), at=n=>pad(Math.floor(n/60))+':'+pad(Math.floor(n%60));
+const src=(s,t=s.in)=>'https://www.youtube.com/watch?v='+sources[s.source].id+'&t='+t+'s';
+const frame=(s,t)=>'media/'+s.id+'-'+t+'.jpg';
+let current=0, showingPoster=true;
+const btns=shots.map((s,i)=>{
+ const b=document.createElement('button');b.className='item';
+ b.innerHTML='<span class="num">'+pad(i+1)+'</span><span class="thumb"><img alt="" src="'+frame(s,s.stills[1])+'"></span><span><b>'+s.title+'</b><small>'+sources[s.source].label+' · '+at(s.in)+'</small></span>';
+ b.querySelector('img').onerror=()=>b.querySelector('.thumb').hidden=true;
+ b.onclick=()=>{history.replaceState(null,'','#'+s.id);choose(i);if(matchMedia('(max-width:810px)').matches)$('player').scrollIntoView({block:'start'})};
+ $('list').append(b);return b;
+});
+function tick(){
+ const s=shots[current];let f=Math.min((s.out-s.in)*30-1,Math.max(0,Math.round((film.currentTime||0)*30)));
+ $('clock').textContent=film.hidden?at(s.in)+' – '+at(s.out):showingPoster?'Still '+at(s.stills[1]):'SRC '+at(s.in+f/30)+' · F'+pad(f%30);
+}
+function seek(t){showingPoster=false;film.pause();film.currentTime=Math.max(0,Math.min(t,(shots[current].out-shots[current].in)-1/30));tick()}
+function choose(i){
+ showingPoster=true;current=i;const s=shots[i],author=sources[s.source];film.pause();
+ btns.forEach((b,j)=>b.setAttribute('aria-current',i===j?'true':'false'));
+ $('counter').textContent=pad(i+1)+' / '+pad(shots.length);
+ $('by').textContent=author.author+' · '+author.label;
+ $('source').href=$('direct').href=src(s);$('source').textContent=at(s.in)+' – '+at(s.out)+' ↗';
+ $('name').textContent=s.title;$('watch').textContent=s.watch;
+ $('testlabel').textContent=s.phase+' / Try in Sunset Keys';$('test').textContent=s.test;
+ $('stills').replaceChildren();
+ s.stills.forEach(t=>{
+ const x=document.createElement('div');x.className='still';
+ x.innerHTML='<button class="poster" aria-label="Seek to '+at(t)+'"><img src="'+frame(s,t)+'" alt=""><span class="stamp">'+at(t)+'</span></button><a class="full" href="'+frame(s,t)+'" target="_blank" rel="noopener">Still ↗</a>';
+ x.querySelector('button').onclick=()=>seek(t-s.in);
+ x.querySelector('img').onerror=()=>{x.querySelector('button').hidden=true;let a=x.querySelector('a');a.href=src(s,t);a.textContent=at(t)+' ↗'};
+ $('stills').append(x);
+ });
+ film.hidden=$('keys').hidden=false;$('missing').hidden=true;film.poster=frame(s,s.stills[1]);
+ film.src='media/'+s.id+'.mp4';film.defaultPlaybackRate=film.playbackRate=Number($('speed').value);tick();
+}
+film.onerror=()=>{film.hidden=$('keys').hidden=true;$('missing').hidden=false;tick()};
+for (const evt of ['play','seeking'])film.addEventListener(evt,()=>{showingPoster=false;tick()});
+film.addEventListener('timeupdate',tick);film.addEventListener('seeked',tick);
+$('prevFrame').onclick=()=>seek((Math.round(film.currentTime*30)-1)/30);
+$('nextFrame').onclick=()=>seek((Math.round(film.currentTime*30)+1)/30);
+$('repeat').onclick=()=>{film.loop=!film.loop;$('repeat').setAttribute('aria-pressed',String(film.loop))};
+$('speed').onchange=()=>{film.defaultPlaybackRate=film.playbackRate=Number($('speed').value)};
+function fromHash(){const i=shots.findIndex(s=>'#'+s.id===location.hash);if(i>=0)choose(i);else if(!film.getAttribute('src'))choose(1)}
+window.addEventListener('hashchange',fromHash);fromHash();
+const probe=document.createElement('video');probe.preload='metadata';probe.onerror=()=>{$('reel').hidden=true;$('reelInfo').textContent='8 chapters · online sources'};probe.src='media/sunset-keys-study.mp4';
+</script>
+</body></html>

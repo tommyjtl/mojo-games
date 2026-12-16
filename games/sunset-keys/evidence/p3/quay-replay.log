@@ -1,0 +1,45 @@
+tick 48 age 48 xz 275.0 188.0 yaw -1.18 heading -1.18 arm 4.25 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+tick 321 age 321 xz 271.44885 186.53538 yaw -1.18 heading -1.17961 arm 4.25 m 3.8413074 steps 5 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+tick 341 age 341 xz 271.39554 186.51338 yaw -1.18 heading -1.18 arm 4.25 m 3.898984 steps 5 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+tick 556 age 556 xz 269.84 185.22 yaw -1.5707964 heading -1.5707964 arm 6.8988667 m 3.898984 steps 5 paused False
+mode 2 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side -1.0 seat 1.0
+tick 591 age 591 xz 269.84 185.22 yaw -1.5707964 heading -1.5707964 arm 6.8999267 m 3.898984 steps 5 paused False
+mode 2 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side -1.0 seat 1.0
+tick 878 age 878 xz 271.03265 195.53113 yaw 1.9266962 heading 1.6989281 arm 7.6383038 m 3.898984 steps 5 paused False
+mode 2 car 270.8267 195.87766 yaw 1.6989281 v 13.776032 wheel -1.6442753 m 16.531212 hits 0 door 0.0 side -1.0 seat 1.0
+tick 896 age 896 xz 273.1159 195.57895 yaw 1.6843997 heading 1.5636694 arm 7.6866884 m 3.898984 steps 5 paused False
+mode 2 car 272.95853 195.95009 yaw 1.5636694 v 14.6400385 wheel -1.6486216 m 18.666017 hits 0 door 0.0 side -1.0 seat 1.0
+tick 963 age 963 xz 280.173 191.88017 yaw 0.7743102 heading 0.537329 arm 7.794372 m 3.898984 steps 5 paused False
+mode 2 car 280.40897 192.207 yaw 0.537329 v 16.0 wheel -0.9625108 m 27.444422 hits 0 door 0.0 side -1.0 seat 1.0
+tick 1002 age 1002 xz 282.2371 187.16605 yaw 0.4262103 heading 0.397698 arm 7.795922 m 3.898984 steps 5 paused False
+mode 2 car 282.51624 187.45685 yaw 0.397698 v 16.0 wheel 1.7652356 m 32.644424 hits 0 door 0.0 side -1.0 seat 1.0
+tick 1069 age 1069 xz 288.99646 181.47673 yaw 1.1903737 heading 1.4260663 arm 7.795997 m 3.898984 steps 5 paused False
+mode 2 car 288.8915 181.86594 yaw 1.4260663 v 16.0 wheel 2.907003 m 41.577877 hits 0 door 0.0 side -1.0 seat 1.0
+tick 1100 age 1100 xz 293.17807 181.37079 yaw 1.5157576 heading 1.5656972 arm 7.795997 m 3.898984 steps 5 paused False
+mode 2 car 293.01996 181.7416 yaw 1.5656972 v 16.0 wheel 2.4974945 m 45.711266 hits 0 door 0.0 side -1.0 seat 1.0
+tick 1190 age 1190 xz 301.28357 174.9064 yaw 0.373666 heading 0.13453305 arm 7.795997 m 3.898984 steps 5 paused False
+mode 2 car 301.62878 175.11458 yaw 0.13453305 v 16.0 wheel 0.09249836 m 57.711426 hits 0 door 0.0 side -1.0 seat 1.0
+tick 2435 age 2435 xz 300.52518 8.962769 yaw -0.005097971 heading -0.005097974 arm 7.795997 m 3.898984 steps 5 paused False
+mode 2 car 300.896 9.12088 yaw -0.005097974 v 16.0 wheel -1.7606857 m 223.70908 hits 0 door 0.0 side -1.0 seat 1.0
+tick 2525 age 2525 xz 294.06085 0.85727984 yaw -1.1970415 heading -1.436262 arm 7.795997 m 3.898984 steps 5 paused False
+mode 2 car 294.26904 0.5120838 yaw -1.436262 v 16.0 wheel 2.117504 m 235.7089 hits 0 door 0.0 side -1.0 seat 1.0
+tick 4540 age 4540 xz 25.452179 2.1489077 yaw -1.5758921 heading -1.5758929 arm 7.795997 m 3.898984 steps 5 paused False
+mode 2 car 25.61029 1.7780969 yaw -1.5758929 v 16.0 wheel 0.6321944 m 504.37146 hits 0 door 0.0 side -1.0 seat 1.0
+tick 4748 age 4748 xz 14.171394 2.2064018 yaw -1.5758921 heading -1.5758929 arm 6.9 m 3.898984 steps 5 paused False
+mode 2 car 14.329507 1.8355912 yaw -1.5758929 v 0.0 wheel 2.3954759 m 515.6522 hits 0 door 0.0 side -1.0 seat 1.0
+tick 4818 age 4818 xz 14.171394 2.2064018 yaw -1.5758921 heading -1.5758929 arm 6.9 m 3.898984 steps 5 paused False
+mode 2 car 14.329507 1.8355912 yaw -1.5758929 v 0.0 wheel 2.3954759 m 515.6522 hits 0 door 0.0 side -1.0 seat 1.0
+traffic 4818 yield 650 blocked 0 queue 0 safety 0
+lane 74.03697 178.25002 6.4 0
+lane 86.204865 178.25002 6.443203 2
+lane 101.79718 174.49257 6.55 0
+lane 301.75 119.99665 7.7 0
+guest 205.0 174.93 2
+guest 95.0 84.8 2
+guest 269.16446 175.0 1
+guest 305.2 156.66412 1
+guest 213.39122 190.4 0
+guest 92.902 5.0 1

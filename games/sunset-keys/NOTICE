@@ -1,0 +1,18 @@
+Sunset Keys
+Required Notice: Copyright (c) 2026 Tommy
+
+The PolyForm Noncommercial License 1.0.0 applies to Sunset Keys as a
+game, its game-specific source code, original game artwork and sounds,
+and the project's original gameplay captures. See LICENSE or
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Commercial use outside the permissions in that license requires separate
+written authorization from the rights holder. Examples include commercial
+exhibitions and promotional demonstrations.
+
+The repository's MIT license continues to apply to the shared renderer
+and lettering code in src/canvas.mojo and src/lettering.mojo, including
+the code adapted from Floodline and Spillway. The Mac app includes that
+license as LICENSE-MIT. Other materials in the repository retain their
+respective licenses. No rights to third-party reference material or
+trademarks are granted.

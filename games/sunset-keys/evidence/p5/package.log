@@ -1,0 +1,13 @@
+05dc63cd4a8c23f7b541081234409ad85e56886acb8e7ef6a6f23967f43b7f1b  build/host/sunset-keys
+05dc63cd4a8c23f7b541081234409ad85e56886acb8e7ef6a6f23967f43b7f1b  build/host/Sunset Keys.app/Contents/MacOS/sunset-keys
+1ffc1b50357556af57a1471684a6491e816278ddbc4e6c2ab88959dbe25f11a3  build/host/Sunset Keys.app/Contents/Info.plist
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27  build/host/Sunset Keys.app/Contents/Resources/LICENSE
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27  LICENSE
+build/host/Sunset Keys.app/Contents/MacOS/sunset-keys
+build/host/Sunset Keys.app/Contents/Resources/LICENSE
+build/host/Sunset Keys.app/Contents/Info.plist
+build/host/sunset-keys:
+	@rpath/libKGENCompilerRTShared.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib (compatibility version 3201.0.0, current version 3201.10.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+build/host/Sunset Keys.app/Contents/Info.plist: OK

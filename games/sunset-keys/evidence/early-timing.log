@@ -1,0 +1,6 @@
+window 533092104448 audio 2
+tick 1751 age 1751 xz 91.635574 85.42028 yaw 2.3561907 heading 2.3561907 arm 4.2500076 m 23.415342 steps 18 paused False
+audio_samples 700400 active 86400 empty_polls 0 remaining 3408 elapsed_clamps 0
+frames 876 seconds 14.60159383318387 fps 59.993450715577715 p95_ms 19.403583370149136 max_ms 48.0770415160805 over_33ms 1
+cocoa
+coreaudio

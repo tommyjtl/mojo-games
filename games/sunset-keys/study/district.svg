@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 646" width="960" height="646" role="img" aria-labelledby="title desc">
+<title id="title">Harbor Bend, a proposed six-block neighborhood</title>
+<desc id="desc">The ferry is at the southeast corner. From the wagon, follow the blue road north along the water then west to the cinema, or head west then north on the coral line and walk the diagonal passage under the market awnings. All other streets stay open.</desc>
+<defs>
+<pattern id="water" width="38" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)"><rect width="38" height="34" fill="#66c4c3"/><path d="M1 12h16m7 17h8" stroke="#9bdad3" stroke-width="2" stroke-linecap="round"/></pattern>
+<pattern id="shades" width="17" height="20" patternUnits="userSpaceOnUse"><rect width="17" height="20" fill="#e98452"/><rect width="8" height="20" fill="#ffd598"/></pattern>
+<g id="tree"><ellipse cx="3" cy="4" rx="10" ry="8" fill="#479075"/><circle r="9" fill="#76b788"/><path d="M-7 -1l6 1 -1 -7 2 6 6 -4 -4 6 6 3 -7 -1 -3 5 1 -6z" fill="#2f806c"/></g>
+<g id="row"><use href="#tree"/><use href="#tree" x="35"/><use href="#tree" x="70"/><use href="#tree" x="105"/><use href="#tree" x="140"/></g>
+<g id="house"><rect x="3" y="3" width="67" height="36" rx="3" fill="#bdab8c"/><rect width="67" height="36" rx="3" fill="#efd6b2"/><path d="M0 8h67M10 13h17v13H10z" stroke="#d5b58f" fill="none" stroke-width="3"/></g>
+<g id="road"><path d="M0 0H690M0 207H690M0 414H690M0 0V414M230 0V414M460 0V414M690 0V414" fill="none" stroke-linecap="round"/></g>
+<g id="p"><circle r="13" fill="#183446" stroke="#fffaf0" stroke-width="3"/><text y="5" font-size="15" font-weight="bold" fill="white" text-anchor="middle">P</text></g>
+</defs>
+<rect width="960" height="646" fill="url(#water)"/>
+<path d="M0 0H790Q856 12 860 120L842 254Q832 313 862 385L852 480Q835 549 732 554L634 548L450 561L321 539L138 558Q24 567 0 513Z" fill="#d9e5ac" stroke="#fde9bf" stroke-width="19"/>
+<path d="M0 20h720q101 0 100 83v358q0 68 -72 68H74q-50 0 -50 -74V76q0 -55 55 -55" fill="#f1e7ca"/>
+<path d="M0 11h678l-50 24H22V471L0 481z" fill="#a5c88d"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#173a47">
+<g transform="translate(94 86)"><use href="#road" stroke="#d2bfa5" stroke-width="35"/><use href="#road" stroke="#fffaf0" stroke-width="29"/><use href="#road" stroke="#cbb899" stroke-width="1.5" stroke-dasharray="8 7"/></g>
+<g fill="#f9efd9">
+<rect x="112" y="104" width="194" height="171" rx="12"/><rect x="342" y="104" width="194" height="171" rx="12"/>
+<rect x="572" y="104" width="194" height="171" rx="12"/><rect x="112" y="311" width="194" height="171" rx="12"/>
+<rect x="342" y="311" width="194" height="171" rx="12"/><rect x="572" y="311" width="194" height="171" rx="12"/>
+</g>
+<use href="#row" x="176" y="53"/><use href="#row" x="427" y="53"/><use href="#row" transform="translate(818 120) rotate(90)"/><use href="#row" transform="translate(818 328) rotate(90)"/>
+<use href="#row" transform="translate(53 122) rotate(90)"/><use href="#row" transform="translate(53 329) rotate(90)"/>
+<use href="#row" x="137" y="529"/><use href="#row" x="348" y="529"/>
+<g><use href="#house" x="354" y="119"/><use href="#house" x="449" y="119"/><use href="#house" x="354" y="218"/><use href="#house" x="449" y="218"/><use href="#tree" x="435" y="143"/><use href="#tree" x="435" y="231"/></g>
+<rect x="584" y="117" width="168" height="142" rx="5" fill="#b3d698"/>
+<g fill="#66aa87" stroke="#fffce8" stroke-width="2"><path d="M600 130h59v114h-59zM677 130h59v114h-59z"/><path d="M630 130v114m76 -114v114M600 153h59m18 0h59M600 221h59m18 0h59" fill="none"/></g>
+<path d="M124 324h128v30H155v68h-31zM208 413h51v-81h31v137h-82z" fill="#e8bb98"/><use href="#house" x="125" y="431"/>
+<path d="M353 327h170v40H353zM353 409h170v57H353z" fill="#d1bfab"/><path d="M364 337h110v20H364z" fill="#f8e8ca"/>
+<circle cx="486" cy="438" r="25" fill="#ab9072"/><circle cx="483" cy="433" r="23" fill="#6195a3" stroke="#fff7df" stroke-width="3"/><circle cx="483" cy="433" r="9" fill="#83b3b9"/>
+<use href="#house" x="587" y="328"/><use href="#house" x="682" y="328"/><use href="#row" x="598" y="456"/><path d="M587 427h164" stroke="#e5bc85" stroke-width="8" stroke-dasharray="21 5"/>
+<path d="M134 172l88 89h-91zM207 118h87v86z" fill="#efc897"/>
+<g fill="url(#shades)"><path d="M137 189l80 77h-32l-48-47zM174 118h30l91 90v30z"/></g>
+<g font-size="16" text-anchor="middle" font-weight="bold">
+<text x="439" y="194">Courtyard flats</text>
+<rect x="618" y="174" width="100" height="28" rx="7" fill="#f9efd9"/><text x="668" y="194">Courts</text>
+<text x="203" y="391">Workshops</text><text x="438" y="393">Water tank</text><text x="669" y="401">Ferry square</text>
+<text x="213" y="233" transform="rotate(43 213 233)">Market</text></g>
+<text transform="translate(877 300) rotate(90)" font-size="18" font-weight="bold" text-anchor="middle" fill="#164f61" letter-spacing="3">EAST QUAY</text>
+<path d="M721 535l35 1 1 43h-12v-32h-24z" fill="#fee9bc" stroke="#705339" stroke-width="2"/>
+<g stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M715 500H784V86H145" stroke="#1f6595"/><path d="M715 500H324V327H310" stroke="#cb4e38"/>
+<path d="M145 86L129 121M310 327L287 259L129 121M715 500L757 535" stroke="#263d49" stroke-width="5" stroke-dasharray="2 9"/>
+</g>
+<g fill="#1f6595"><path d="M772 338l12-22 12 22zM463 74l-22 12 22 12z"/></g>
+<g fill="#cb4e38"><path d="M511 488l-22 12 22 12zM312 397l12-22 12 22z"/></g>
+<use href="#p" x="145" y="86"/><use href="#p" x="310" y="327"/>
+<g font-size="17" font-weight="bold" fill="#fffdf0">
+<path d="M106 109h120v34H106z" fill="#173a47"/><text x="116" y="132">B   Cinema</text>
+<rect x="606" y="519" width="157" height="34" rx="4" fill="#173a47"/><text x="616" y="542">A   Ferry kiosk</text>
+</g>
+<g transform="translate(715 500)"><rect x="-18" y="-10" width="36" height="20" rx="6" fill="#f4b842" stroke="#183446" stroke-width="3"/><rect x="-9" y="-7" width="17" height="14" rx="3" fill="#fff8e0" stroke="#183446" stroke-width="2"/></g>
+<g transform="translate(910 50)" text-anchor="middle" font-weight="bold"><text>N</text><path d="M0 8l-10 28 10-6 10 6z"/></g>
+<text x="42" y="42" font-weight="bold" font-size="16" letter-spacing="2">HARBOR BEND</text>
+<rect y="584" width="960" height="62" fill="#fff8e9"/>
+<g font-size="17" font-weight="bold"><path stroke="#1f6595" stroke-width="6" d="M32 615h44"/><text x="88" y="621">Quay drive</text>
+<path stroke="#cb4e38" stroke-width="6" d="M234 615h44"/><text x="290" y="621">Market drive</text>
+<path stroke="#263d49" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8" d="M458 615h44"/><text x="514" y="621">Walk</text>
+<use href="#p" x="633" y="615"/><text x="658" y="621">Pullout</text>
+<path d="M785 608v10h115v-10" fill="none" stroke="#183446" stroke-width="3"/><text x="824" y="608" font-size="13">50 m</text></g>
+</g></svg>

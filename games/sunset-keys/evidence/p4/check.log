@@ -1,0 +1,25 @@
+route roam 1935
+job 0 accept 0 cancel 0 handoff 0 hidden True
+metres 21.50978 4.350717 marquee 0 chime 0 delivered 0 repeat 0
+route retry 705
+tick 45 state 1 at 292.0 188.0
+tick 151 state 0 at 292.0 188.0
+tick 240 state 1 at 292.0 188.0
+job 1 accept 2 cancel 1 handoff 0 hidden False
+metres 0.9693015 0.0 marquee 0 chime 0 delivered 0 repeat 0
+route pass 5403
+tick 97 state 1 at 292.0 188.0
+drive-by press 5224 7.806012
+job 1 accept 1 cancel 0 handoff 0 hidden False
+metres 20.469559 522.10626 marquee 0 chime 0 delivered 0 repeat 0
+route foot 11510
+tick 97 state 1 at 292.0 188.0
+tick 11056 state 2 at 17.777315 13.016839
+job 2 accept 1 cancel 0 handoff 1 hidden True
+metres 406.13235 0.0 marquee 1 chime 1 delivered 11056 repeat 0
+route deliver 7544
+tick 97 state 1 at 292.0 188.0
+tick 6344 state 2 at 17.674433 12.593738
+job 2 accept 1 cancel 0 handoff 1 hidden False
+metres 38.560467 517.2334 marquee 1 chime 1 delivered 6344 repeat 6519
+PASS free roam, cancel and reaccept, drive-by, HUD off approaches, both deliveries, single chime, continued free roam

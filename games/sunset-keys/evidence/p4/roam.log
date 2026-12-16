@@ -1,0 +1,56 @@
+tick 90 age 90 xz 292.0 188.0 yaw -2.44 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden False
+tick 91 age 91 xz 292.0 188.0 yaw -2.44 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 283 age 283 xz 292.0 188.0 yaw 0.6217061 heading -2.44 arm 3.043432 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 375 age 375 xz 292.0 188.0 yaw 0.70159334 heading -2.44 arm 3.6437602 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 567 age 567 xz 292.0 188.0 yaw -2.36011 heading -2.44 arm 3.695354 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 627 age 627 xz 292.0 188.0 yaw -2.4399965 heading -2.44 arm 3.6997244 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 680 age 680 xz 292.0 188.0 yaw -1.6526709 heading -2.44 arm 3.6999776 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 734 age 734 xz 292.0 188.0 yaw -1.5727908 heading -2.44 arm 3.6999977 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1274 age 1274 xz 270.97794 188.05064 yaw -1.5727875 heading -1.5727033 arm 4.0299954 m 21.024368 steps 15 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1344 age 1344 xz 270.49252 188.05162 yaw -1.5727875 heading -1.5727875 arm 3.7000172 m 21.50978 steps 16 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1564 age 1564 xz 269.84 185.22 yaw -1.5707964 heading -1.5707964 arm 6.899233 m 21.50978 steps 16 paused False
+mode 2 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side -1.0 seat 1.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1664 age 1664 xz 269.84 185.22 yaw -1.5707964 heading -1.5707964 arm 6.899997 m 21.50978 steps 16 paused False
+mode 2 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side -1.0 seat 1.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1784 age 1784 xz 266.93594 185.22 yaw -1.5707964 heading -1.5707964 arm 7.1894116 m 21.50978 steps 16 paused False
+mode 2 car 267.09595 184.85 yaw -1.5707964 v 5.7599983 wheel 2.2579932 m 2.9040008 hits 0 door 0.0 side -1.0 seat 1.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1895 age 1895 xz 265.48932 185.22 yaw -1.5707964 heading -1.5707964 arm 6.9 m 21.50978 steps 16 paused False
+mode 2 car 265.64932 184.85 yaw -1.5707964 v 0.0 wheel 0.22985637 m 4.350717 hits 0 door 0.0 side -1.0 seat 1.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1935 age 1935 xz 265.48932 185.22 yaw -1.5707964 heading -1.5707964 arm 6.9 m 21.50978 steps 16 paused False
+mode 2 car 265.64932 184.85 yaw -1.5707964 v 0.0 wheel 0.22985637 m 4.350717 hits 0 door 0.0 side -1.0 seat 1.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+traffic 1935 yield 264 blocked 0 queue 0 safety 0
+lane 209.76862 178.25 0.0 3
+lane 239.79962 178.25 6.7000003 0
+lane 257.2414 178.25 6.55 0
+lane 200.22322 181.75 0.0 3
+guest 205.0 182.9537 0
+guest 95.0 95.200005 1
+guest 271.63574 175.0 0
+guest 305.2 159.76048 0
+guest 247.26436 190.4 0
+guest 58.702267 5.0 0

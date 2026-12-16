@@ -1,0 +1,21 @@
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+ld: warning: object file (/private/var/folders/pb/zdfzhr050zz33l3kfynhghnh0000gn/T/mojo_archive-5596367.a) was built for newer 'macOS' version (27.3) than being linked (27.2)
+PASS isolated P1, P2, P3 check logs
+PASS route x2 and recorded log
+PASS corner x2 and recorded log
+PASS field x2 and recorded log
+PASS side x2 and recorded log
+PASS street x2 and recorded log
+PASS p2/lap x2 and recorded log
+PASS p3/market x2 and recorded log
+PASS p3/quay x2 and recorded log
+PASS p3/tour x2 and recorded log
+PASS p3/window x2 and recorded log
+PASS route-481 PNG matches
+PASS corner-1008 PNG matches
+PASS p2/lap-443 PNG matches
+PASS p2/lap-999 PNG matches
+PASS p3/market-1720 PNG matches
+PASS p3/quay-997 PNG matches
+PASS p3/market-12480 PNG matches
+PASS p3/market-7040 PNG matches

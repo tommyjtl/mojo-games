@@ -1,0 +1,11 @@
+tick 120 age 120 xz 90.0 85.0 yaw -0.7853982 heading -0.7853982 arm 4.25 m 0.0 steps 0 paused False
+tick 325 age 325 xz 89.9922 80.659996 yaw -0.7853982 heading 0.0 arm 4.2500005 m 4.341539 steps 3 paused False
+tick 395 age 395 xz 89.9922 80.659996 yaw -0.7853982 heading 0.0 arm 4.25 m 4.341539 steps 3 paused False
+tick 779 age 779 xz 89.9922 80.659996 yaw -0.8652932 heading 0.0 arm 3.4937012 m 4.341539 steps 3 paused False
+tick 849 age 849 xz 89.9922 80.659996 yaw -0.785406 heading 0.0 arm 4.2220044 m 4.341539 steps 3 paused False
+tick 1074 age 1074 xz 84.001785 77.85175 yaw -0.785406 heading -0.7853982 arm 4.578178 m 11.475455 steps 9 paused False
+tick 1124 age 1124 xz 83.65853 77.5085 yaw -0.785406 heading -0.785406 arm 4.2504425 m 11.96089 steps 9 paused False
+tick 1316 age 1316 xz 83.65853 77.5085 yaw 2.4360778 heading -0.785406 arm 4.242257 m 11.96089 steps 9 paused False
+tick 1376 age 1376 xz 83.65853 77.5085 yaw 2.3561914 heading -0.785406 arm 4.2495418 m 11.96089 steps 9 paused False
+tick 1676 age 1676 xz 91.284225 85.210014 yaw 2.3561907 heading 2.3561945 arm 4.579957 m 22.82016 steps 18 paused False
+tick 1751 age 1751 xz 91.62748 85.55327 yaw 2.3561907 heading 2.3561907 arm 4.2500076 m 23.305594 steps 18 paused False

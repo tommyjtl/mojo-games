@@ -1,0 +1,131 @@
+Scratch directory /var/folders/pb/zdfzhr050zz33l3kfynhghnh0000gn/T//sunset-verify.dQSM2Y
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+ld: warning: object file (/private/var/folders/pb/zdfzhr050zz33l3kfynhghnh0000gn/T/mojo_archive-91cf202.a) was built for newer 'macOS' version (27.3) than being linked (27.2)
+yield 1693 cleared 2174 queue 2597 stopped_ticks 928 moving 3759
+on_foot 5432 handoff 9039 driving_again 13090 chimes 1
+PASS active crossing, queue recovery, delivery, parked wagon and repeatability
+PASS phase checks 1 through 4 and both regenerated P1 inputs
+PASS twice + log corner
+PASS twice + log field
+PASS twice + log route
+PASS twice + log side
+PASS twice + log street
+PASS twice p2/initial
+PASS twice + log p2/lap
+PASS twice p2/wheels
+PASS twice p2/window
+PASS twice + log p3/drive60
+PASS twice + log p3/market
+PASS twice + log p3/market1
+PASS twice + log p3/quay
+PASS twice + log p3/tour
+PASS twice + log p3/window
+PASS twice + log p4/deliver
+PASS twice p4/first-booth
+PASS twice + log p4/foot
+PASS twice + log p4/look
+PASS twice + log p4/pass
+PASS twice + log p4/retry
+PASS twice + log p4/roam
+PASS twice + log p4/window
+PASS twice + log p5/booth
+PASS twice + log p5/city-smoke
+PASS twice + log p5/crossing
+PASS twice + log p5/drive-smoke
+PASS twice + log p5/film-turn
+PASS twice + log p5/probe
+PASS twice + log p5/reel-smoke
+PASS twice + log p5/smoke
+PASS twice + log p5/window-turn
+PASS twice + log p5/fixed/booth-left
+PASS twice + log p5/fixed/early
+PASS twice + log p5/fixed/near
+PASS RGB corner-1008
+PASS RGB corner-1124
+PASS RGB corner-1550
+PASS RGB corner-640
+PASS RGB corner-972
+PASS RGB field-340
+PASS RGB field-495
+PASS RGB field-652
+PASS RGB route-0
+PASS RGB route-1040
+PASS RGB route-2110
+PASS RGB route-3420
+PASS RGB route-481
+PASS RGB route-4880
+PASS RGB route-7230
+PASS RGB route-943
+PASS RGB street-2348
+PASS RGB street-2435
+PASS RGB p2/lap-0
+PASS RGB p2/lap-1360
+PASS RGB p2/lap-300
+PASS RGB p2/lap-420
+PASS RGB p2/lap-4240
+PASS RGB p2/lap-443
+PASS RGB p2/lap-4580
+PASS RGB p2/lap-4780
+PASS RGB p2/lap-507
+PASS RGB p2/lap-999
+PASS RGB p3/market-0
+PASS RGB p3/market-12480
+PASS RGB p3/market-1268
+PASS RGB p3/market-12953
+PASS RGB p3/market-1720
+PASS RGB p3/market-2020
+PASS RGB p3/market-2270
+PASS RGB p3/market-2758
+PASS RGB p3/market-3524
+PASS RGB p3/market-3900
+PASS RGB p3/market-448
+PASS RGB p3/market-5438
+PASS RGB p3/market-6130
+PASS RGB p3/market-7040
+PASS RGB p3/market-8900
+PASS RGB p3/quay-1536
+PASS RGB p3/quay-4544
+PASS RGB p3/quay-4818
+PASS RGB p3/quay-760
+PASS RGB p3/quay-997
+PASS RGB p4/deliver-0
+PASS RGB p4/deliver-1668
+PASS RGB p4/deliver-4431
+PASS RGB p4/deliver-4950
+PASS RGB p4/deliver-5020
+PASS RGB p4/deliver-6343
+PASS RGB p4/deliver-6344
+PASS RGB p4/deliver-6519
+PASS RGB p4/deliver-728
+PASS RGB p4/deliver-7410
+PASS RGB p4/deliver-97
+PASS RGB p4/deliver-981
+PASS RGB p4/foot-10210
+PASS RGB p4/foot-10670
+PASS RGB p4/foot-11055
+PASS RGB p4/foot-11056
+PASS RGB p4/foot-2030
+PASS RGB p4/foot-8220
+PASS RGB p4/look-1944
+PASS RGB p4/look-2208
+PASS RGB p4/look-2404
+PASS RGB p4/look-2540
+CHANGED camera p4/pass-5224
+PASS RGB p4/retry-130
+PASS RGB p4/retry-182
+CHANGED camera p4/roam-244
+PASS RGB p5/after/booth-440
+PASS RGB p5/after/deliver-5424
+PASS RGB p5/after/deliver-5428
+PASS RGB p5/after/deliver-5432
+PASS RGB p5/after/deliver-5436
+PASS RGB p5/after/film-turn-6790
+PASS RGB p5/after/pass-5224
+PASS RGB p5/after/probe-1160
+PASS RGB p5/after/probe-1240
+PASS RGB p5/after/probe-1242
+PASS RGB p5/after/roam-244
+PASS RGB p5/after/window-turn-620
+PASS RGB p5/after/window-turn-750
+PASS RGB p5/after/window-turn-802
+Matched 86 native 640x480 RGB frames.

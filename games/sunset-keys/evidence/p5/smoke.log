@@ -1,0 +1,17 @@
+SDL window ready, audio device 2
+tick 310 age 309 xz 86.427284 81.427284 yaw 0.3349982 heading -0.7853982 arm 4.25 m 5.052588 steps 4 paused True
+tick 362 age 309 xz 86.427284 81.427284 yaw 0.3349982 heading -0.7853982 arm 4.25 m 5.052588 steps 4 paused False
+tick 462 age 408 xz 85.62781 81.14725 yaw 0.3349999 heading -1.2355785 arm 4.25 m 5.899851 steps 5 paused True
+tick 524 age 408 xz 85.62781 81.14725 yaw 0.3349999 heading -1.2355785 arm 4.25 m 5.899851 steps 5 paused False
+tick 641 age 0 xz 90.0 85.0 yaw -0.7853982 heading -0.7853982 arm 4.25 m 0.0 steps 0 paused False
+tick 819 age 178 xz 90.71449 85.647896 yaw -0.7853982 heading 2.3561945 arm 4.25 m 0.9813807 steps 1 paused False
+PASS live state and recorded replay, Esc quit
+audio_samples 282000 active 28800 empty_polls 0 trimmed_ticks 0 remaining 2016 elapsed_clamps 0
+stage 0 mean_ms 0.26863089353754754 max_ms 39.39891676418483
+stage 1 mean_ms 0.033841161170928946 max_ms 0.6112083792686462
+stage 2 mean_ms 4.7588768284540715 max_ms 22.39749999716878
+stage 3 mean_ms 1.127871234969395 max_ms 20.652249921113253
+frames 410 interval_samples 410 seconds 6.833510166732594 fps 59.99844735667369 p95_ms 19.35474993661046 max_ms 43.56199991889298 over_33ms 4
+metal
+cocoa
+coreaudio

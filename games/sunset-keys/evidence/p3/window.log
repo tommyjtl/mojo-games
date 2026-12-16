@@ -1,0 +1,13 @@
+SDL window ready, audio device 2
+tick 1098 age 1098 xz 261.72595 186.6 yaw -0.4207964 heading -3.1407964 arm 4.25 m 3.4835064 steps 4 paused False
+mode 0 car 261.15594 184.85 yaw -1.5707964 v 0.0 wheel 0.8796498 m 8.844213 hits 0 door 0.0 side -1.0 seat 0.0
+PASS SDL drive, brake, exit, replay
+audio_samples 439200 active 19200 empty_polls 0 trimmed_ticks 0 remaining 2304 elapsed_clamps 0
+stage 0 mean_ms 0.20370243371210314 max_ms 28.729791520163417
+stage 1 mean_ms 0.06650589745153081 max_ms 0.3298334777355194
+stage 2 mean_ms 5.228914170187306 max_ms 10.043208487331867
+stage 3 mean_ms 1.0213434103537689 max_ms 6.712333299219608
+frames 550 interval_samples 550 seconds 9.16162204160355 fps 60.03303754536178 p95_ms 21.238416666164994 max_ms 31.636958243325353 over_33ms 0
+metal
+cocoa
+coreaudio

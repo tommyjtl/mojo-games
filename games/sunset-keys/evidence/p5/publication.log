@@ -1,0 +1,14 @@
+Publication bundle, 15 December 2026. P5 executable retained, license resources updated.
+build/host/Sunset Keys.app/Contents/Info.plist
+build/host/Sunset Keys.app/Contents/MacOS/sunset-keys
+build/host/Sunset Keys.app/Contents/Resources/LICENSE
+build/host/Sunset Keys.app/Contents/Resources/LICENSE-MIT
+build/host/Sunset Keys.app/Contents/Resources/NOTICE
+05dc63cd4a8c23f7b541081234409ad85e56886acb8e7ef6a6f23967f43b7f1b  build/host/Sunset Keys.app/Contents/MacOS/sunset-keys
+1ffc1b50357556af57a1471684a6491e816278ddbc4e6c2ab88959dbe25f11a3  build/host/Sunset Keys.app/Contents/Info.plist
+ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8  build/host/Sunset Keys.app/Contents/Resources/LICENSE
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27  build/host/Sunset Keys.app/Contents/Resources/LICENSE-MIT
+390fd287cdb6289222c72162e55d4a7c844b4bcf1189447d8b79fa966d8427c4  build/host/Sunset Keys.app/Contents/Resources/NOTICE
+ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8  games/sunset-keys/LICENSE
+390fd287cdb6289222c72162e55d4a7c844b4bcf1189447d8b79fa966d8427c4  games/sunset-keys/NOTICE
+fd028e4d66563736fb28f687e0c1dd569b8c98d4792b00ccb283e9c59d8d4c27  LICENSE

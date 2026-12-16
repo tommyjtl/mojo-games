@@ -1,0 +1,17 @@
+SDL window ready, audio device 2
+tick 119 age 118 xz 292.0 188.0 yaw -2.44 heading -2.44 arm 3.7 m 0.0 steps 0 paused True
+tick 259 age 118 xz 292.0 188.0 yaw -2.44 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+tick 748 age 607 xz 292.0 188.0 yaw 0.70159334 heading -2.44 arm 3.6459653 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 1 accept 2 cancel 1 handoff 0 hidden True
+chimes 0
+PASS SDL pickup, pause, cancel, resume, reaccept, hide HUD, orbit, quit and replay
+audio_samples 243200 active 0 empty_polls 0 trimmed_ticks 0 remaining 1792 elapsed_clamps 0
+stage 0 mean_ms 0.13947555795311928 max_ms 26.082708267495036
+stage 1 mean_ms 0.05293588154017925 max_ms 0.10304152965545654
+stage 2 mean_ms 6.4534243394931154 max_ms 7.839583326131105
+stage 3 mean_ms 0.4046942237764597 max_ms 4.170249914750457
+frames 375 interval_samples 375 seconds 6.242216374957934 fps 60.07481597472294 p95_ms 18.159166676923633 max_ms 31.359041575342417 over_33ms 0
+metal
+cocoa
+coreaudio

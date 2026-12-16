@@ -1,0 +1,47 @@
+tick 12 age 12 xz 292.0 188.0 yaw -2.44 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden False
+tick 13 age 13 xz 292.0 188.0 yaw -2.44 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 66 age 66 xz 292.0 188.0 yaw -1.6526723 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 128 age 128 xz 292.0 188.0 yaw -1.5727895 heading -2.44 arm 3.7 m 0.0 steps 0 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 1992 age 1992 xz 218.02112 188.15166 yaw -1.572789 heading -1.572704 arm 4.029915 m 73.981186 steps 55 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 2077 age 2077 xz 217.5357 188.15263 yaw -1.572789 heading -1.572789 arm 3.7000015 m 74.4666 steps 56 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 2291 age 2291 xz 220.30385 188.09966 yaw -1.572789 heading 1.5686665 arm 3.7 m 77.25284 steps 59 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 2357 age 2357 xz 220.3616 188.09955 yaw -1.572789 heading 1.5688037 arm 3.7 m 77.31059 steps 59 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 2741 age 2741 xz 220.3616 188.09955 yaw -1.6526825 heading 1.5688037 arm 3.7 m 77.31059 steps 59 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 2816 age 2816 xz 220.3616 188.09955 yaw -1.5727956 heading 1.5688037 arm 3.7 m 77.31059 steps 59 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 3021 age 3021 xz 213.32407 188.16664 yaw -1.5727956 heading -1.572704 arm 4.029766 m 84.36951 steps 65 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+tick 3071 age 3071 xz 212.83865 188.16762 yaw -1.5727956 heading -1.5727956 arm 3.7004426 m 84.85492 steps 65 paused False
+mode 0 car 270.0 184.85 yaw -1.5707964 v 0.0 wheel 0.0 m 0.0 hits 0 door 0.0 side 1.0 seat 0.0
+job 0 accept 0 cancel 0 handoff 0 hidden True
+traffic 3071 yield 650 blocked 0 queue 0 safety 0
+lane 167.20375 178.25 6.4 0
+lane 179.34622 178.25 6.2992063 2
+lane 195.23582 178.25 6.55 0
+lane 249.53418 181.75 7.7 0
+guest 205.0 185.32999 1
+guest 95.0 94.371254 1
+guest 286.68906 175.0 0
+guest 305.2 172.53563 0
+guest 233.91719 190.4 0
+guest 72.617935 5.0 0
