@@ -1,15 +1,18 @@
 ---
 name: mojo-games-judge
-description: Evaluate a native Mojo game for gameplay, implementation ownership, portability, and performance on Mac and Arduino UNO Q. Use for review and acceptance decisions.
+description: Evaluate Mojo games and source ports for gameplay, behavior, ownership, packaging and performance on Mac, UNO Q and the HP OmniBook.
 ---
 
 # Judge a Mojo game
 
-Read the brief and the target game's sources. Use raw replay results, captures
-and timing logs before reading the author's evaluation. Exercise the game
-within the user's execution scope. Keep review independent of implementation.
-Record the verdict and evidence gaps before consulting `PROCESS.md`, the
-author's conclusions or the lessons index. Respect blind review boundaries.
+For a CES [source port](../mojo-games-port/SKILL.md), the game’s sole
+DeepSeek agent runs fixed checks and labels its report a self-check.
+No second judge or frontier model. Record human observations separately.
+
+Read the brief and sources and exercise the game within the user's scope.
+For independent reviews, judge raw tests, captures and timing first. Freeze
+the verdict and evidence gaps before consulting `PROCESS.md`, the author's
+conclusions or the lessons index. Respect blind review boundaries.
 For Apex Coast, the [run commands](../../../games/apex-coast/README.md#try-the-experiment) include a display-free
 check, snapshots and a finite live demo.
 
@@ -21,9 +24,19 @@ the associated gate unverified.
   simulation, collisions, game state, camera, drawing decisions and any AI
   in Mojo. Inspect FFI calls and linked dependencies. Document exceptions,
   what motivated each one, and its impact on the Mojo claim.
-- Check native launch, complete play, pause, restart, quit and replay on
-  the Mac first. Check that the game can run without a Python interpreter.
-  Examine whether a scripted driver uses real controls or overrides state.
+- Check native launch, complete play, pause, restart, quit and repeatable
+  inputs on the target first (Mac by default for original games). Check
+  Python-free execution and whether scripts override state or use actual
+  controls.
+- For a port, require completion of every selected route. Compare events,
+  frames and audio to the pinned build. Report the first differing tick
+  and field or the earliest observable divergence. Distinguish load-only,
+  playable, completed and full-campaign claims. Test failed loads and retry.
+- For CES, inspect build inputs and packaged binaries for retained upstream
+  C. Require Mojo logic, physics, loaders, loop and drawing, plus SDL2 and
+  OpenGL FFI. Apply the [OmniBook checks](../mojo-games/references/omnibook.md)
+  to the actual HP launcher. Report foreground FPS against 60 and fail any
+  play stall over 100 ms. Keep queue faults and physical play separate.
 - For UNO Q, require a physical ARM64 Linux run. Check board identity,
   display mode and evidence of which backend actually drew frames. Confirm
   agreement on deterministic outcomes. A build alone covers compilation.
@@ -37,10 +50,15 @@ the associated gate unverified.
   type and recovery cues. Cite the frame or sequence behind each finding.
   Use only the supplied evidence in a blind task. Ask a player about
   enjoyment, physical controls and audible cues before closing the hands-on gate.
-- Check documented setup against a clean build. Evaluate skill transfer
-  separately when a different game has been built using the skill.
+- Check documented setup against a clean build. Inspect packaged assets,
+  notices and source obligations after unblinding. Report each build and
+  device separately. Test skill transfer separately on another game.
 
-For a completed review, allocate 25 points to play and enjoyment, 20 to
+Before optional scoring, report behavior, ownership, device, clean package
+and rights gates. Flag pending human clearance for public demos. A score
+cannot override a failed or unverified requirement.
+
+For a scored review, allocate 25 points to play and enjoyment, 20 to
 visuals, 20 to Mojo implementation, 15 to performance and stability, 10 to
 controls, and 10 to sound and polish. Explain deductions. Leave unsupported
 scores open and withhold the combined rating until evidence exists.
@@ -48,7 +66,7 @@ The proposed threshold is 85/100 with all required game gates passing.
 Report reproducible defects in priority order with the smallest retest
 that would resolve each one.
 
-After scoring, include the reviewer's model, effort and source in the
+Include the reviewer’s model, effort and source in the
 [model history](../../../journals/003-model-provenance.md) in your report.
 If model identity is unavailable, ask the user once and mark any missing
 details unknown.

@@ -1,6 +1,6 @@
 ---
 name: mojo-games-document
-description: Reconstruct or maintain engineering lab notebooks for Mojo games and experiments. Use for development retrospectives, asset provenance, post-review records and collecting lessons across games.
+description: Keep engineering notebooks and per-device run records for Mojo games, source ports and experiments. Use for development retrospectives, asset provenance, post-review records and collecting lessons across games.
 ---
 
 # Keep a development notebook
@@ -36,6 +36,22 @@ For a blind review, defer these steps until after unblinding.
   available. Use the same evidence checks below. Date the reconstruction
   separately from the original work. Label any later retest as a new entry.
 
+## Port run and handoff
+
+- In `PROCESS.md` record one row per attempt with the objective, upstream
+  code and data pins, exact command, toolchain, result, failure or first
+  differing tick, prior diff and raw evidence. Link repeated inputs by hash.
+- In `RESULTS.md` use one row per build/device/scenario. Record the binary
+  hash, OS, power, session, SDL and GL identities, scene and drawable sizes,
+  controls tested, FPS, p95/p99/max, stalls over 100 ms, audio counters,
+  coverage and pending human checks. Link the package and rights audit.
+- For CES pin the skill revision, requested and returned model, runner,
+  effective settings and attempts. Mark unavailable fields unknown.
+  Distinguish supplied scaffolding and checks, agent work and human help.
+  Label the single agent's results as self-checks.
+- Update a game-local [next.md](../mojo-games/templates/next.md) on every
+  handoff or stop. Preserve the last passing revision and one next command.
+
 ## Reconcile before delivery
 
 1. Look back through the available task conversation, including the original
@@ -54,9 +70,9 @@ For a blind review, defer these steps until after unblinding.
    credentials and unrelated personal details.
 3. Collect reusable experience under a descriptive lesson heading. Give
    the conditions, observed failure or success, action, evidence, limits
-   and a way to retest. Add or update a short topic link in the journal's
-   engineering lessons table. Link corroborating or contrary results to the
-   same topic. Keep hypotheses explicit until another trial tests them.
+   and a way to retest. Outside a frozen run, update the journal’s lessons
+   table. Link corroborating or contrary results to the same topic.
+   Keep hypotheses explicit until another trial tests them.
 4. Link the notebook, references and credits from the game's README.
    Check links, reported values and open questions against the evidence. In the
    final reply, link the notebook or journal and summarize the main change,

@@ -1,6 +1,6 @@
 ---
 name: mojo-games-art
-description: Research visual references for original Mojo games, plan or source assets, verify reuse terms and credits, and compare gameplay captures to art direction. Use for named game references, new or revised art, and asset audits.
+description: Plan and review art for original Mojo games and authorized source ports. Use for visual targets, upstream fidelity, asset provenance, reuse terms and credits.
 ---
 
 # Research and review game art
@@ -10,7 +10,26 @@ at [Visual review](#visual-review). For a retrospective, inventory the current
 build and date any new comparisons separately from documented influences.
 For read-only work, return the findings and proposed records in the reply.
 
-## Study the reference before drawing
+## Authorized source ports
+
+For [source ports](../mojo-games-port/SKILL.md), use this section in place
+of the original-game design and sourcing steps. Keep the visual review.
+
+- Use captures of the pinned build. In [REFERENCES.md](assets/REFERENCES.md)
+  match viewpoint, aspect ratio, palette, silhouettes, animation timing,
+  HUD and readable cues at normal play, a hard decision and a transition.
+  List agreed differences. Preserve the original design by default.
+- In [CREDITS.md](assets/CREDITS.md) link a file manifest with hashes,
+  authors, origin, version, edits, license and required notices. Separate
+  code, data, fonts, audio and marks. Record permission for model input,
+  local play, shipment and public demo separately. Apply the CES brief's
+  source/data permissions. Flag exceptions before the affected use.
+  Public demo clearance belongs to a human.
+- Map any approved replacement to its source asset. Keep generated options
+  in a separate preview with model, response, input and transformation
+  records. Compare in the native game before accepting a difference.
+
+## Original games · study the reference before drawing
 
 1. Identify the intended title, creator, release, platform and viewpoint.
    For an original brief without a named game, start from the user's
@@ -38,13 +57,13 @@ For read-only work, return the findings and proposed records in the reply.
    forms, layouts and lettering. Treat a named title as inspiration only.
    Link to reference media unless redistribution is verified.
 
-## Choose assets and record credits
+## Original games · choose assets and record credits
 
 - Respect the user's supplied materials and constraints. Distinguish
   references from assets provided for use. Adapt supplied assets within
   that scope and record the changes. Default to original procedural Mojo
   art and synthesis. Consider the camera, memory, dependencies and frame
-  budget on both Mac and UNO Q.
+  budget on the target hardware.
 - For reusable needs, search creator sites and repositories for suitable
   open-licensed and public-domain assets. Compare visual fit, file format,
   scaling, conversion cost and runtime load. Record promising candidates
@@ -82,12 +101,11 @@ evidence. Lock the verdict before consulting author notes, source identities
 or credits. Defer any restricted comparison or audit to the coordinator
 after unblinding. Preserve the original scores.
 
-Compare matched views with the cited reference scenes when available and
-permitted. Check composition, silhouette, detail, motion, HUD readability and whether
-players can tell what to do at the hardest moment. Evaluate the original
-design on those criteria. Report each as pass, fail or unverified with
-evidence and the smallest useful retest. A still supports a single frame.
-Use actual motion evidence for timing claims.
+Compare matched views with permitted references. Check composition,
+silhouette, detail, motion, HUD readability and clarity of the hardest
+decision. For ports, separate deviations from subjective preferences.
+Report pass, fail or unverified with evidence and the smallest useful
+retest. Use motion evidence for timing claims.
 
 Audit files, procedural generators and package contents against `CREDITS.md`.
 Report missing sources, license evidence or notices separately from visual

@@ -1,67 +1,85 @@
 ---
 name: mojo-games
-description: Build and test native Mojo games on Apple silicon and Arduino UNO Q Linux. Use for original games, renderers, controls, cross-builds, and UNO Q desktop installs with Joy-Cons.
+description: Build and test native Mojo games on Mac and ARM64 Linux. Use for original games, source ports, SDL2 and OpenGL, OmniBook testing and UNO Q desktop delivery.
 ---
 
 # Build a native Mojo game
 
-Read [mojo-syntax](../mojo-syntax/SKILL.md) first. Check the installed
-compiler version. This checkout's [build](../../../build.sh) uses Mojo
-1.2.0 with an SDL2 boundary. Start a new game under `games/<name>/`.
-Preserve existing entry points and give the new game a distinct output path.
+Read [mojo-syntax](../mojo-syntax/SKILL.md) first. Run `mojo --version`.
+This checkout's [build](../../../build.sh) uses Mojo 1.2.0. Give each game
+its own `games/<name>/` and build output. Preserve existing entry points.
 
-Use [mojo-games-document](../mojo-games-document/SKILL.md) throughout the
-build. Consult earlier lessons, start or resume the game's `PROCESS.md`
-and checkpoint significant attempts, feedback and handoffs as they happen.
+## Choose the path first
 
-For a new game, named reference or asset change, use
-[mojo-games-art](../mojo-games-art/SKILL.md) before drawing or importing.
-Research the intended release, set observable visual targets in
-`REFERENCES.md`, and track asset origins and reuse terms in `CREDITS.md`.
-When the brief is original, use its visual goals as the starting reference.
+- **Source port.** Follow [mojo-games-port](../mojo-games-port/SKILL.md).
+  For CES, start on the HP with the [Mojo SDL2 starter](templates/sdl-port/main.mojo).
+  Use its [build instructions](references/linux-arm64.md) and the
+  [OmniBook checklist](references/omnibook.md). Preserve upstream behavior.
+- **Original game.** Start on Mac unless another target is specified.
+  Make the core action, goal, failure or finish, and restart playable first.
+- **UNO Q.** Follow the [desktop workflow](references/uno-q-desktop.md)
+  for cross-building, physical board tests, Joy-Cons and the Xfce launcher.
 
-Start a [model history](../../../journals/003-model-provenance.md) in the
-game's `RESULTS.md`. Record the model, effort and source for each role and
-handoff. If the runtime omits the model, ask the user once and mark any
-missing details unknown. Keep the history out of blind review inputs.
+Start or resume `PROCESS.md` with [mojo-games-document](../mojo-games-document/SKILL.md).
+Consult earlier lessons and record attempts and handoffs. Start a
+[model history](../../../journals/003-model-provenance.md) in `RESULTS.md`.
+Record model, effort and source per role. Keep identities out of blind
+review inputs. Before drawing or importing, use
+[mojo-games-art](../mojo-games-art/SKILL.md) for `REFERENCES.md` and
+`CREDITS.md`, including the intended release, visual checks and reuse terms.
 
-## Start on the Mac
+## Build one working slice
 
-1. Make the core action, goal, failure or finish, and restart playable on
-   the host. Use a fixed simulation step and a display-independent state.
-   Handle pressed actions separately from held movement. Support focus
-   loss, pause and a reliable exit.
-2. Keep gameplay, timing, input interpretation, drawing decisions and
-   synthesis in Mojo. For a small SDL2 project, adapt
-   [the loop](../../../games/apex-coast/src/game.mojo) and
-   [native adapter](../../../games/apex-coast/src/sdl.c). Keep their
-   function signatures, channel counts, buffer limits and action bits in
-   sync. The C main calls an exported Mojo function. SDL handles OS events,
-   device and window lifetime, presentation and queued PCM.
-3. For flat graphics, [Canvas](../../../games/apex-coast/src/canvas.mojo)
-   draws half-open spans on the CPU or appends interleaved position and
-   color for a batched SDL geometry call. GPU presentation of a completed
-   pixel buffer alone is still software rasterization. Select a renderer
-   according to the game's needs.
-4. Exercise the normal controls with a bounded deterministic input trace.
-   Record inputs, replay them into a fresh state, check outcomes and
-   inspect frames against the visual targets. Capture normal play, the
-   hardest view and a transition. Measure a live run separately. Include
-   sound and the most expensive scenes.
+1. Use a fixed step for original games. Keep state independent of drawing.
+   Separate simulation from display timing, pressed actions from held
+   movement, and pause from exit. Handle focus loss. Preserve the source
+   clock in a port.
+2. Keep gameplay, timing, input interpretation, drawing and synthesis in
+   Mojo. SDL handles OS events, devices, windows and queued PCM. For original
+   games the [Apex loop](../../../games/apex-coast/src/game.mojo) and
+   [C adapter](../../../games/apex-coast/src/sdl.c) illustrate object linking.
+   CES ports call the libraries directly from Mojo.
+3. [Canvas](../../../games/apex-coast/src/canvas.mojo) supports CPU spans
+   and batched SDL geometry. Report rasterization separately from presentation.
+   The port starter calls desktop OpenGL directly.
+4. Check normal controls from fresh state with bounded, repeatable inputs.
+   Compare outcomes and inspect ordinary play, the hardest view and a
+   transition. Measure live performance separately with sound.
 
-## Deliver on the UNO Q
+## Compiler and FFI checks
 
-For a request to port, test, or install a game on the UNO Q, follow the
-[UNO Q desktop workflow](references/uno-q-desktop.md). Use the same game
-source for Mac and ARM64 Linux. For a playable desktop install, verify
-the physical board run, map Joy-Con controls to the game, and provide an
-Xfce desktop shortcut that launches fullscreen player mode.
+- Compile the smallest module first. Use `def` and `comptime`, initialize
+  every field, convert numeric types explicitly and check copy semantics.
+  Pass a literal to a `StaticString` parameter. Keep buffer owners alive.
+- Check `0 <= index < count` before a signed lookup. A missing lower bound
+  retained `KGEN_CompilerRT_fprintf` in optimized code. Inspect `nm -u` on
+  objects and link genuine runtime dependencies. Never silence a failure
+  with a stub.
+- Use one ABI signature per native symbol. Match integer widths, pointer
+  lifetimes, strides, channel counts, action bits and capacities. Give
+  mutable FFI outputs distinct storage. If exporting a callback, keep the
+  export in the entry module and verify its symbol with `nm`.
 
-Document which parts run in Mojo, external dependencies and the reason
-for each exception. Report evidence for each hardware and renderer claim.
-Check the distributed assets and notices against the credits. Supply
-anonymized visual targets and matched captures for blind evaluation.
-Use [mojo-games-judge](../mojo-games-judge/SKILL.md) for acceptance review.
-Before delivery, finish the notebook retrospective using the available
-conversation and artifacts. Include the disclosed review, index reusable
-lessons and link the record in the final reply.
+## Working with a weaker model
+
+Give one task at a time with allowed files, the relevant function, one
+command and its expected result. Save the last passing build. On failure
+include exact compiler diagnostics with file and line, the previous diff
+and the first failed observation.
+
+1. Isolate one cause and make one focused correction. Rerun the failing
+   check and the prior passing check.
+2. On the second identical error or a reversed edit, reduce the case to a
+   tiny reproduction. Compare against the last passing version.
+3. After three unsuccessful focused edits, pause that item, fill in
+   [next.md](templates/next.md) and ask a human for a decision. Continue
+   independent checks. Never change the reference to make a check pass.
+
+Ask immediately about conflicting rights, missing required inputs, changes
+to expected behavior, model identity mismatch or required system changes.
+Stop device work on interference or instability and report the evidence.
+
+Before delivery, document Mojo ownership and dependencies, check packaged
+assets and notices, and apply [mojo-games-judge](../mojo-games-judge/SKILL.md).
+Supply anonymized targets and captures for blind tasks. Finish the notebook,
+link the record and index reusable lessons outside the frozen run.
