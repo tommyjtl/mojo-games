@@ -23,20 +23,60 @@ Keep host configuration and credentials outside the shared skills.
   boot changed. Recheck hashes and suspect caches before any retry. Ask
   the operator to resolve an unstable target. Keep tests attended.
 
+### From an authorized SSH session
+
+Use Bash as the desktop owner. Identify the graphical session separately
+from the SSH session. Stop if the display is ambiguous, locked or busy.
+
+```bash
+loginctl list-sessions
+session=$(loginctl show-user "$(id -u)" -p Display --value)
+loginctl show-session "${session:?No local display}" \
+  -p User -p Class -p Type -p Remote -p Active -p LockedHint
+```
+
+Require your UID, `Class=user`, `Type=wayland` or `x11`, `Remote=no`,
+`Active=yes` and `LockedHint=no`. On this systemd desktop import only the
+display variables into the test shell. Keep the output of the full user
+environment private.
+
+```bash
+unset DISPLAY WAYLAND_DISPLAY XAUTHORITY XDG_SESSION_TYPE
+while IFS='=' read -r key value; do
+  case "$key" in
+    DISPLAY|WAYLAND_DISPLAY|XAUTHORITY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|XDG_SESSION_TYPE)
+      export "$key=$value" ;;
+  esac
+done < <(systemctl --user show-environment)
+printf 'Session %s, Wayland %s, X11 %s\n' \
+  "${XDG_SESSION_TYPE:-unset}" "${WAYLAND_DISPLAY:-unset}" "${DISPLAY:-unset}"
+export SDL_VIDEO_ALLOW_SCREENSAVER=1
+```
+
+Check that the type and display match the local session. If unsure, use
+its terminal. The SDL hint reduces idle resets during monitored tests.
+Treat any idle reset as possible local activity. Stop and confirm the
+entire test process group exited, including children that ignore SIGTERM.
+
 ## Prove the desktop path
 
 1. Run the [starter checks](linux-arm64.md#prove-the-starter-before-translating).
    Log the desktop session type and `SDL_GetCurrentVideoDriver` separately.
-   SDL may select X11 under Wayland. If available, compare a single launch
-   with `SDL_VIDEODRIVER=wayland` and another with `SDL_VIDEODRIVER=x11`.
-   Keep overrides local to the process. Record unsupported paths.
+   SDL may select X11 under Wayland. After the default smoke, keep `bin`
+   from the build guide. Run each available backend once. Record any
+   unsupported path.
+
+   ```bash
+   SDL_VIDEODRIVER=wayland timeout -k 3s 10s "$bin" --smoke
+   SDL_VIDEODRIVER=x11 timeout -k 3s 10s "$bin" --smoke
+   ```
 2. Query `GL_VENDOR`, `GL_RENDERER` and `GL_VERSION` after creating the
    app's context. Require hardware Adreno via Mesa Freedreno. Software
    renderers such as llvmpipe fail that check. `glxinfo -B` describes the
    X11 path only. Corroborate with the app's DRM client activity if available.
    Record who rasterizes. A CPU framebuffer uploaded to an OpenGL texture
    still uses CPU rasterization. The CES ports must draw through GL from Mojo.
-3. Use an SDL OpenGL window, create the context, log the actual swap
+3. The starter ends after the windowed smoke. In the game, log the actual swap
    interval and refresh rate, and swap with `SDL_GL_SwapWindow`. Test a
    resizable window, desktop fullscreen, restore, minimize and focus loss.
    Requery `SDL_GL_GetDrawableSize` and set `glViewport` after changes.

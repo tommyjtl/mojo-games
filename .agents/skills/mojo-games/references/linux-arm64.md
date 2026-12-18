@@ -6,26 +6,53 @@ cross-build and Joy-Cons use [its own guide](uno-q-desktop.md).
 
 ## Identify the build environment
 
-Run on the target in the normal desktop session. Record versions with the
-results. The reference configuration was Debian 13.6 ARM64, Mojo 1.2.0
-(2016d0cd), SDL2 2.32.4 and Mesa 26.1.2. Recheck on another image.
+Use Bash from the checkout root on the target. Activate the approved ARM64
+Mojo environment or export `MOJO` as the full path to its executable first.
+SSH may have no `mojo` on `PATH`. Record versions. The HP had Debian 13.6,
+Mojo 1.2.0 (2016d0cd), SDL2 2.32.4 and Mesa 26.1.2.
 
 ```bash
 uname -mrv
 cat /etc/os-release
 getconf GNU_LIBC_VERSION
-command -v mojo
-mojo --version
+command -v "${MOJO:-mojo}"
+"${MOJO:-mojo}" --version
+command -v cc ld pkg-config
+pkg-config --modversion gl
+pkg-config --modversion sdl2 || echo 'Check the private SDL2 setup below'
+```
+
+Expect `aarch64`, SDL2 ≥ 2.0.18 for `SDL_GetTicks64` and desktop GL
+development files (`libgl-dev`). The `gl` package version is metadata.
+Check the actual GL version in the smoke run.
+
+### Debian with the SDL2 runtime only
+
+If `sdl2.pc` is missing or the linker cannot find `-lSDL2`, stage the
+matching pair privately. The development package alone leaves a dangling
+`libSDL2.so` link when extracted outside the system tree. In the same shell
+run the following. Stop if the installed version is unavailable.
+
+```bash
+mkdir -p build
+version=$(dpkg-query -W -f='${Version}' libsdl2-2.0-0)
+sdk=$(mktemp -d "$PWD/build/sdl-sdk.XXXXXX")
+(
+  set -e
+  cd "${sdk:?}"
+  test -n "$version"
+  apt-get download "libsdl2-dev=$version" "libsdl2-2.0-0=$version"
+  for deb in ./*.deb; do dpkg-deb -x "$deb" .; done
+)
+lib=$sdk/usr/lib/$(cc -print-multiarch)
+test -e "$lib/libSDL2.so"
+export PKG_CONFIG_PATH="$lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+export LIBRARY_PATH="$lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
 pkg-config --modversion sdl2 gl
 ```
 
-Expect `aarch64`. Activate the project compiler environment first or point
-`MOJO` at its executable and run `"$MOJO" --version`. If absent, use an
-isolated environment with the approved ARM64 Mojo package. On Debian,
-check for `libsdl2-dev`, `libgl-dev`, `pkg-config` and the system linker.
-The starter uses SDL2 ≥ 2.0.18 for `SDL_GetTicks64`. A runtime-only image
-can lack the unversioned link libraries. Use matching development files
-in a private SDK or request setup. Keep the installed Mesa drivers intact.
+Require both versions before proceeding. Keep the system runtime and Mesa
+drivers in place. Request setup for any other missing prerequisites.
 
 ## Prove the starter before translating
 
@@ -47,9 +74,11 @@ actual timebase. For a new port copy the starter into that game's own
 source directory and pass a separate output name to its build script.
 Leave the frozen pack unchanged.
 
-On Linux inspect the trusted executable. Look for AArch64, the expected
-loader, resolved SDL2, GL and Mojo runtime dependencies, and no paths back
-into the build machine. Check again from the final install environment.
+On Linux inspect the trusted executable. Require AArch64, the expected
+loader and resolved SDL2, GL and Mojo dependencies. The local smoke binary
+may use an absolute `RUNPATH` into the compiler environment for
+`libKGENCompilerRTShared.so`. Keep that environment for this check.
+Reject such build paths in the delivery package.
 
 ```bash
 file "$bin"
@@ -77,6 +106,41 @@ driver cannot prove desktop GL. Measure real gameplay and sound separately.
 - **No window or wrong GPU.** Verify graphical session access, actual SDL
   driver and `GL_RENDERER` in the app. Follow the [HP checks](omnibook.md).
   A binary that passes `--check` can still fail to create a GL context.
+
+## If the original fails on Debian 13 ARM64
+
+Keep these workarounds in separate reference build directories. Preserve
+the original downloads and record any replaced build scripts. Exclude all
+reference objects and flags from the Mojo build.
+
+- **Neverball 1.6.0.** GCC 14 reported multiple definitions of `text_input`.
+  From a clean checkout of the same tag run
+  `make -j4 CFLAGS="-O2 -fcommon" neverball sols`. The Git build used
+  `.neverball-dev/neverballrc` under its private home. Set `fullscreen 1`
+  and the desktop width and height on separate lines. Run
+  `./neverball -l map-easy/easy.sol` and verify the actual window size.
+- **Tux Racer 0.61.** When configure cannot identify ARM64, copy Debian's
+  `/usr/share/misc/config.guess` and `config.sub` into the build copy.
+  Use Tcl 8.6, SDL 1.2 compatibility, SDL_mixer 1.2 and GLU. Point
+  `--with-data-dir` at the extracted data root. GCC rejected token pasting
+  in `game_config.c`. These settings worked before `./configure` and `make`
+  with the development headers and libraries on the search paths.
+
+  ```bash
+  export CC=clang-19 CXX=clang++-19
+  common="-O2 -DUSE_INTERP_RESULT -Wno-invalid-token-paste -fms-extensions"
+  export CFLAGS="$common -std=gnu89 -fcommon -Wno-error=implicit-function-declaration \
+  -Wno-error=incompatible-pointer-types -Wno-error=int-conversion \
+  -Wno-error=implicit-int -Wno-error=return-type"
+  export CXXFLAGS="$common -std=gnu++98"
+  ```
+
+  This version looks up the home directory via `getpwuid`. Changing `HOME`
+  alone can still affect the existing profile. Use an isolated account
+  lookup (e.g. `libnss-wrapper`) and verify `getent passwd "$(id -u)"`
+  points to the private home before launching. In `.tuxracer/options` use
+  `set debug "gl_info"` to print the renderer. Quit with `q` from the main
+  menu. The window close request timed out on this configuration.
 
 ## Stage and verify delivery
 
