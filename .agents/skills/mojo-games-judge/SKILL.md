@@ -5,9 +5,9 @@ description: Evaluate Mojo games and source ports for gameplay, behavior, owners
 
 # Judge a Mojo game
 
-For a CES [source port](../mojo-games-port/SKILL.md), the game’s sole
-DeepSeek agent runs fixed checks and labels its report a self-check.
-No second judge or frontier model. Record human observations separately.
+For a [source port](../mojo-games-port/SKILL.md), label checks run by the
+implementing agent as self-checks. Follow any review constraints in the
+brief and record human observations separately.
 
 Read the brief and sources and exercise the game within the user's scope.
 For independent reviews, judge raw tests, captures and timing first. Freeze
@@ -32,11 +32,10 @@ the associated gate unverified.
   frames and audio to the pinned build. Report the first differing tick
   and field or the earliest observable divergence. Distinguish load-only,
   playable, completed and full-campaign claims. Test failed loads and retry.
-- For CES, inspect build inputs and packaged binaries for retained upstream
-  C. Require Mojo logic, physics, loaders, loop and drawing, plus SDL2 and
-  OpenGL FFI. Apply the [OmniBook checks](../mojo-games/references/omnibook.md)
-  to the actual HP launcher. Report foreground FPS against 60 and fail any
-  play stall over 100 ms. Keep queue faults and physical play separate.
+- For a source port, audit retained upstream code against the brief and
+  check the packaged launcher. Use the [desktop validation checklist](../mojo-games/references/omnibook.md)
+  on ARM64 Linux. Compare foreground FPS and play stalls against the stated
+  targets. Track audio faults and physical input separately.
 - For UNO Q, require a physical ARM64 Linux run. Check board identity,
   display mode and evidence of which backend actually drew frames. Confirm
   agreement on deterministic outcomes. A build alone covers compilation.

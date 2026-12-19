@@ -12,7 +12,7 @@ its own `games/<name>/` and build output. Preserve existing entry points.
 ## Choose the path first
 
 - **Source port.** Follow [mojo-games-port](../mojo-games-port/SKILL.md).
-  For CES, start on the HP with the [Mojo SDL2 starter](templates/sdl-port/main.mojo).
+  On ARM64 Linux, start on the target with the [Mojo SDL2 starter](templates/sdl-port/main.mojo).
   Use its [build instructions](references/linux-arm64.md) and the
   [OmniBook checklist](references/omnibook.md). Preserve upstream behavior.
 - **Original game.** Start on Mac unless another target is specified.
@@ -38,7 +38,7 @@ review inputs. Before drawing or importing, use
    Mojo. SDL handles OS events, devices, windows and queued PCM. For original
    games the [Apex loop](../../../games/apex-coast/src/game.mojo) and
    [C adapter](../../../games/apex-coast/src/sdl.c) illustrate object linking.
-   CES ports call the libraries directly from Mojo.
+   The port starter calls the libraries directly from Mojo.
 3. [Canvas](../../../games/apex-coast/src/canvas.mojo) supports CPU spans
    and batched SDL geometry. Report rasterization separately from presentation.
    The port starter calls desktop OpenGL directly.

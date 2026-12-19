@@ -12,7 +12,7 @@ Keep host configuration and credentials outside the shared skills.
   display environment. Never guess a display or disable access controls.
 - Record kernel, uptime and `cat /proc/sys/kernel/random/boot_id`. Confirm
   external power online, even if the battery reports “Not charging”.
-  On this image four unexpected restarts were recorded. Cause is unresolved.
+  If the device restarts during testing, record the evidence before retrying.
 - For remote tests keep time-stamped game output and telemetry on a second
   machine. Watch power, boot ID, temperature, kernel faults and competing
   activity. Use a bounded run with a supervisor that stops only its own
@@ -75,7 +75,7 @@ entire test process group exited, including children that ignore SIGTERM.
    renderers such as llvmpipe fail that check. `glxinfo -B` describes the
    X11 path only. Corroborate with the app's DRM client activity if available.
    Record who rasterizes. A CPU framebuffer uploaded to an OpenGL texture
-   still uses CPU rasterization. The CES ports must draw through GL from Mojo.
+   still uses CPU rasterization. The SDL2 port starter draws through OpenGL from Mojo.
 3. The starter ends after the windowed smoke. In the game, log the actual swap
    interval and refresh rate, and swap with `SDL_GL_SwapWindow`. Test a
    resizable window, desktop fullscreen, restore, minimize and focus loss.

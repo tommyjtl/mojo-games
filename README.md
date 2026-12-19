@@ -16,6 +16,7 @@ cd mojo-games
 Try these prompts in Codex.
 
 - **[mojo-games](.agents/skills/mojo-games/SKILL.md)** — `$mojo-games Build a playable prototype from my game brief. Include a restart and a deterministic replay. Test on the Mac first.`
+- **[Port an existing game](.agents/skills/mojo-games-port/SKILL.md)** — `$mojo-games-port Port one playable route from the approved source and data. Compare it to the reference build and verify the native launcher.`
 - **[UNO Q desktop delivery](.agents/skills/mojo-games/references/uno-q-desktop.md)** — `$mojo-games Bring this game to the UNO Q. Validate the ARM64 build, map the Joy-Cons, and install a fullscreen desktop shortcut.`
 - **[mojo-games-art](.agents/skills/mojo-games-art/SKILL.md)** — `$mojo-games-art Research the original arcade release I named, credit the captures, and define visual checks for an original game. Compare procedural and open-licensed options for any missing assets.`
 - **[mojo-games-judge](.agents/skills/mojo-games-judge/SKILL.md)** — `$mojo-games-judge Review the current game. Run the headless checks, inspect gameplay snapshots and report which gates still need a player or a board.`
@@ -40,6 +41,6 @@ brief and audits credits after blind scoring. Browse
 
 **Sunset Keys has separate license terms.** The game and its original assets use the [PolyForm Noncommercial License 1.0.0](games/sunset-keys/LICENSE). See the [game notice](games/sunset-keys/NOTICE) for scope and exceptions. The repository’s [MIT license](LICENSE) continues to cover shared code.
 
-The repository includes [Modular's Mojo syntax skill](.agents/skills/mojo-syntax/SKILL.md)
-from [modular/skills at 1136fefd](https://github.com/modular/skills/tree/1136fefd87a91280023e50e281ec2601c772ade6/mojo-syntax)
+The repository includes the [upstream Mojo syntax skill](.agents/skills/mojo-syntax/SKILL.md)
+from [revision 1136fefd](https://github.com/modular/skills/tree/1136fefd87a91280023e50e281ec2601c772ade6/mojo-syntax)
 under its [upstream license](.agents/skills/LICENSE.modular).
