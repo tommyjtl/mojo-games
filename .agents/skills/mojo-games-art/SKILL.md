@@ -22,8 +22,8 @@ of the original-game design and sourcing steps. Keep the visual review.
 - In [CREDITS.md](assets/CREDITS.md) link a file manifest with hashes,
   authors, origin, version, edits, license and required notices. Separate
   code, data, fonts, audio and marks. Record permission for model input,
-  local play, shipment and public demo separately. Apply the CES brief's
-  source/data permissions. Flag exceptions before the affected use.
+  local play, shipment and public demo separately. Apply the port brief’s
+  source and data permissions. Flag exceptions before the affected use.
   Public demo clearance belongs to a human.
 - Map any approved replacement to its source asset. Keep generated options
   in a separate preview with model, response, input and transformation

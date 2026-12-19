@@ -45,10 +45,10 @@ For a blind review, defer these steps until after unblinding.
   hash, OS, power, session, SDL and GL identities, scene and drawable sizes,
   controls tested, FPS, p95/p99/max, stalls over 100 ms, audio counters,
   coverage and pending human checks. Link the package and rights audit.
-- For CES pin the skill revision, requested and returned model, runner,
+- For a scored port, pin the skill revision, requested and returned model, runner,
   effective settings and attempts. Mark unavailable fields unknown.
   Distinguish supplied scaffolding and checks, agent work and human help.
-  Label the single agent's results as self-checks.
+  Label checks run by the implementing agent as self-checks.
 - Update a game-local [next.md](../mojo-games/templates/next.md) on every
   handoff or stop. Preserve the last passing revision and one next command.
 

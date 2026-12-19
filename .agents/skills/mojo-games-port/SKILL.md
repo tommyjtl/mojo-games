@@ -1,6 +1,6 @@
 ---
 name: mojo-games-port
-description: Port an authorized existing game to Mojo. Use for source and data pinning, behavior comparisons, booth milestones and native SDL2/OpenGL delivery on the OmniBook.
+description: Port an authorized existing game to Mojo. Use for source and data pinning, behavior comparisons, playable milestones and native SDL2/OpenGL delivery.
 ---
 
 # Port a short playable path
@@ -8,28 +8,22 @@ description: Port an authorized existing game to Mojo. Use for source and data p
 Read [mojo-games](../mojo-games/SKILL.md) for the compiler, starter and retry
 rules. Work in one game's directory. Keep the reference build separate.
 Before step 0, record the frozen pack commit in `RESULTS.md`. Keep each
-game's outputs isolated and reserve separate HP test windows.
+game’s outputs isolated and reserve separate test windows on shared devices.
 
-## CES contract
+## Define the port
 
-- Use only DeepSeek V4.1 Flash 1214 on Modular Cloud, one agent per game.
-  Request `deepseek/deepseek-v4.1-flash-1214` and verify the returned
-  identity `deepseek-ai/DeepSeek-V4.1-Flash-1214`.
-  Stop on a mismatch. No fallback, second agent or frontier model in any
-  role, including review. Run fixed checks locally. Leave the pack unchanged.
-- Neverball uses [neverball-1.6.0](https://github.com/Neverball/neverball/commit/16945b8abe77fdaf0d3b6728f7cd25819bb0a707).
-  In the reference checkout verify `git rev-parse HEAD` equals
-  `16945b8abe77fdaf0d3b6728f7cd25819bb0a707`.
-- Tux Racer uses [0.61](https://tuxracer.sourceforge.net/), both
-  `tuxracer-0.61.tar.gz` and `tuxracer-data-0.61.tar.gz`. Record each
-  download URL and SHA-256 before extraction. Reuse those hashes on retries.
-- The brief identifies both releases as GPL-2.0-or-later and permits source
-  and data in Modular Cloud inputs and the build. Check bundled exceptions
-  with [art](../mojo-games-art/SKILL.md). A human clears public demo rights.
-- Name a few levels or courses for start-to-finish play. Deliver logic,
-  physics, data loading, loop and drawing in Mojo. Call SDL2 and OpenGL
-  through FFI. No upstream C in the delivered build. Target 60 FPS on
-  [OmniBook](../mojo-games/references/omnibook.md), zero play stalls over 100 ms.
+- Record the target hardware, a short playable route, and the acceptance
+  checks. For a scored run, freeze the skill revision, model, agent roles
+  and review rules. Record any authorized changes.
+- Pin the upstream source revision and data release. Record archive URLs and
+  SHA-256 checksums when using release archives. Use the same inputs on retries.
+- Record which source and assets may be used for model input, local testing
+  and distribution. Check bundled exceptions with [art](../mojo-games-art/SKILL.md).
+- Track gameplay logic, physics, data loading, input and drawing in Mojo.
+  The supplied starter calls SDL2 and OpenGL through FFI. Follow the brief's
+  implementation requirements and disclose any retained upstream code.
+- Set the target frame rate and stall budget before testing. Keep private
+  host details, credentials, and raw captures out of shared records.
 
 ## Milestones
 
@@ -45,16 +39,16 @@ the last passing build. Use [next.md](../mojo-games/templates/next.md) at handof
   - **P03** Map each original symbol to its Mojo owner and test. Give
     each mutable field one owner.
 - [ ] **1 · Platform.** Build the unchanged [SDL starter](../mojo-games/templates/sdl-port/main.mojo).
-  Pass its clock check and visible HP smoke. Verify GL identity and exit.
+  Pass its clock check and visible smoke test on the target. Verify GL identity and exit.
 - [ ] **2 · Data (P08).** Decode one real asset in Mojo. Match dimensions,
   palette or samples against the original. Reject a truncated copy safely.
 - [ ] **3 · Rules (P04, P05).** Translate one rule and an interaction.
   Preserve source timestep, input sampling, RNG order, widths, overflow and
   float operations. Repeat the same inputs. Match discrete events exactly.
   Set numeric tolerances up front. Log the first differing tick, field and
-  values against a same-platform reference. If it cannot run on HP, label
+  values against a same-platform reference. If it cannot run on the target, label
   the reference platform and the gap. Keep the original checks fixed.
-- [ ] **4 · First play.** Reach the same checkpoint on HP through normal
+- [ ] **4 · First play.** Reach the same checkpoint on the target through normal
   controls with drawing and sound. Fail and retry. Save this build, then
   immediately pick the first missing transition for step 5.
 - [ ] **5 · Progression (P06).** Finish, enter the next scene and restart.
@@ -64,7 +58,7 @@ the last passing build. Use [next.md](../mojo-games/templates/next.md) at handof
 - [ ] **6 · Coverage (P07, P08).** Finish every selected route. Compare matched
   gameplay frames per renderer, animation, sound cues, scripted events and
   recovery. List each route as completed, load-only, failed or untested.
-- [ ] **7 · Delivery.** Rebuild from clean sources without upstream objects.
+- [ ] **7 · Delivery.** Rebuild from clean sources and audit any retained upstream objects.
   Audit the link inputs, package, notices and corresponding sources.
   Run the actual launcher and measure foreground play with audio. Record
   [judgment](../mojo-games-judge/SKILL.md) and open human checks separately.
